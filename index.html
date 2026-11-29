@@ -29,10 +29,11 @@
     </div>
 
     <section class="levels" id="levels" aria-label="Level"></section>
-    <button type="button" id="tour-play">▶ Watch the tour <span>A short overview of the whole Earth, played for you</span></button>
-    <button type="button" id="mission-play">🌋 Earthquake mission <span>Find out how we know part of Earth is liquid</span></button>
+    <p class="order-hint">Not sure where to start? Go from 1 to 3.</p>
+    <button type="button" id="tour-play"><i class="step-no">1</i>▶ Watch the tour <span>A short overview of the whole Earth, played for you</span></button>
 
     <section class="mode">
+      <h4 class="step-head"><i class="step-no">2</i>Lesson <span>Learn the layers one step at a time, or explore freely</span></h4>
       <div class="levels" role="group" aria-label="Mode">
         <button type="button" id="mode-explore" class="on">Explore</button>
         <button type="button" id="mode-lesson">Lesson</button>
@@ -47,18 +48,8 @@
         <button type="button" id="lesson-finish" hidden>Finish and start exploring</button>
       </div>
     </section>
+    <button type="button" id="mission-play"><i class="step-no">3</i>🌋 Earthquake mission <span>Best after the lesson: find out how we know part of Earth is liquid</span></button>
 
-    <section class="gest" aria-label="Hand controls">
-      <h4>Hand controls <span>Keep your hand still until the ring fills</span></h4>
-      <ul id="gest">
-        <li data-g="MOVE"><i>✋</i><p><b>Open your hand and move it</b><span>Rotate the Earth</span></p></li>
-        <li data-g="PEACE"><i>✌️</i><p><b>Make a peace sign and hold it still</b><span id="gest-peace">Next layer</span></p><em class="ring" id="ring-peace"></em></li>
-        <li data-g="POINT"><i>☝️</i><p><b>Point at a part or button and hold</b><span>Its name shows at your fingertip; it is picked when the ring fills</span></p></li>
-        <li data-g="TWO"><i>🙌</i><p><b>Open both hands, then pull them apart</b><span>Open the Earth; “Put Earth back together” closes it (in the mission, “Close the mission”). Pointing at a closed Earth and holding opens it too.</span></p></li>
-        <li data-g="ZOOM"><i>🤜🤛</i><p><b>Move two fists apart or together</b><span>Zoom in or out</span></p></li>
-        <li data-g="RESET"><i>☝️</i><p><b>Point at “Put Earth back together”</b><span>Reset the model</span></p></li>
-      </ul>
-    </section>
 
     <div class="learning-tools">
       <label for="layer-picker">Choose a layer or boundary</label>
@@ -77,6 +68,26 @@
 
     <details class="controls">
       <summary>Controls</summary>
+      <section class="gest" aria-label="Hand controls">
+        <h4>Hand controls <span>Keep your hand still until the ring fills</span></h4>
+        <ul id="gest">
+          <li data-g="MOVE"><i>✋</i><p><b>Open your hand and move it</b><span>Rotate the Earth</span></p></li>
+          <li data-g="PEACE"><i>✌️</i><p><b>Make a peace sign and hold it still</b><span id="gest-peace">Next layer</span></p><em class="ring" id="ring-peace"></em></li>
+          <li data-g="POINT"><i>☝️</i><p><b>Point at a part or button and hold</b><span>Its name shows at your fingertip; it is picked when the ring fills</span></p></li>
+          <li data-g="TWO"><i>🙌</i><p><b>Open both hands, then pull them apart</b><span>Open the Earth; “Put Earth back together” closes it (in the mission, “Close the mission”). Pointing at a closed Earth and holding opens it too.</span></p></li>
+          <li data-g="ZOOM"><i>🤜🤛</i><p><b>Move two fists apart or together</b><span>Zoom in or out</span></p></li>
+          <li data-g="RESET"><i>☝️</i><p><b>Point at “Put Earth back together”</b><span>Reset the model</span></p></li>
+        </ul>
+      </section>
+      <section class="gest mouse-help only-mouse" aria-label="Mouse controls">
+        <h4>Mouse controls</h4>
+        <ul>
+          <li><i>🖱️</i><p><b>Click a layer</b><span>Highlight it and see its card</span></p></li>
+          <li><i>✊</i><p><b>Drag a layer</b><span>Pull it out of the Earth</span></p></li>
+          <li><i>↻</i><p><b>Drag the background</b><span>Rotate the Earth; scroll to zoom</span></p></li>
+          <li><i>⌨️</i><p><b>Arrow keys</b><span>Move between layers; double-click or press R to reset</span></p></li>
+        </ul>
+      </section>
       <section class="model">
         <h2 id="m-name">Loading…</h2>
         <p id="m-sub"></p>
@@ -93,6 +104,7 @@
         <button id="b-reset">Reset view</button>
       </section>
     </details>
+    <button type="button" id="panel-more" tabindex="-1">More below ↓</button>
   </aside>
 
   <div id="toolbar">
@@ -115,6 +127,7 @@
     <div class="tour-head"><b id="tour-title"></b><span id="tour-count"></span></div>
     <p id="tour-text"></p>
     <div id="tour-check" class="tour-check" hidden></div>
+    <p id="tour-clock" role="timer" hidden></p>
     <div class="tour-bar"><i id="tour-progress"></i></div>
     <div class="tour-btns">
       <button type="button" id="tour-back">Back</button>

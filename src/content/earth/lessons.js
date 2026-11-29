@@ -2,6 +2,14 @@
 const say = (focus, explode, y, text, where, ...refs) => ({ focus, explode, view: { x: 0.35, y, z: 0 }, text, where, refs });
 
 export const LESSONS = {
+  starter: [
+    say('crust', 0.35, 0.6, 'This is the crust: the thin, hard, rocky outside of the Earth. Under the oceans it is about 7 km thick; under the land, about 40 km.',
+      'White et al. (1992), p. 19,683; Mooney et al. (1998), Plate 1, p. 733', 'white1992', 'mooney1998'),
+    say('mantle', 0.85, 1.2, 'Under the crust is the mantle, hot rock down to about 2,890 km. It is solid, but over millions of years it slowly flows.', 'PREM, Table I, p. 308; Garnero et al. (2016), p. 481', 'prem1981', 'garnero2016'),
+    say('cmb', 1, 1.4, 'About 2,890 km down, the rocky mantle meets the metal core. The metal below is much heavier than the rock above.', 'PREM, Table I, p. 308', 'prem1981'),
+    say('outer-core', 1, 1.5, 'The outer core is liquid metal, mostly iron and nickel. As it moves, it makes Earth’s magnetic field.', 'PREM, Table I, p. 308; Song & Richards (1996), p. 221', 'prem1981', 'song1996'),
+    say('inner-core', 1, 1.8, 'At the centre is a solid ball of iron, about 1,220 km from middle to edge, slowly growing as liquid metal freezes onto it.', 'Song & Richards (1996), p. 221', 'song1996'),
+  ],
   alevel: [
     {
       ...say('crust', 0.35, 0.6, 'The crust is separated from the other layers. In the two sections below, choose the line where crust meets mantle in each column.',

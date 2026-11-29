@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { buildEarth } from '../src/models/earth.js';
 import { EARTH } from '../src/content/earth/index.js';
 
-for (const lv of ['alevel', 'undergrad', 'postgrad']) {
+for (const lv of ['starter', 'alevel', 'undergrad', 'postgrad']) {
   test(`${lv}: model parts match the content`, () => {
     const parts = buildEarth(lv);
     assert.deepEqual(parts.map((p) => p.id).sort(), EARTH[lv].parts.map((p) => p.id).sort());
@@ -36,7 +36,7 @@ test('geometry follows the cited depths (PREM Table I, ak135 Table 3)', () => {
   assert.deepEqual(GEOMETRY['outer-core'], [2891, 5149.5]);
 });
 test('every part at every level has its numbers entry', () => {
-  for (const lv of ['alevel', 'undergrad', 'postgrad'])
+  for (const lv of ['starter', 'alevel', 'undergrad', 'postgrad'])
     for (const p of EARTH[lv].parts) assert.ok(Array.isArray(NUMBERS[lv][p.id]), `${lv}/${p.id}`);
 });
 test('innermost inner core is postgrad only, 300 km radius (Ishii & Dziewoński)', () => {
@@ -50,7 +50,7 @@ test('LLSVPs are postgrad only, with cited numbers', () => {
   assert.ok(NUMBERS.postgrad.llsvp.length > 0);
 });
 test('every crust part and the Moho show cited numbers at every level', () => {
-  for (const lv of ['alevel', 'undergrad', 'postgrad'])
+  for (const lv of ['starter', 'alevel', 'undergrad', 'postgrad'])
     for (const p of EARTH[lv].parts.filter((p) => /crust|moho/.test(p.id))) assert.ok(NUMBERS[lv][p.id].length > 0, `${lv}/${p.id}`);
 });
 test('oceanic crust drawn at White et al. thickness', () => assert.deepEqual(GEOMETRY['oceanic-crust'], [0, 7]));
@@ -67,7 +67,7 @@ test('LLSVPs drawn at Garnero et al. size: ±45° caps on the CMB, at most 1,200
   assert.equal(llsvp.instances.length, 2);
 });
 test('boundaries are picked only by their cross-section ring', () => {
-  for (const lv of ['alevel', 'undergrad', 'postgrad'])
+  for (const lv of ['starter', 'alevel', 'undergrad', 'postgrad'])
     for (const p of buildEarth(lv).filter((p) => p.kind === 'boundary')) {
       const pickable = p.instances.filter((i) => i.pickable !== false);
       assert.equal(pickable.length, 1, p.id);

@@ -10,7 +10,7 @@ Developed by **[Ibaad Sidik](https://github.com/IbaadGEO)**. Hand tracking is ba
 
 <a href="https://geohand-theta.vercel.app"><img src="docs/media/hero.webp" width="820" alt="The Earth opened into separate layers, with the core–mantle boundary selected and the Earthquake view showing P- and S-wave paths"></a>
 
-<sub>Demonstration of the 3D model, layer selection and Earthquake view. Recorded using mouse controls in Chromium. The same interactions can be carried out using a webcam and hand gestures. <a href="https://geohand-theta.vercel.app">Try GeoHand here</a> on desktop Chrome, Edge or Firefox.</sub>
+<sub>Demonstration of the 3D model, layer selection and Earthquake view. Recorded using mouse controls in Chromium. The same interactions can be carried out using a webcam and hand gestures. <a href="https://geohand-theta.vercel.app">Try GeoHand here</a> in Chrome, Edge or Firefox on a computer, or on a phone.</sub>
 
 </div>
 
@@ -34,10 +34,11 @@ This is an independent learning project, not a commissioned scientific study. Fu
 
 <sub>Normal, then Intermediate, then Advanced. Each level adds layers, boundaries and views; the part picked each time (outer core, mantle transition zone, post-perovskite) appears from that level on.</sub>
 
-The content is organised into three levels. Each adds detail to the model and explanations, rather than requiring users to start with the most technical material.
+The content is organised into four levels. Each adds detail to the model and explanations, rather than requiring users to start with the most technical material.
 
 | Level | Focus | Parts | Questions |
 |---|---|---:|---:|
+| **Beginner** | For someone who has never studied the Earth: five big parts in plain words, with simple questions | 5 | 9 |
 | **Normal** | The main layers and boundaries, explained in accessible language | 8 | 53 |
 | **Intermediate** | Additional structures, measurements and supporting evidence | 16 | 98 |
 | **Advanced** | More detailed seismic models, interpretations and unresolved questions | 21 | 125 |
@@ -49,7 +50,7 @@ The content is organised into three levels. Each adds detail to the model and ex
 
 **Not sure which level?**
 
-Users can choose a level directly or answer three short questions about the outer core, the depth of the core and inner-core rotation. The app suggests Normal for 0–1 correct answers, Intermediate for 2 and Advanced for 3. Each answer includes an explanation and source. The selected level can be changed at any time; the answers are not stored or sent.
+Users can choose a level directly or answer three short questions about the outer core, the depth of the core and inner-core rotation. The app suggests Beginner for 0 correct answers, Normal for 1, Intermediate for 2 and Advanced for 3. Each answer includes an explanation and source. The selected level can be changed at any time; the answers are not stored or sent.
 
 </td>
 </tr>
@@ -61,7 +62,7 @@ Users can choose a level directly or answer three short questions about the oute
 
 The model can be pulled apart to show individual layers and boundaries. Selecting a part opens a description of its depth, composition, physical properties and the evidence used to study it. From there, users can start a short lesson, continue the guided walkthrough or switch to a relevant visualisation.
 
-Technical terms such as PREM, pyrolite and S waves are explained in simpler language at Normal level, while the higher levels retain more of the underlying scientific detail.
+Technical terms such as PREM, pyrolite and S waves are explained in simpler language at Beginner and Normal level, while the higher levels retain more of the underlying scientific detail.
 
 ### Compare different representations
 
@@ -89,15 +90,16 @@ The **Earthquake** view calculates P- and S-wave paths from PREM wave speeds and
 - **Learn a layer:** A short activity begins with a question, introduces the selected structure, shows the relevant evidence and ends with a short quiz.
 - **Guided lesson:** Work from the surface towards the centre, with activities including a comparison of oceanic and continental crust.
 - **Earthquake mission:** Identify where S waves stop, locate the core–mantle boundary and use the wave paths to explain the observations.
-- **Automatic tour:** Follow the Earth's layers without needing hand tracking or mouse input.
+- **Automatic tour:** Follow the Earth's layers without needing hand tracking or mouse input. Tour questions show a clock counting down 20 seconds to answer; Pause stops it.
+- **A suggested order:** The panel numbers the tour (1), the lesson (2) and the earthquake mission (3), so first-time users know where to start. A “More below” cue shows when the panel has more to scroll to, and the hand and mouse controls are listed under Controls.
 - **Help and feedback:** Replay a step, return to an earlier activity, ask a question or report a problem.
 
 ## Using GeoHand
 
-1. Open **[geohand-theta.vercel.app](https://geohand-theta.vercel.app)** on a desktop or laptop.
+1. Open **[geohand-theta.vercel.app](https://geohand-theta.vercel.app)** on a desktop, laptop or phone. On a phone the side panel folds into a bar with a **Menu** button.
 2. Select a learning level or use the three-question level finder.
 3. Choose **Use your hands** and allow camera access, or choose **Use the mouse**.
-4. Follow the introductory controls, or skip them and begin exploring.
+4. Follow the introductory controls, or skip them and begin exploring. With hands, keep your hand well inside the camera view: a hand near the bottom edge (for example, still on the mouse) is easy to lose, and GeoHand will ask you to lift it.
 
 <img src="docs/media/hands.webp" width="820" alt="Hand tracking in use: two open hands pull the Earth apart, pointing picks the Moho and the core–mantle boundary, two fists zoom in, and pointing at Put Earth back together closes it, with the hand skeletons drawn over the model and the matching control lit in the side panel">
 

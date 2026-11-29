@@ -30,5 +30,5 @@ export const PLACEMENT = [
   },
 ];
 
-/** The level to suggest for a number of right answers: 0–1 Normal, 2 Intermediate, 3 Advanced. */
-export const suggestLevel = (right) => (right >= 3 ? 'postgrad' : right === 2 ? 'undergrad' : 'alevel');
+/** The level to suggest for a number of right answers: 0 Beginner, 1 Normal, 2 Intermediate, 3 Advanced. */
+export const suggestLevel = (right) => (right >= 3 ? 'postgrad' : right === 2 ? 'undergrad' : right === 1 ? 'alevel' : 'starter');

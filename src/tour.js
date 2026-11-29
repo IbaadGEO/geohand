@@ -13,7 +13,7 @@ export function caption(part) {
 }
 
 const readS = (text) => Math.min(MAX_S, Math.max(MIN_S, 2.5 + words(text) / READ_WPS));
-export const CHECK_WAIT = 10; // seconds a tour question waits for an answer before showing it
+export const CHECK_WAIT = 20; // seconds a tour question waits for an answer before showing it; a clock counts down and pauses with the tour
 
 /** parts: content parts in surface-down order; checks: part id -> check question (learn.js).
  *  Returns [{ id (null = whole Earth), title, text, dur, check? }]. A step with a check asks first, then explains. */

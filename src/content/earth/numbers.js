@@ -41,6 +41,13 @@ const heat = {
 };
 
 export const NUMBERS = {
+  starter: {
+    crust: [n('Thickness under the oceans', 'about 7 km', WH()), n('Thickness under the land', 'about 40 km on average', CR('Plate 1 caption, p. 733'))],
+    mantle: [n('How deep it goes', 'to about 2,890 km', PREM())],
+    'outer-core': [n('Made of', 'liquid metal: mostly iron, with some nickel', MS('Abstract, p. 223')), n('How deep', 'about 2,890–5,150 km', PREM())],
+    'inner-core': [n('Size', 'about 1,220 km from its middle to its edge', SR()), n('Temperature at the centre', 'about 5,000–6,000 K', HI('p. 658'))],
+    cmb: [n('How deep', 'about 2,890 km', PREM()), n('Density (how heavy a same-sized block is)', 'jumps from 5.6 to 9.9 g/cm^3^', PREM())],
+  },
   alevel: {
     crust: [
       n('Normal oceanic igneous crust', 'about 7 km thick', WH()),

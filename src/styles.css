@@ -268,7 +268,7 @@ details.controls[open] > * + * { margin-top: 12px; }
 #mission-options:empty { display: none; }
 #learn button:disabled { opacity: 0.4; cursor: default; }
 /* without a camera, hand-only controls and hints stay out of the way */
-body:not(.hands) .gest, body:not(.hands) #t-feed, body:not(.hands) #t-skel, body:not(.hands) .only-hands, body.hands .only-mouse { display: none; }
+body:not(.hands) .gest:not(.mouse-help), body:not(.hands) #t-feed, body:not(.hands) #t-skel, body:not(.hands) .only-hands, body.hands .only-mouse { display: none; }
 .info ul.terms { margin: 4px 0 10px; padding-left: 16px; font-size: 12px; color: #c9cddc; }
 .info ul.terms li { margin: 3px 0; }
 #intro-text { margin: 6px 0 9px; color: #d6d9e6; }
@@ -453,3 +453,22 @@ body:has(#start:not(.gone)) #stuck { display: none; }
   #reset-earth { top: 112px; padding: 12px 22px; }
   #stuck-menu { bottom: 124px; }
 }
+
+/* suggested order: tour, lesson, mission */
+.order-hint { margin: 0 0 -4px; color: var(--muted); font-size: 11px; }
+.step-no { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-right: 7px; border: 1px solid currentColor; border-radius: 50%; font: 600 10px var(--mono); font-style: normal; vertical-align: 1px; }
+#tour-play span, #mission-play span { padding-left: 24px; }
+.step-head { font: 600 12.5px var(--display); letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+.step-head span { display: block; padding-left: 24px; font: 400 10.5px var(--font); letter-spacing: 0; text-transform: none; color: var(--muted); }
+
+/* "More below" cue, pinned to the bottom of the scrolling panel */
+#panel-more { display: none; position: sticky; bottom: -14px; margin: -12px -14px -14px; padding: 18px 0 8px; border: 0; border-radius: 0; background: linear-gradient(to bottom, transparent, #0e1217 55%); color: var(--gold); font: 600 11px var(--display); letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+#panel.more #panel-more { display: block; }
+
+/* tour question clock */
+#tour-clock { position: relative; margin: 0 0 8px; padding: 5px 8px 7px; border: 1px solid var(--line); border-radius: 4px; color: #d6d9e6; font-size: 12px; }
+#tour-clock::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--left, 100%); background: var(--signal); }
+#tour-clock[hidden] { display: none; }
+
+/* four levels: two by two */
+#levels, #start-levels { grid-template-columns: repeat(2, 1fr); }

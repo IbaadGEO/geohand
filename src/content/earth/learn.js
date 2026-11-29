@@ -6,6 +6,134 @@ import { stateOf } from './states.js';
 const item = (q, options, answer, explain, where, ...refs) => ({ q, options, answer, explain, where, refs });
 
 export const LOOPS = {
+  // Beginner: every answer is in the part's short text or its numbers, both shown before the tests. The pictures (see) are Normal's.
+  starter: {
+    'crust': {
+      check: item(
+        'Before you start: what is the crust?',
+        ['The thin, hard, rocky outside of the Earth', 'A layer of liquid metal', 'The air around the Earth'],
+        0,
+        'The crust is the thin, hard, rocky outside of the Earth: the ground under your feet and under the sea.',
+        'White et al. (1992), p. 19,683; Mooney et al. (1998), p. 733', 'white1992', 'mooney1998',
+      ),
+      tests: [
+        item(
+          'Where is the crust thicker?',
+          ['Under the oceans', 'Under the land'],
+          1,
+          'Under the land: about 40 km on average, against about 7 km under the oceans.',
+          'White et al. (1992), p. 19,683; Mooney et al. (1998), Plate 1, p. 733', 'white1992', 'mooney1998',
+        ),
+        item(
+          'About how thick is the crust under the oceans?',
+          ['About 7 km', 'About 700 km', 'About 7,000 km'],
+          0,
+          'About 7 km.',
+          'White et al. (1992), p. 19,683', 'white1992',
+        ),
+      ],
+    },
+    'mantle': {
+      check: item(
+        'Before you start: what is under the crust?',
+        ['The mantle: a very thick layer of hot rock', 'Water', 'The centre of the Earth'],
+        0,
+        'The mantle: a very thick layer of hot rock, down to about 2,890 km.',
+        'PREM, Table I, p. 308', 'prem1981',
+      ),
+      tests: [
+        item(
+          'Is the mantle solid or liquid?',
+          ['Solid rock that flows very slowly over millions of years', 'Liquid, like lava'],
+          0,
+          'Solid. S waves, which cannot travel through liquid, pass through it. Over millions of years it still flows very slowly.',
+          'PREM, Table I, p. 308; Garnero et al. (2016), p. 481', 'prem1981', 'garnero2016',
+        ),
+        item(
+          'How deep does the mantle go?',
+          ['About 40 km', 'About 2,890 km, nearly halfway to the centre', 'All the way to the centre'],
+          1,
+          'To about 2,890 km, nearly halfway to the centre of the Earth.',
+          'PREM, Table I, p. 308', 'prem1981',
+        ),
+      ],
+    },
+    'outer-core': {
+      check: item(
+        'Before you start: is the outer core solid or liquid?',
+        ['Solid', 'Liquid'],
+        1,
+        'Liquid metal, mostly iron and nickel.',
+        'PREM, Table I, p. 308; McDonough & Sun (1995), p. 223', 'prem1981', 'mcdonough1995',
+      ),
+      tests: [
+        item(
+          'What is the outer core made of?',
+          ['Rock', 'Mostly iron and nickel', 'Water and ice'],
+          1,
+          'Liquid metal, mostly iron and nickel.',
+          'McDonough & Sun (1995), p. 223', 'mcdonough1995',
+        ),
+        item(
+          'What does the moving liquid in the outer core make?',
+          ['Earthquakes', 'Earth’s magnetic field', 'Volcanoes'],
+          1,
+          'Earth’s magnetic field.',
+          'Song & Richards (1996), p. 221', 'song1996',
+        ),
+      ],
+    },
+    'inner-core': {
+      check: item(
+        'Before you start: what is at the very centre of the Earth?',
+        ['A solid ball of iron', 'An empty space', 'A pool of lava'],
+        0,
+        'A solid ball of iron about 1,220 km from its middle to its edge.',
+        'Song & Richards (1996), p. 221', 'song1996',
+      ),
+      tests: [
+        item(
+          'Is the inner core hot?',
+          ['No, it is cold', 'Yes, very hot: about 5,000–6,000 K'],
+          1,
+          'Yes, very hot: about 5,000–6,000 K.',
+          'Hirose et al. (2013), p. 658', 'hirose2013',
+        ),
+        item(
+          'Is the inner core growing?',
+          ['Yes, slowly, as liquid metal freezes onto it', 'No, it is shrinking'],
+          0,
+          'Yes, slowly, as liquid iron from the outer core freezes onto it.',
+          'Song & Richards (1996), p. 221', 'song1996',
+        ),
+      ],
+    },
+    'cmb': {
+      check: item(
+        'Before you start: where inside the Earth does the material change most?',
+        ['Where the rocky mantle meets the metal core', 'Just under the ground', 'At the very centre'],
+        0,
+        'Where the rocky mantle meets the liquid metal core, about 2,890 km down.',
+        'PREM, Table I, p. 308', 'prem1981',
+      ),
+      tests: [
+        item(
+          'What meets at the core–mantle boundary?',
+          ['Crust and air', 'The rocky mantle and the liquid metal core'],
+          1,
+          'The rocky mantle above and the liquid metal core below.',
+          'PREM, Table I, p. 308', 'prem1981',
+        ),
+        item(
+          'Which is heavier: the rock above the boundary or the metal below?',
+          ['The rock above', 'The metal below'],
+          1,
+          'The metal below: density jumps from 5.6 to 9.9 g/cm^3^.',
+          'PREM, Table I, p. 308', 'prem1981',
+        ),
+      ],
+    },
+  },
   alevel: {
     crust: {
       see: 'compare', // the oceanic/continental Moho comparison (ui/crustActivity.js)
@@ -18,24 +146,24 @@ export const LOOPS = {
       ),
       tests: [
         item(
-          'How is new ocean crust made?',
-          ['Mantle rock rises at a mid-ocean ridge and partly melts as the pressure on it drops', 'Continental crust sinks and melts into ocean crust', 'Lava from volcanoes on land flows out over the sea floor'],
+          'What is the crust?',
+          ['Earth’s outermost layer of rock', 'The liquid layer in the middle of the Earth', 'A layer of air around the Earth'],
           0,
-          'At mid-ocean ridges, mantle rock rises and partly melts as the pressure on it drops. The melt builds igneous crust about 7 km thick.',
-          'White et al. (1992), pp. 19,683–19,684', 'white1992',
+          'The crust is Earth’s outermost layer of rock.',
+          'White et al. (1992), p. 19,683; Mooney et al. (1998), p. 733', 'white1992', 'mooney1998',
         ),
         item(
-          'Is the crust the same thing as a tectonic plate?',
-          ['Yes: a plate is a piece of the crust', 'No: a plate is the crust plus the top of the mantle'],
+          'About how thick is continental crust on average?',
+          ['About 4 km', 'About 40 km', 'About 400 km'],
           1,
-          'No. A plate is a piece of the lithosphere: the crust plus the top of the mantle.',
-          'Garnero et al. (2016), p. 481', 'garnero2016',
+          'About 40 km on average, reaching about 70 km under Tibet. Ocean crust is thinner, about 7 km.',
+          'Mooney et al. (1998), Plate 1, p. 733; White et al. (1992), p. 19,683', 'mooney1998', 'white1992',
         ),
         item(
-          'Which is denser?',
-          ['The crust', 'The mantle rock just below the crust', 'They are about the same'],
+          'How dense is crust rock?',
+          ['About 1 g/cm^3^, like water', '2.6–2.9 g/cm^3^', 'About 13 g/cm^3^'],
           1,
-          'The mantle rock below, at about 3.4 g/cm^3^, against 2.6–2.9 g/cm^3^ for the crust.',
+          '2.6–2.9 g/cm^3^ in PREM, the reference Earth model.',
           'PREM, Table I, p. 308', 'prem1981',
         ),
       ],
@@ -51,11 +179,11 @@ export const LOOPS = {
       ),
       tests: [
         item(
-          'What happens to old lithosphere?',
-          ['It sinks into the mantle at subduction zones', 'It melts at mid-ocean ridges', 'It stays at the surface for ever'],
+          'What makes up the lithosphere?',
+          ['The crust and the top of the mantle', 'The mantle and the core', 'Only the crust'],
           0,
-          'It sinks back into the mantle at subduction zones. Around the Pacific, most imaged slabs stall above 660 km or are trapped at 660–1,000 km.',
-          'Garnero et al. (2016), p. 481; Fukao & Obayashi (2013), p. 5920', 'garnero2016', 'fukao2013',
+          'The crust and the uppermost mantle. Together they make up the tectonic plates.',
+          'PREM, pp. 300, 308; Garnero et al. (2016), p. 481', 'prem1981', 'garnero2016',
         ),
         item(
           'Where does this model put the base of the lithosphere?',
@@ -65,11 +193,11 @@ export const LOOPS = {
           'PREM, pp. 300, 308', 'prem1981',
         ),
         item(
-          'What changes in PREM at 80 km, the base of the lid?',
-          ['Shear waves are damped much more: Q~μ~ drops from 600 to 80', 'The rock turns liquid', 'The density doubles'],
+          'In the behaviour view, why do the crust and the top of the mantle share one colour?',
+          ['They move together as one plate', 'They are both liquid', 'They are the same kind of rock'],
           0,
-          'The damping of shear waves changes sharply: the shear quality factor Q~μ~ drops from 600 to 80. Shear waves still pass, so the rock is still solid.',
-          'PREM, Table I, p. 308', 'prem1981',
+          'They move together as one plate: the lithosphere.',
+          'Garnero et al. (2016), p. 481', 'garnero2016',
         ),
       ],
     },
@@ -98,11 +226,11 @@ export const LOOPS = {
           'PREM, Table I, p. 308', 'prem1981',
         ),
         item(
-          'Where does the melt for new ocean crust come from?',
-          ['Mantle rock rising beneath mid-ocean ridges, partly melting as the pressure drops', 'The liquid outer core', 'Melted continental crust'],
-          0,
-          'From mantle rock rising beneath mid-ocean ridges. As it rises the pressure drops and part of it melts.',
-          'White et al. (1992), pp. 19,683–19,684', 'white1992',
+          'How is the asthenosphere different from the plate above it?',
+          ['It is liquid iron', 'It is the same mantle rock, but it behaves differently', 'It is made of crust'],
+          1,
+          'It is the same mantle rock as the plate above, but it behaves differently, and seismic waves travel a little more slowly through it.',
+          'PREM, Table I and footnote, p. 308', 'prem1981',
         ),
       ],
     },
@@ -117,11 +245,11 @@ export const LOOPS = {
       ),
       tests: [
         item(
-          'What happens to most plates that sink into the mantle?',
-          ['They sink straight to the core', 'They stall above 660 km or are trapped at 660–1,000 km', 'They melt at once'],
+          'About how deep does the mantle go?',
+          ['About 40 km', 'About 2,890 km, just under halfway to the centre', 'All the way to the centre'],
           1,
-          'In a seismic survey around the Pacific, most imaged slabs were stagnant above 660 km or trapped at 660–1,000 km. Some penetrate deeper, and one definitely reached the deep lower mantle.',
-          'Fukao & Obayashi (2013), pp. 5920, 5932', 'fukao2013',
+          'From the base of the crust to about 2,890 km, just under halfway to Earth’s centre.',
+          'PREM, Table I, p. 308', 'prem1981',
         ),
         item(
           'What is a mantle plume?',
@@ -190,10 +318,10 @@ export const LOOPS = {
           'Song & Richards (1996), p. 221', 'song1996',
         ),
         item(
-          'How was the inner core discovered?',
-          ['From seismic waves, in 1936', 'By drilling', 'From the magnetic field, in 1996'],
-          0,
-          'From seismic waves, in 1936.',
+          'How big is the inner core?',
+          ['About 12 km across', 'About 1,220 km in radius', 'Half the size of the Earth'],
+          1,
+          'It is a solid iron sphere about 1,220 km in radius.',
           'Song & Richards (1996), p. 221', 'song1996',
         ),
         item(
@@ -230,11 +358,11 @@ export const LOOPS = {
           'Mooney et al. (1998), §8, p. 735', 'mooney1998',
         ),
         item(
-          'Is the Moho the bottom of the tectonic plate?',
-          ['Yes', 'No, the plate carries on below it'],
-          1,
-          'No. The plate (the lithosphere) carries on below the Moho; this model uses PREM’s seismic lid, to 80 km, to stand for it.',
-          'PREM, Table I, p. 308', 'prem1981',
+          'What is on each side of the Moho?',
+          ['Crust above, mantle rock below', 'Mantle above, core below', 'Ocean above, crust below'],
+          0,
+          'Crust above and mantle rock below: two different kinds of rock. Seismic waves speed up as they cross into the mantle.',
+          'PREM, Table I and footnote, p. 308', 'prem1981',
         ),
       ],
     },
@@ -263,11 +391,11 @@ export const LOOPS = {
           'PREM, Table I, p. 308; ak135, Table 3, pp. 122–123', 'prem1981', 'ak1351995',
         ),
         item(
-          'Which way does heat cross it?',
-          ['From the core into the mantle', 'From the mantle into the core', 'No heat crosses it'],
+          'What changes most at the core–mantle boundary?',
+          ['Density jumps, from 5.6 to 9.9 g/cm^3^, as rock meets metal', 'The rock turns to ice', 'Nothing changes'],
           0,
-          'From the core into the mantle, which helps drive mantle convection. How much is highly uncertain: an estimated 5–13 TW.',
-          'Garnero et al. (2016), p. 481; Davies & Davies (2010), §4.8, p. 22', 'garnero2016', 'davies2010',
+          'The density jumps from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth, as the rocky mantle meets the liquid iron core.',
+          'PREM, Table I, p. 308', 'prem1981',
         ),
       ],
     },
@@ -635,6 +763,8 @@ export const LOOPS = {
     },
   },
 };
+
+for (const id of Object.keys(LOOPS.starter)) LOOPS.starter[id].see = LOOPS.alevel[id].see; // same pictures as Normal
 
 // Parts with no hand-written loop get a recall loop built from their own cited common questions: the learner thinks of the
 // answer, reveals it and says whether they knew it. No invented wrong options, so nothing new to check.

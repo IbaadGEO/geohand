@@ -62,16 +62,16 @@ function showBanner(msg, info = false) {
   banner.style.display = msg ? 'block' : 'none';
 }
 let toastTimer = 0;
-function toast(msg) {
+function toast(msg, ms = 1600) {
   const el = $('toast');
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
+  toastTimer = setTimeout(() => el.classList.remove("show"), ms);
 }
 
 // ------------------------------------------------------------------ scene + UI
-let level = loadLevel() || 'alevel';
+let level = loadLevel() || 'starter';
 let mode = 'explore'; // or 'lesson'
 let pendingSel = null; // part id to select once a level rebuild finishes
 let scene, quake;
@@ -365,6 +365,14 @@ function openPanel(open = true) {
 }
 $('panel-toggle').onclick = () => openPanel(!$('panel').classList.contains('open'));
 
+// a cue at the bottom of the panel while there is more to scroll to
+const panelEl = $('panel');
+const updateMore = () => panelEl.classList.toggle('more', panelEl.scrollTop + panelEl.clientHeight < panelEl.scrollHeight - 24);
+panelEl.addEventListener('scroll', updateMore, { passive: true });
+new ResizeObserver(updateMore).observe(panelEl);
+new MutationObserver(updateMore).observe(panelEl, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'open', 'class'] });
+$('panel-more').onclick = () => panelEl.scrollBy({ top: panelEl.clientHeight * 0.7, behavior: 'smooth' });
+
 $('part-learn').onclick = () => {
   openPanel();
   const i = scene.sel;
@@ -435,7 +443,7 @@ $('lesson-see').onclick = (e) => {
 function showPart(i) {
   const p = i >= 0 ? scene.parts[i] : null;
   layerPicker.value = p?.id || '';
-  panel.show(p ? EARTH[level].parts.find((c) => c.id === p.id) || null : null, REFS, p?.color, level === 'alevel');
+  panel.show(p ? EARTH[level].parts.find((c) => c.id === p.id) || null : null, REFS, p?.color, level === 'starter' || level === 'alevel');
   const button = $('part-pull');
   button.hidden = mode === 'lesson' || (!p && scene.isolatedPart < 0);
   button.textContent = scene.isolatedPart >= 0 ? 'Put all parts back' : 'Move this part aside';
@@ -569,6 +577,13 @@ function tourTick(dt) {
   if (!tour.paused && scene.pending < 0) tour.t += dt;
   const s = tour.steps[tour.i];
   if (s.check && !tour.revealed && tour.t >= CHECK_WAIT) revealCheck();
+  const clock = $('tour-clock'), asking = s.check && !tour.revealed;
+  clock.hidden = !asking;
+  if (asking) {
+    const left = Math.ceil(CHECK_WAIT - tour.t);
+    clock.style.setProperty('--left', `${(100 * (CHECK_WAIT - tour.t)) / CHECK_WAIT}%`);
+    clock.textContent = tour.paused ? `⏸ Paused: ${left} s left to answer. Press Resume when you are ready.` : `⏱ ${left} s left to answer. Press Pause if you need more time.`;
+  }
   $('tour-progress').style.width = `${Math.min(100, (100 * tour.t) / s.dur)}%`;
   if (tour.t >= s.dur) tourMove(1);
 }
@@ -689,6 +704,7 @@ async function startCamera() {
   $('start').classList.add('gone');
   $('start').inert = true;
   setTracking('Starting…', 'warn');
+  document.querySelector('details.controls').open = true; // the hand guide lives in Controls
   if (!navigator.mediaDevices?.getUserMedia || !window.isSecureContext) {
     enterMouseMode('The camera requires HTTPS or http://localhost.');
     return;
@@ -1263,6 +1279,7 @@ function introLabels() {
 
 // ------------------------------------------------------------------ main loop
 let lastT = performance.now() / 1000;
+let lowSince = 0, lowToastT = -99;
 function frame(now) {
   const t = now / 1000;
   const dt = Math.min(0.05, Math.max(0.001, t - lastT));
@@ -1272,6 +1289,12 @@ function frame(now) {
   if (freshFrame) {
     lastVideoTime = video.currentTime;
     const hands = tracker.detect(video, now);
+    // a hand resting low (often still on the mouse) is easy to lose: say so after a second near the bottom edge
+    if (hands.some((h) => h.landmarks[0].y > 0.86)) lowSince ||= t; else lowSince = 0;
+    if (lowSince && t - lowSince > 1 && t - lowToastT > 8) {
+      lowToastT = t;
+      toast("Lift your hand a little higher: it is near the bottom of the camera", 4000);
+    }
     perc = engine.update(hands, t, mapPoint, (video.videoWidth || 16) / (video.videoHeight || 9));
   }
   control(t, dt, freshFrame);

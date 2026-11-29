@@ -13,11 +13,11 @@ test('three questions with a valid answer and known sources', () => {
   }
 });
 test('0–1 right is Normal, 2 is Intermediate, 3 is Advanced', () => {
-  assert.deepEqual([0, 1, 2, 3].map(suggestLevel), ['alevel', 'alevel', 'undergrad', 'postgrad']);
+  assert.deepEqual([0, 1, 2, 3].map(suggestLevel), ['starter', 'alevel', 'undergrad', 'postgrad']);
   for (const n of [0, 1, 2, 3]) assert.ok(LEVEL_IDS.includes(suggestLevel(n)));
 });
 test('the summary names the level and what was known', () => {
   assert.equal(summary([true, true, false]), 'Suggested: Intermediate. You knew which layer is liquid and how deep the core starts.');
-  assert.equal(summary([false, false, false]), 'Suggested: Normal. A good place to start.');
+  assert.equal(summary([false, false, false]), 'Suggested: Beginner. A good place to start.');
   assert.equal(summary([true, true, true]), 'Suggested: Advanced. You knew which layer is liquid, how deep the core starts and that inner-core rotation is still debated.');
 });

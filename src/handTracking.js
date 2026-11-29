@@ -21,8 +21,8 @@ export class HandTracker {
           baseOptions: { modelAssetPath: MODEL, delegate },
           runningMode: 'VIDEO',
           numHands: 2,
-          minHandDetectionConfidence: 0.55,
-          minHandPresenceConfidence: 0.5,
+          minHandDetectionConfidence: 0.45, // lower so a hand partly out of frame at the bottom is still found
+          minHandPresenceConfidence: 0.45,
           minTrackingConfidence: 0.5,
         });
         this.ready = true;

@@ -140,6 +140,7 @@ export function buildEarth(level = 'alevel') {
 
   shells.forEach((id, n) => {
     let [top, base] = GEOMETRY[id];
+    if (id === 'mantle' && !ids.has('lithosphere')) top = GEOMETRY.crust[1]; // Beginner: one mantle straight under the crust
     if (id === 'lower-mantle' && ids.has('d-double-prime')) base = GEOMETRY['d-double-prime'][0];
     // under oceanic crust the lithospheric mantle starts at the oceanic Moho (White et al. 7 km), not 35 km
     const oceanTop = id === 'lithospheric-mantle' && ids.has('oceanic-crust');
