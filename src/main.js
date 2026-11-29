@@ -1,6 +1,6 @@
 import '@fontsource-variable/manrope'; // bundled with the app: no font request leaves the page
-import '@fontsource/barlow-semi-condensed/latin-500.css';
-import '@fontsource/barlow-semi-condensed/latin-600.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import './styles.css';
 import { HoloScene } from './scene.js';
@@ -1065,9 +1065,9 @@ function drawRing(h) {
   ringR.set(h.id, r);
   ctx.save();
   ctx.lineCap = 'round';
-  ctx.shadowColor = 'rgba(242, 201, 76, 0.9)';
+  ctx.shadowColor = 'rgba(255, 210, 63, 0.9)';
   ctx.shadowBlur = 14;
-  ctx.strokeStyle = 'rgba(242, 201, 76, 0.55)';
+  ctx.strokeStyle = 'rgba(255, 210, 63, 0.55)';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -1083,7 +1083,7 @@ function drawRing(h) {
     ctx.stroke();
   }
   ctx.restore();
-  if (p > 0.01 && !(p >= 1)) tipLabel(gestText[hold.shape].textContent, '#f2c94c', cx - r, cy + r + 18);
+  if (p > 0.01 && !(p >= 1)) tipLabel(gestText[hold.shape].textContent, '#ffd23f', cx - r, cy + r + 18);
 }
 
 function tipLabel(text, color, x, y) {
@@ -1101,10 +1101,10 @@ function tipLabel(text, color, x, y) {
 function drawZoom(a, b) {
   const x1 = a.palm.x * W, y1 = a.palm.y * H, x2 = b.palm.x * W, y2 = b.palm.y * H;
   ctx.save();
-  ctx.strokeStyle = 'rgba(242, 201, 76, 0.85)';
+  ctx.strokeStyle = 'rgba(255, 210, 63, 0.85)';
   ctx.setLineDash([6, 6]);
   ctx.lineWidth = 2;
-  ctx.shadowColor = 'rgba(242, 201, 76, 0.8)';
+  ctx.shadowColor = 'rgba(255, 210, 63, 0.8)';
   ctx.shadowBlur = 10;
   ctx.beginPath();
   ctx.moveTo(x1, y1);
@@ -1142,10 +1142,10 @@ function drawLabels() {
   ctx.save();
   ctx.globalAlpha = e;
   // each column is placed so its longest name (in the bold, picked style) stays on screen and clear of the side panel
-  const LABEL = '"Barlow Semi Condensed", system-ui, sans-serif';
-  const tag = (p) => p.name.toUpperCase();
+  const LABEL = '"Newsreader Variable", Georgia, serif';
+  const tag = (p) => p.name;
   ctx.font = `600 14px ${LABEL}`;
-  ctx.letterSpacing = '1px';
+  ctx.letterSpacing = '0px';
   const widest = (list) => Math.max(0, ...list.map((p) => ctx.measureText(tag(p)).width)) + 20;
   const colR = clamp(maxX + 80, panelR + 360, W - widest(right) - 8);
   const colL = clamp(minX - 80, panelR + widest(left) + 8, W - 400);

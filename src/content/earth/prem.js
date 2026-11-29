@@ -28,4 +28,3 @@ export function premAt(depthKm) {
   return { density: poly(row[1], x), vp: poly(row[2], x), vs: poly(row[3], x) };
 }
 
-export const PREM_SOURCE = { refs: ['prem1981'], where: 'PREM, Table I, p. 308' };

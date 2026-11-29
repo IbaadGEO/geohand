@@ -23,14 +23,14 @@
 
   <aside id="panel">
     <div class="brand">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#141a21" stroke="#d9b38c" stroke-width="1.2"/><path d="M1.5 16h29M16 1.5c-5 4-5 25 0 29" fill="none" stroke="#d9b38c" stroke-opacity=".35" stroke-width=".8"/><path d="M16 16 L16 1.5 A14.5 14.5 0 0 1 30.5 16 Z" fill="#d9b38c"/><path d="M16 16 L16 3 A13 13 0 0 1 29 16 Z" fill="#f07a3a"/><path d="M16 16 L16 8.4 A7.6 7.6 0 0 1 23.6 16 Z" fill="#ffd23f"/><path d="M16 16 L16 12.1 A3.9 3.9 0 0 1 19.9 16 Z" fill="#fff3b0"/></svg>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#1d1915" stroke="#d9b38c" stroke-width="1.2"/><path d="M1.5 16h29M16 1.5c-5 4-5 25 0 29" fill="none" stroke="#d9b38c" stroke-opacity=".35" stroke-width=".8"/><path d="M16 16 L16 1.5 A14.5 14.5 0 0 1 30.5 16 Z" fill="#d9b38c"/><path d="M16 16 L16 3 A13 13 0 0 1 29 16 Z" fill="#f07a3a"/><path d="M16 16 L16 8.4 A7.6 7.6 0 0 1 23.6 16 Z" fill="#ffd23f"/><path d="M16 16 L16 12.1 A3.9 3.9 0 0 1 19.9 16 Z" fill="#fff3b0"/></svg>
       <div><b>GeoHand</b><span>Layers · Waves · Evidence</span></div>
       <button type="button" id="panel-toggle" aria-expanded="false" aria-controls="panel">Menu</button>
     </div>
 
     <section class="levels" id="levels" aria-label="Level"></section>
     <p class="order-hint">Not sure where to start? Go from 1 to 3.</p>
-    <button type="button" id="tour-play"><i class="step-no">1</i>▶ Watch the tour <span>A short overview of the whole Earth, played for you</span></button>
+    <button type="button" id="tour-play"><i class="step-no">1</i>Watch the tour <span>A short overview of the whole Earth, played for you</span></button>
 
     <section class="mode">
       <h4 class="step-head"><i class="step-no">2</i>Lesson <span>Learn the layers one step at a time, or explore freely</span></h4>
@@ -48,7 +48,7 @@
         <button type="button" id="lesson-finish" hidden>Finish and start exploring</button>
       </div>
     </section>
-    <button type="button" id="mission-play"><i class="step-no">3</i>🌋 Earthquake mission <span>Best after the lesson: find out how we know part of Earth is liquid</span></button>
+    <button type="button" id="mission-play"><i class="step-no">3</i>Earthquake mission <span>Best after the lesson: find out how we know part of Earth is liquid</span></button>
 
 
     <div class="learning-tools">
@@ -169,14 +169,14 @@
 
   <div id="start">
     <div class="card">
-      <svg class="logo big" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#141a21" stroke="#d9b38c" stroke-width="1.2"/><path d="M1.5 16h29M16 1.5c-5 4-5 25 0 29" fill="none" stroke="#d9b38c" stroke-opacity=".35" stroke-width=".8"/><path d="M16 16 L16 1.5 A14.5 14.5 0 0 1 30.5 16 Z" fill="#d9b38c"/><path d="M16 16 L16 3 A13 13 0 0 1 29 16 Z" fill="#f07a3a"/><path d="M16 16 L16 8.4 A7.6 7.6 0 0 1 23.6 16 Z" fill="#ffd23f"/><path d="M16 16 L16 12.1 A3.9 3.9 0 0 1 19.9 16 Z" fill="#fff3b0"/></svg>
+      <svg class="logo big" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#1d1915" stroke="#d9b38c" stroke-width="1.2"/><path d="M1.5 16h29M16 1.5c-5 4-5 25 0 29" fill="none" stroke="#d9b38c" stroke-opacity=".35" stroke-width=".8"/><path d="M16 16 L16 1.5 A14.5 14.5 0 0 1 30.5 16 Z" fill="#d9b38c"/><path d="M16 16 L16 3 A13 13 0 0 1 29 16 Z" fill="#f07a3a"/><path d="M16 16 L16 8.4 A7.6 7.6 0 0 1 23.6 16 Z" fill="#ffd23f"/><path d="M16 16 L16 12.1 A3.9 3.9 0 0 1 19.9 16 Z" fill="#fff3b0"/></svg>
       <h1>GeoHand</h1>
       <p>Explore Earth’s interior with your hands or the mouse. With hands, camera processing stays in your browser; no camera footage is uploaded.</p>
       <div class="levels start-levels" id="start-levels" aria-label="Select your level"></div>
       <p id="level-who"></p>
       <button type="button" id="btn-place" class="link">Not sure which level? Answer 3 quick questions</button>
       <div id="place" hidden></div>
-      <div class="start-ways"><button id="btn-cam" class="primary">Use your hands<small>needs a camera</small></button><button id="btn-mouse" class="primary">Use the mouse</button></div>
+      <div class="start-ways"><button id="btn-cam" class="primary">Use your hands<small>needs a camera</small></button><button id="btn-mouse" class="ghost">Use the mouse</button></div>
       <button id="btn-tour" class="ghost">Watch the tour<small>a short overview, played for you</small></button>
       <small>With a mouse, click a layer to highlight it or drag it out. Drag the background to rotate and scroll to zoom. Use the arrow keys to move between layers; double-click or press R to reset.</small>
       <p class="credit">Made by Ibaad Sidik. Hand tracking built on <a href="https://github.com/tubakhxn/HoloHand-Gesture-Agent-3D" target="_blank" rel="noopener">HoloHand</a> by Tuba Khan.</p>

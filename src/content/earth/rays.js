@@ -89,4 +89,3 @@ export function quakeFacts() {
 // quakeFacts() takes about a second, so the page uses these; scripts/rays.test.mjs checks they still match it.
 export const QUAKE_FACTS = { p: [98, 141], s: 102, innerFrom: 133 };
 
-export const RAY_SOURCE = { refs: ['prem1981'], where: 'Calculated here from PREM, Table I, p. 308' };
