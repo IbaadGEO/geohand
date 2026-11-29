@@ -38,7 +38,7 @@ The content is organised into four levels. Each adds detail to the model and exp
 
 | Level | Focus | Parts | Questions |
 |---|---|---:|---:|
-| **Beginner** | For someone who has never studied the Earth: five big parts in plain words, with simple questions | 5 | 9 |
+| **Beginner** | For someone new to the topic: the five main parts, with simple questions | 5 | 9 |
 | **Normal** | The main layers and boundaries, explained in accessible language | 8 | 53 |
 | **Intermediate** | Additional structures, measurements and supporting evidence | 16 | 98 |
 | **Advanced** | More detailed seismic models, interpretations and unresolved questions | 21 | 125 |
@@ -68,9 +68,9 @@ Technical terms such as PREM, pyrolite and S waves are explained in simpler lang
 
 <img src="docs/media/views.webp" width="760" alt="The same cut-away Earth recoloured view by view while it turns: composition, behaviour, density, S-wave speed, temperature, crust thickness, lithosphere depth and SEMUCB-WM1 tomography, each with its cited key">
 
-The same cross-section can be viewed by **composition**, **physical behaviour**, **density** and **S-wave speed**. These views use published Earth models to illustrate why geological and seismic boundaries do not always describe the same thing.
+The same cross-section can be viewed by **composition**, **physical behaviour**, **density** and **S-wave speed**. These views use published Earth models to illustrate why geological and seismic boundaries do not always describe the same thing. Beginner and Normal show the Layers view only, without citations, to keep the screen simple; their guided activities still show the other views where they explain a point.
 
-The **Earthquake** view calculates P- and S-wave paths from PREM wave speeds and illustrates the resulting shadow zones. The paths are computed in the browser rather than manually drawn. Intermediate and Advanced levels also include crustal thickness from **CRUST1.0**, mantle temperature from **Katsura (2022)** and lithosphere depth derived from seafloor age using **Seton et al. (2020)** and **Fischer et al. (2010)**. Advanced adds a tomography section from **SEMUCB-WM1** (French and Romanowicz, 2014; EarthScope EMC, doi:10.17611/dp/emc.2023.semucbwm1.1), displayed with the authors' permission.
+The **Earthquake** view (Intermediate and Advanced) calculates P- and S-wave paths from PREM wave speeds and illustrates the resulting shadow zones. The paths are computed in the browser rather than manually drawn. Intermediate and Advanced levels also include crustal thickness from **CRUST1.0**, mantle temperature from **Katsura (2022)** and lithosphere depth derived from seafloor age using **Seton et al. (2020)** and **Fischer et al. (2010)**. Advanced adds a tomography section from **SEMUCB-WM1** (French and Romanowicz, 2014; EarthScope EMC, doi:10.17611/dp/emc.2023.semucbwm1.1), displayed with the authors' permission.
 
 <img src="docs/media/quake.webp" width="700" alt="The Earthquake view playing: P and S waves spread from an earthquake at the top, the P waves bend as they cross the liquid outer core, the S waves stop at its top, and the shadow zones appear on the far side">
 
@@ -78,7 +78,7 @@ The **Earthquake** view calculates P- and S-wave paths from PREM wave speeds and
 
 ### Guided lessons and activities
 
-<img src="docs/media/mission.webp" width="820" alt="The Earthquake mission: predicting that the outer core stops S waves, opening the Earth, finding the core–mantle boundary, watching the waves and explaining what they show">
+<img src="docs/media/mission.webp" width="820" alt="The Earthquake waves activity: predicting that the outer core stops S waves, opening the Earth, finding the core–mantle boundary, watching the waves and explaining what they show">
 
 <table>
 <tr>
@@ -89,9 +89,9 @@ The **Earthquake** view calculates P- and S-wave paths from PREM wave speeds and
 
 - **Learn a layer:** A short activity begins with a question, introduces the selected structure, shows the relevant evidence and ends with a short quiz.
 - **Guided lesson:** Work from the surface towards the centre, with activities including a comparison of oceanic and continental crust.
-- **Earthquake mission:** Identify where S waves stop, locate the core–mantle boundary and use the wave paths to explain the observations.
+- **Earthquake waves:** Identify where S waves stop, locate the core–mantle boundary and use the wave paths to explain the observations.
 - **Automatic tour:** Follow the Earth's layers without needing hand tracking or mouse input. Tour questions show a clock counting down 20 seconds to answer; Pause stops it.
-- **A suggested order:** The panel numbers the tour (1), the lesson (2) and the earthquake mission (3), so first-time users know where to start. A “More below” cue shows when the panel has more to scroll to, and the hand and mouse controls are listed under Controls.
+- **A suggested order:** The panel numbers the tour (1), the lesson (2) and the earthquake waves activity (3), so first-time users know where to start. A “More below” cue shows when the panel has more to scroll to, and the hand and mouse controls are listed under Controls.
 - **Help and feedback:** Replay a step, return to an earlier activity, ask a question or report a problem.
 
 ## Using GeoHand

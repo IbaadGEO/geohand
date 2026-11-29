@@ -1,6 +1,6 @@
 // "Colour by": layers, two ways to divide the Earth (composition, behaviour), or a PREM property at each depth.
 import { premAt } from '../content/earth/prem.js';
-import { renderRich } from './richText.js';
+import { renderRich, plainOn } from './richText.js';
 import { QUAKE_FACTS as QF } from '../content/earth/rays.js';
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -30,22 +30,22 @@ const items = (groups) => groups.map(([label, color]) => [label, color]);
 export const VIEWS = [
   { id: 'layers', label: 'Layers' },
   {
-    id: 'composition', label: 'Composition', title: 'Divided by what it’s made of', items: items(COMPOSITION),
+    id: 'composition', label: 'Composition', levels: ['undergrad', 'postgrad'], title: 'Divided by what it’s made of', items: items(COMPOSITION),
     note: 'Rudnick & Gao (2003), Table 11, p. 53; McDonough & Sun (1995), Table 4, p. 237 and Abstract, p. 223',
     caption: 'By what it’s made of: the Moho separates silica-rich crust from magnesium-rich mantle rock, and the core–mantle boundary separates rock from iron.',
   },
   {
-    id: 'behaviour', label: 'Behaviour', title: 'Divided by how it behaves', items: items(BEHAVIOUR),
+    id: 'behaviour', label: 'Behaviour', levels: ['undergrad', 'postgrad'], title: 'Divided by how it behaves', items: items(BEHAVIOUR),
     note: 'Garnero et al. (2016), p. 481; PREM, Table I and footnote, p. 308 (S-wave speeds; lid base at 80 km)',
     caption: 'By how it behaves: the base of the plates (80 km in this model) lies inside the mantle. Below it, PREM’s low-velocity zone: the same mantle rock, but S waves travel more slowly and are damped more.',
   },
-  { id: 'density', label: 'Density', title: 'Density (g/cm³)', min: 2.6, max: 13.1, lo: '#3a2208', hi: '#ffd58a', of: (km) => premAt(km).density, note: 'PREM, Table I, p. 308' },
-  { id: 'vs', label: 'S-wave speed', title: 'S-wave speed (km/s)', min: 0, max: 7.3, lo: '#0d1e33', hi: '#a8d0ff', of: (km) => premAt(km).vs, note: '0 means liquid: S waves cannot pass. PREM, Table I, p. 308' },
+  { id: 'density', label: 'Density', levels: ['undergrad', 'postgrad'], title: 'Density (g/cm³)', min: 2.6, max: 13.1, lo: '#3a2208', hi: '#ffd58a', of: (km) => premAt(km).density, note: 'PREM, Table I, p. 308' },
+  { id: 'vs', label: 'S-wave speed', levels: ['undergrad', 'postgrad'], title: 'S-wave speed (km/s)', min: 0, max: 7.3, lo: '#0d1e33', hi: '#a8d0ff', of: (km) => premAt(km).vs, note: '0 means liquid: S waves cannot pass. PREM, Table I, p. 308' },
 ];
 
 export const QUAKE_COLORS = { P: '#ffd58a', S: '#a8d0ff', pShadow: '#d55181', sShadow: '#3987e5' };
 VIEWS.push({
-  id: 'quake', label: 'Earthquake', title: 'Waves from an earthquake at the top',
+  id: 'quake', label: 'Earthquake', levels: ['undergrad', 'postgrad'], title: 'Waves from an earthquake at the top',
   items: [
     ['P waves: travel through solid and liquid', QUAKE_COLORS.P],
     ['S waves: stop at the liquid outer core', QUAKE_COLORS.S],
@@ -191,7 +191,7 @@ export function mountViewSwitch(host, legend, onChange, levelOf = () => null) {
         const ends = add(legend, 'span', 'ends');
         for (const e of v.ends || [v.min, v.max]) add(ends, 'span', '', String(e));
       }
-      add(legend, 'small', '', v.note);
+      if (!plainOn()) add(legend, 'small', '', v.note); // the source line; Beginner and Normal show none
       const extra = v.byLevel?.[levelOf()];
       if (extra) add(legend, 'small', 'by-level', extra);
       if (v.caption) compare(v, comparing);

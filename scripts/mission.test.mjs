@@ -15,6 +15,6 @@ test('the mission finds a part that exists at every level and cites known source
 
 test('the prediction note says whether the guess matched the evidence', () => {
   const names = Object.fromEntries(MISSION.steps.predict.options);
-  assert.equal(predictionNote('outer-core', names), 'You predicted the outer core: right.');
-  assert.equal(predictionNote('mantle', names), 'You predicted the mantle; the evidence points to the outer core.');
+  assert.equal(predictionNote('outer-core', names), 'You guessed the outer core. Correct.');
+  assert.equal(predictionNote('mantle', names), 'You guessed the mantle. The waves point to the outer core.');
 });

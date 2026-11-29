@@ -1,5 +1,5 @@
 // Info panel for the selected part or boundary. Top level is DOM-free so formatRef can be tested in node.
-import { renderRich } from './richText.js';
+import { renderRich, plainOn } from './richText.js';
 import { stateOf } from '../content/earth/states.js';
 import { termsIn } from '../content/earth/glossary.js';
 
@@ -47,7 +47,7 @@ export function mountPanel(root) {
     const order = [];
     const num = (id) => (order.includes(id) ? order : (order.push(id), order)).indexOf(id) + 1;
     // bracketed so a citation can't read as a power (g/cm³ then citation 1 is not cm³¹)
-    const cite = (ids) => (ids?.length ? `^[${ids.map(num).join(',')}]^` : '');
+    const cite = (ids) => (ids?.length && !plain ? `^[${ids.map(num).join(',')}]^` : '');
 
     const head = el('div', 'pc-name');
     const dot = el('i');
@@ -90,7 +90,7 @@ export function mountPanel(root) {
       for (const q of part.questions) {
         const d = el('details', 'q');
         d.append(el('summary', '', q.q), el('p', '', `${q.a}${cite(q.refs)}`));
-        if (q.where) d.append(el('p', 'where', q.where));
+        if (q.where && !plain) d.append(el('p', 'where', q.where));
         qs.append(d);
       }
       parts.push(qs);
@@ -113,7 +113,7 @@ export function mountPanel(root) {
       if (more && inMore.length) more.append(...words(inMore));
     }
 
-    if (order.length) {
+    if (order.length && !plain) {
       const ol = el('ol', 'refs');
       for (const id of order) {
         const r = refs[id];
@@ -160,7 +160,7 @@ export function mountSearch(slot, { find, levelLabel, currentLevel, onAsk }) {
       const s = el('summary', '', h.q);
       if (h.level !== currentLevel()) s.append(el('span', 'tag ghost', levelLabel(h.level)));
       d.append(s, el('p', '', h.a));
-      if (h.where) d.append(el('p', 'where', h.where));
+      if (h.where && !plainOn()) d.append(el('p', 'where', h.where));
       return d;
     });
     if (!hits.length && query.trim().length >= 5) {

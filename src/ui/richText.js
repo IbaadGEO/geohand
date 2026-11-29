@@ -13,10 +13,17 @@ export function parseRich(text) {
   return out;
 }
 
+// Beginner and Normal hide citations: a bracket that names a year, page, table, PREM or "et al" is dropped
+let plain = false;
+export const setPlain = (on) => { plain = on; };
+export const plainOn = () => plain;
+const CITE = /\s*\((?=[^()]*(?:\b(?:1[89]|20)\d\d[a-z]?\b(?!\s*(?:K|km|°|m\b))|\bet al\b|\bpp?\. ?\d|\bPREM\b|\bTable [IVX\d]))[^()]*\)/g;
+export const stripCites = (text) => String(text).replace(CITE, '');
+
 /** The only path from content or visitor text to the DOM: text nodes and <i>/<sup>/<sub> set via textContent. */
 export function renderRich(el, text) {
   el.replaceChildren(
-    ...parseRich(text ?? '').map(({ t, s }) => {
+    ...parseRich(plain ? stripCites(text ?? '') : text ?? '').map(({ t, s }) => {
       if (t === 'text') return document.createTextNode(s);
       const n = document.createElement(t);
       n.textContent = s;

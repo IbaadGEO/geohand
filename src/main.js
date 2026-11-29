@@ -30,7 +30,7 @@ import { mountPanel, mountSearch, shortRef } from './ui/panel.js';
 import { searchBank } from './ui/search.js';
 import { openAsk, browserName } from './ui/ask.js';
 import { mountPlacement } from './ui/placement.js';
-import { renderRich } from './ui/richText.js';
+import { renderRich, setPlain, plainOn } from './ui/richText.js';
 import { MISSION, MISSION_STEPS, predictionNote } from './content/earth/mission.js';
 import { createIntro, labelsOpen } from './ui/intro.js';
 import { Lesson } from './lesson.js';
@@ -161,6 +161,7 @@ for (const host of [$('levels'), $('start-levels')]) {
   }
 }
 const markLevel = () => {
+  setPlain(level === 'starter' || level === 'alevel'); // Beginner and Normal: no citations or source lines
   levelButtons.forEach((b) => b.classList.toggle('on', b.dataset.level === level));
   $('level-who').textContent = `${LEVELS.find((l) => l.id === level).who} ${EARTH[level].parts.length} parts.`;
 };
@@ -219,7 +220,7 @@ function enterStep() {
   $('lesson-count').textContent = `Step ${lesson.i + 1} of ${lesson.steps.length}`;
   renderRich($('lesson-text'), s.text);
   const sources = s.where || s.refs?.map((id) => shortRef(REFS[id])).join('; ');
-  $('lesson-src').textContent = sources ? `Sources: ${sources}` : '';
+  $('lesson-src').textContent = sources && !plainOn() ? `Sources: ${sources}` : '';
   fillSee($('lesson-see'), s.focus);
   if (walkthroughPlaying || s.activity) $('lesson-see').hidden = true;
   $('lesson-back').disabled = lesson.i === 0;
@@ -443,7 +444,7 @@ $('lesson-see').onclick = (e) => {
 function showPart(i) {
   const p = i >= 0 ? scene.parts[i] : null;
   layerPicker.value = p?.id || '';
-  panel.show(p ? EARTH[level].parts.find((c) => c.id === p.id) || null : null, REFS, p?.color, level === 'starter' || level === 'alevel');
+  panel.show(p ? EARTH[level].parts.find((c) => c.id === p.id) || null : null, REFS, p?.color, plainOn());
   const button = $('part-pull');
   button.hidden = mode === 'lesson' || (!p && scene.isolatedPart < 0);
   button.textContent = scene.isolatedPart >= 0 ? 'Put all parts back' : 'Move this part aside';
@@ -671,6 +672,7 @@ function syncViews() {
     b.hidden = Boolean(v.levels && !v.levels.includes(level));
     if (b.hidden && b.getAttribute('aria-pressed') === 'true') views.select(0);
   });
+  $('views').hidden = document.querySelectorAll('#views [data-view]:not([hidden])').length < 2; // Layers alone needs no switch
   views.refresh(); // level-specific legend notes
 }
 syncViews();
@@ -942,7 +944,7 @@ mountStuck($('stuck'), $('stuck-menu'), {
     if (tour) return { names: tour.steps.map((s) => s.title), at: tour.i, back: () => tourMove(-1), replay: showTourStep, jump: (k) => { tour.i = k; showTourStep(); } };
     return null;
   },
-  idle: [['Reset the model', resetAll], ['Earthquake mission', () => startMission()], ['Watch the tour', startTour], ['Replay the intro', () => { resetAll(); startIntro(true); }]],
+  idle: [['Reset the model', resetAll], ['Earthquake waves', () => startMission()], ['Watch the tour', startTour], ['Replay the intro', () => { resetAll(); startIntro(true); }]],
   ask() {
     const bank = document.querySelector('.question-bank');
     bank.open = true;
@@ -1293,7 +1295,7 @@ function frame(now) {
     if (hands.some((h) => h.landmarks[0].y > 0.86)) lowSince ||= t; else lowSince = 0;
     if (lowSince && t - lowSince > 1 && t - lowToastT > 8) {
       lowToastT = t;
-      toast("Lift your hand a little higher: it is near the bottom of the camera", 4000);
+      toast("Lift your hand higher. It is too low for the camera.", 4000);
     }
     perc = engine.update(hands, t, mapPoint, (video.videoWidth || 16) / (video.videoHeight || 9));
   }
@@ -1426,7 +1428,7 @@ function showMission() {
       next.textContent = 'Finish';
     }));
   } else {
-    say('Mission complete: the waves showed you that the outer core is liquid. Carry on with the outer core, or explore on your own.');
+    say('Done. The waves show that the outer core is liquid. Keep exploring the outer core, or look around.');
     choice('Learn more about the outer core', () => {
       endMission();
       missionSelect(0);

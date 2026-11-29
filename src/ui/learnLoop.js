@@ -1,7 +1,7 @@
 // The drill-in for one layer: question -> where it is -> why it happens -> your turn -> the evidence -> tests -> recap.
 // Each stage keeps a picture of the model, so the Stuck? menu can go back, replay a stage or jump to one.
 // Progress is a per-viewer convenience kept in this browser only.
-import { renderRich } from './richText.js';
+import { renderRich, plainOn } from './richText.js';
 import { showCrustActivity } from './crustActivity.js';
 
 const KEY = 'geohand-progress';
@@ -31,7 +31,7 @@ const el = (parent, tag, cls, text) => {
 };
 
 /** Stage names for a loop, in order (shown in the Stuck? menu). */
-export const stageNames = (loop) => ['Question', 'Where it is', 'How it works', 'Your turn', 'Supporting evidence', ...loop.tests.map((_, k) => `Test ${k + 1}`)];
+export const stageNames = (loop) => ['First guess', 'Where it is', 'How it works', 'Your turn', 'Evidence', ...loop.tests.map((_, k) => `Test ${k + 1}`)];
 
 /**
  * Runs the drill-in in `host`. part = content part (title, short, simplification, numbers), loop = LOOPS entry.
@@ -77,7 +77,7 @@ export function runLoop(host, { level, part, loop, model, onClose, hands = false
       button(opts, 'Show the answer', 'learn-option').onclick = () => {
         opts.replaceChildren();
         el(fb, 'p', '', it.explain);
-        el(fb, 'p', 'where', `Source: ${it.where}`);
+        if (!plainOn()) el(fb, 'p', 'where', `Source: ${it.where}`);
         el(fb, 'p', 'learn-q', 'Did you know it?');
         const row = el(fb, 'div', 'learn-row');
         button(row, 'Yes, I knew it', 'primary').onclick = () => then(true);
@@ -95,9 +95,9 @@ export function runLoop(host, { level, part, loop, model, onClose, hands = false
           else if (x === b) x.classList.add('wrong');
         });
         fb.replaceChildren();
-        el(fb, 'p', right ? 'ok' : 'no', checkOnly ? (right ? 'Correct.' : 'Not quite. The next steps explain the answer.') : right ? 'Correct.' : 'Not quite.');
+        el(fb, 'p', right ? 'ok' : 'no', checkOnly ? (right ? 'Correct.' : 'Not quite. The next steps show why.') : right ? 'Correct.' : 'Not quite.');
         el(fb, 'p', '', it.explain);
-        el(fb, 'p', 'where', `Source: ${it.where}`);
+        if (!plainOn()) el(fb, 'p', 'where', `Source: ${it.where}`);
         const row = el(fb, 'div', 'learn-row');
         if (!right && !checkOnly) button(row, 'Review the explanation', 'ghost').onclick = () => go(2);
         button(row, 'Next', 'primary').onclick = () => then(right);
@@ -130,7 +130,7 @@ export function runLoop(host, { level, part, loop, model, onClose, hands = false
       // a real task: find the part on the opened model yourself
       setup: () => model.seek(),
       show: (body) => {
-        el(body, 'p', 'learn-q', hands ? `Find it yourself: point at the ${title} on the model and hold still.` : `Find it yourself: click the ${title} on the model.`);
+        el(body, 'p', 'learn-q', hands ? `Point at the ${title} on the model and hold.` : `Click the ${title} on the model.`);
         el(body, 'p', 'where', hands ? 'Move an open hand to turn the Earth for a better look.' : 'Drag to turn the Earth for a better look.');
         const fb = el(body, 'div', 'learn-feedback');
         fb.setAttribute('aria-live', 'polite');
@@ -141,7 +141,7 @@ export function runLoop(host, { level, part, loop, model, onClose, hands = false
         on.onclick = () => go(at + 1);
         const found = (ok, name, shown = false) => {
           fb.replaceChildren();
-          el(fb, 'p', ok ? 'ok' : 'no', shown ? `Here it is: the ${title}. Note where it sits, then go on.` : ok ? `Found it: the ${title}.` : `That is the ${lower(name)}. Try again.`);
+          el(fb, 'p', ok ? 'ok' : 'no', shown ? `Here is the ${title}.` : ok ? `Found it. That is the ${title}.` : `That is the ${lower(name)}. Try again.`);
           if (ok) {
             on.disabled = false;
             help.remove();
@@ -191,7 +191,7 @@ export function runLoop(host, { level, part, loop, model, onClose, hands = false
     const body = el(host, 'div', 'learn-body');
     el(body, 'p', 'learn-score', loop.recall
       ? `You said you knew ${before ? 'the opening answer and ' : ''}${score} of ${loop.tests.length} answers. Answers marked “Not yet” are worth another look.`
-      : `Before: ${before ? 'you already knew the opening answer' : 'the opening answer was new to you'}. Now: ${score} of ${loop.tests.length} correct.`);
+      : `${before ? 'Your first guess was right. ' : ''}You scored ${score} of ${loop.tests.length}.`);
     el(body, 'p', '', score === loop.tests.length ? 'You’ve completed this layer.' : 'Try the questions you missed again.');
     const row = el(body, 'div', 'learn-row');
     button(row, 'Try again', 'ghost').onclick = () => { results.length = 0; go(0); };

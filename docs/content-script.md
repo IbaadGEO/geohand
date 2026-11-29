@@ -8,20 +8,29 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 
 - GeoHand | Explore Earth’s interior using your hands
 - GeoHand
-- Explore what lies beneath the surface.
+- Layers · Waves · Evidence
+- Menu
 - Level
-- ▶ Watch the tour
-- A short overview of the whole Earth, played for you
-- 🌋 Earthquake mission
-- Find out how we know part of Earth is liquid
+- New here? Do 1, 2 and 3 in order.
+- Watch the tour
+- A short guided tour of the Earth
+- Lesson
+- Go through the layers one by one
 - Mode
 - Explore
-- Lesson
 - Back
 - Next
 - Play this lesson for me
 - See it
 - Finish and start exploring
+- Earthquake waves
+- How we know the outer core is liquid
+- Choose a layer or boundary
+- Move this part aside
+- Learn about this part
+- Start the lesson here
+- Ask a question
+- Controls
 - Hand controls
 - Keep your hand still until the ring fills
 - Open your hand and move it
@@ -29,25 +38,29 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Make a peace sign and hold it still
 - Next layer
 - Point at a part or button and hold
-- Its name shows at your fingertip; it is picked when the ring fills
+- Its name appears at your finger. Hold until the ring fills.
 - Open both hands, then pull them apart
-- Open the Earth; “Put Earth back together” closes it (in the mission, “Close the mission”). Pointing at a closed Earth and holding opens it too.
+- Opens the Earth. Point at “Put Earth back together” to close it.
 - Move two fists apart or together
 - Zoom in or out
 - Point at “Put Earth back together”
 - Reset the model
-- Choose a layer or boundary
-- Move this part aside
-- Learn about this part
-- Start the lesson here
-- Ask a question
-- Controls
+- Mouse controls
+- Click a layer
+- Highlight it and see its card
+- Drag a layer
+- Pull it out of the Earth
+- Drag the background
+- Turn the Earth. Scroll to zoom.
+- Arrow keys
+- Move between layers. Press R to reset.
 - Loading…
 - Hand tracking
 - Off
 - Pull apart
 - Auto-spin
 - Reset view
+- More below ↓
 - Camera background
 - Hand skeleton
 - Show all labels
@@ -62,23 +75,19 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Getting started
 - Pull it apart
 - Skip the intro
-- Mission
-- Close the mission
-- This part
 - Close
+- This part
 - Put Earth back together
-- Explore Earth’s interior with your hands or the mouse. With hands, camera processing stays in your browser; no camera footage is uploaded.
+- Explore inside the Earth with your hands or a mouse. The camera feed stays on your device and is never uploaded.
 - Select your level
-- Not sure which level? Answer 3 quick questions
+- Not sure which level? Take a 3-question quiz
 - Use your hands
 - needs a camera
 - Use the mouse
-- Watch the tour
-- a short overview, played for you
-- With a mouse, click a layer to highlight it or drag it out. Drag the background to rotate and scroll to zoom. Use the arrow keys to move between layers; double-click or press R to reset.
+- a short guided tour
+- Click a layer to select it, or drag it out. Drag the background to turn the Earth. Scroll to zoom. Press R to reset.
 - Made by Ibaad Sidik. Hand tracking built on
 - HoloHand
-- by Tuba Khan.
 
 ## 2. Views (top bar) and their legends
 
@@ -201,9 +210,10 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 
 ## Levels (start screen)
 
-- **Normal:** Start here. The main layers, in everyday words.
-- **Intermediate:** More layers, with the numbers and where they come from.
-- **Advanced:** What scientists still argue about, with exact sources.
+- **Beginner:** New to this? Start here.
+- **Normal:** The main layers, explained simply.
+- **Intermediate:** More layers, with measurements and sources.
+- **Advanced:** Open questions scientists still debate.
 
 ## Words used here (glossary, Normal level)
 
@@ -217,23 +227,23 @@ Shown under a part, beside the text that uses the word.
 
 ## Earthquake mission
 
-**Mission: how can an earthquake show that part of Earth is liquid?**
+**Earthquake waves**
 
-1. Predict: An earthquake sends out several kinds of wave. This mission follows the two that travel through Earth’s interior, called body waves: P waves and shear (S) waves. S waves cannot travel through liquid. Which layer do you think stops them?
+1. Predict: Earthquakes send waves through the Earth. One kind, S waves, cannot travel through liquid. Which layer stops them?
    - The crust
    - The mantle
    - The outer core
    - The inner core
-2. Open: Open the Earth to look inside: open both hands and pull them apart, or point at the Earth and hold. / Open the Earth to look inside: press Pull it apart, or the space bar.
-3. Find: Find the boundary between rock and metal, the core–mantle boundary. Point at it and hold. / Find the boundary between rock and metal, the core–mantle boundary. Click it.
-   - Found: Found it: the core–mantle boundary, 2,891 km down. Below it is the outer core, now pulled aside.
-   - Show me: Here it is: the core–mantle boundary, 2,891 km down. Below it is the outer core, now pulled aside.
-4. Evidence (Earthquake view): Now the evidence: waves from an earthquake at the top, calculated here from PREM, a reference model fitted to earthquake recordings (Dziewonski & Anderson 1981, Abstract, p. 297). Many paths curve back up through the mantle. Follow the ones that reach the core: the amber P waves cross the outer core, bending as they slow down, while the blue direct S waves stop at its top.
+2. Open: Open the Earth. Open both hands and pull them apart, or point at the Earth and hold. / Open the Earth. Press Pull it apart or the space bar.
+3. Find: Find the core–mantle boundary, where rock meets metal. Point at it and hold. / Find the core–mantle boundary, where rock meets metal. Click it.
+   - Found: Found it. The core–mantle boundary is 2,891 km down. The outer core below it is pulled aside.
+   - Show me: Here it is. The core–mantle boundary is 2,891 km down. The outer core below it is pulled aside.
+4. Evidence (Earthquake view): These are waves from an earthquake at the top (paths calculated from PREM, Dziewonski & Anderson 1981, Abstract, p. 297). Amber P waves cross the outer core. Blue S waves stop at its top.
 5. Explain: What does that tell us about the outer core?
-   - ✔ It is liquid: S waves cannot pass through it
+   - ✔ It is liquid
    - It is hotter than the mantle
    - It is denser than the mantle
-   - Explanation: It is liquid. PREM gives the outer core an S-wave speed of 0, so direct S waves cannot cross it, while P waves can. Density does jump at this boundary, from 5.57 to 9.90 g/cm^3^, but that is not what stops S waves. (PREM, Table I, p. 308)
+   - Explanation: It is liquid. S waves cannot cross a liquid, and none get through the outer core. P waves can. The density does jump here, from 5.57 to 9.90 g/cm^3^, but that is not what stops S waves. (PREM, Table I, p. 308)
 
 ## 3. How each part behaves (state labels)
 
@@ -268,6 +278,8 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - s last question, so the tour never asks the drill-in
 - ${tour.i + 1} of ${tour.steps.length}
 - ${lead}${s.check.explain} (${s.check.where})
+- ⏸ Paused: ${left} s left to answer. Press Resume when you are ready.
+- ⏱ ${left} s left to answer. Press Pause if you need more time.
 - ${VIEWS[i].label} data could not be loaded
 - See it in ${VIEWS[i].label}
 - The camera requires HTTPS or http://localhost.
@@ -283,12 +295,13 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Hold to open the Earth
 - Move to a layer to pick it
 - Reset the model
-- Earthquake mission
+- Earthquake waves
 - Watch the tour
 - Replay the intro
 - Open both hands to pull apart, or make two fists to zoom
 - Both hands open · pull apart to open
 - Two fists · move apart to zoom
+- "Newsreader Variable", Georgia, serif
 - This is Earth
 - Open your hand and move it to turn the Earth.
 - Drag the Earth to turn it.
@@ -299,13 +312,14 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Click any part to see what it is about.
 - ${intro.turned * 100}%
 - ${intro.index + 1} of 3
+- Lift your hand higher. It is too low for the camera.
 - Put back together
 - Step ${mission.i + 1} of ${MISSION_STEPS.length - 1}
 - Pull it apart
 - See the evidence
 - The Earth is already open, so step 2 is done.
 - I have seen it
-- Mission complete: the waves showed you that the outer core is liquid. Carry on with the outer core, or explore on your own.
+- Done. The waves show that the outer core is liquid. Keep exploring the outer core, or look around.
 - Learn more about the outer core
 - Explore on my own
 
@@ -320,30 +334,29 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 ### src/ui/learnLoop.js
 
 - How it works
-- Supporting evidence
 - Test ${k + 1}
 - ${names[at]}: ${part.title}
 - ${at + 1} of ${names.length}
 - Show the answer
 - Source: ${it.where}
 - Yes, I knew it
-- Not quite. The next steps explain the answer.
+- Not quite. The next steps show why.
 - Review the explanation
 - This is the ${title}, highlighted in the model.
 - How it is drawn: ${part.simplification}
 - Compare the two cross-sections.
-- Find it yourself: point at the ${title} on the model and hold still.
-- Find it yourself: click the ${title} on the model.
+- Point at the ${title} on the model and hold.
+- Click the ${title} on the model.
 - Move an open hand to turn the Earth for a better look.
 - Drag to turn the Earth for a better look.
 - View the evidence
-- Here it is: the ${title}. Note where it sits, then go on.
-- Found it: the ${title}.
+- Here is the ${title}.
+- Found it. That is the ${title}.
 - ${n.value} (${n.where})
 - Test yourself
 - ${part.title}: done
 - You said you knew ${before ? 'the opening answer and ' : ''}${score} of ${loop.tests.length} answers. Answers marked “Not yet” are worth another look.
-- Before: ${before ? 'you already knew the opening answer' : 'the opening answer was new to you'}. Now: ${score} of ${loop.tests.length} correct.
+- ${before ? 'Your first guess was right. ' : ''}You scored ${score} of ${loop.tests.length}.
 - You’ve completed this layer.
 - Try the questions you missed again.
 - Return to the layer
@@ -399,6 +412,246 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Your question
 - Your question is sent with the level and the part you have selected. Camera data is never sent, and no IP address is stored. Answered questions may appear anonymously in the README.
 - Sent with your report: the level, mouse or hands, the view, what was running, your browser and screen size. No camera images, screenshots or IP address.
+
+## Beginner
+
+### Guided lesson (Beginner)
+
+1. **[crust]** This is the crust: the thin, hard, rocky outside of the Earth. Under the oceans it is about 7 km thick; under the land, about 40 km.
+   - Sources: White et al. (1992), p. 19,683; Mooney et al. (1998), Plate 1, p. 733
+2. **[mantle]** Under the crust is the mantle, hot rock down to about 2,890 km. It is solid, but over millions of years it slowly flows.
+   - Sources: PREM, Table I, p. 308; Garnero et al. (2016), p. 481
+3. **[cmb]** About 2,890 km down, the rocky mantle meets the metal core. The metal below is much heavier than the rock above.
+   - Sources: PREM, Table I, p. 308
+4. **[outer-core]** The outer core is liquid metal, mostly iron and nickel. As it moves, it makes Earth’s magnetic field.
+   - Sources: PREM, Table I, p. 308; Song & Richards (1996), p. 221
+5. **[inner-core]** At the centre is a solid ball of iron, about 1,220 km from middle to edge, slowly growing as liquid metal freezes onto it.
+   - Sources: Song & Richards (1996), p. 221
+
+### Tour (Beginner)
+
+- Opening: Beginner tour: 5 parts, from the surface down to the centre.
+- Each part: its Summary (below), plus the last question of its drill-in when that drill-in is multiple choice.
+- Closing: Back to the whole Earth. Pick a layer to look closer, or play the tour again.
+
+### Beginner · Crust
+
+*id: crust · layer*
+
+**Summary:** The crust is the thin, hard, rocky outside of the Earth: the ground under your feet and under the sea. Under the oceans it is about 7 km thick. Under the land it is about 40 km thick on average (White et al. 1992; Mooney et al. 1998).
+
+**More detail:** From the surface to the centre of the Earth is 6,371 km (PREM). Next to that, the crust is very thin: about 7 km under the oceans and about 40 km under the land on average, up to about 70 km under Tibet (White et al. 1992, p. 19,683; Mooney et al. 1998, Plate 1, p. 733).
+
+**How it is drawn:** all crust is drawn as one 35 km layer, shown about 4 times thicker than true scale so you can see it.
+
+**Cited numbers:**
+
+- Thickness under the oceans: about 7 km (white1992: Abstract, p. 19,683)
+- Thickness under the land: about 40 km on average (mooney1998: Plate 1 caption, p. 733)
+
+**Common questions:**
+
+1. Q: Is the crust thick?
+   A: No. Compared with the 6,371 km to the centre of the Earth it is thin: about 7 km under the oceans and about 40 km under the land on average.
+   Source: White et al., p. 19,683; Mooney et al., Plate 1, p. 733; PREM, Table I, p. 308 [white1992, mooney1998, prem1981]
+2. Q: Is the crust thicker under the sea or under the land?
+   A: Under the land: about 40 km on average, against about 7 km under the oceans.
+   Source: White et al., p. 19,683; Mooney et al., Plate 1, p. 733 [white1992, mooney1998]
+
+**Learn about this part (drill-in):**
+
+- How it works: crust comparison activity
+- Opening question: What is the crust?
+  - ✔ The thin rocky outside of the Earth
+  - A layer of liquid metal
+  - The air around the Earth
+  - Explanation: The crust is the thin, hard, rocky outside of the Earth: the ground under your feet and under the sea.
+  - Source: White et al. (1992), p. 19,683; Mooney et al. (1998), p. 733
+- Test 1: Where is the crust thicker?
+  - Under the oceans
+  - ✔ Under the land
+  - Explanation: Under the land: about 40 km on average, against about 7 km under the oceans.
+  - Source: White et al. (1992), p. 19,683; Mooney et al. (1998), Plate 1, p. 733
+- Test 2: About how thick is the crust under the oceans?
+  - ✔ About 7 km
+  - About 700 km
+  - About 7,000 km
+  - Explanation: About 7 km.
+  - Source: White et al. (1992), p. 19,683
+
+### Beginner · Mantle
+
+*id: mantle · layer*
+
+**Summary:** Under the crust is the mantle: a very thick layer of hot rock that goes down to about 2,890 km, nearly halfway to the centre. It is solid, but over millions of years it slowly flows (PREM, Table I, p. 308; Garnero et al. 2016, p. 481).
+
+**More detail:** Earthquakes send out waves that travel through the Earth. One kind, the S wave, can only travel through solids, and S waves pass through the mantle: that is how we know it is solid (PREM, Table I, p. 308). Heat from the core below, and from natural radioactivity inside the rock, keeps the mantle moving very slowly (Garnero et al. 2016, p. 481).
+
+**How it is drawn:** the top of the mantle, which moves with the crust as part of the plates, is drawn as part of this one layer.
+
+**Cited numbers:**
+
+- How deep it goes: to about 2,890 km (prem1981: Table I, p. 308)
+
+**Common questions:**
+
+1. Q: Is the mantle liquid?
+   A: No, it is solid rock: S waves, which cannot travel through liquid, pass through it. Over millions of years it still flows very slowly.
+   Source: PREM, Table I, p. 308; Garnero et al., p. 481 [prem1981, garnero2016]
+2. Q: How deep does the mantle go?
+   A: To about 2,890 km, nearly halfway to the centre of the Earth.
+   Source: PREM, Table I, p. 308 [prem1981]
+
+**Learn about this part (drill-in):**
+
+- How it works: [layers view] In the cross-section, blue slabs of old plate sink, and pale plumes of hot rock rise from near the core. Where they sit is illustrative, and the speeds are not to scale.
+- Opening question: What is under the crust?
+  - ✔ The mantle, a thick layer of hot rock
+  - Water
+  - The centre of the Earth
+  - Explanation: The mantle: a very thick layer of hot rock, down to about 2,890 km.
+  - Source: PREM, Table I, p. 308
+- Test 1: Is the mantle solid or liquid?
+  - ✔ Solid rock that flows very slowly
+  - Liquid, like lava
+  - Explanation: Solid. S waves, which cannot travel through liquid, pass through it. Over millions of years it still flows very slowly.
+  - Source: PREM, Table I, p. 308; Garnero et al. (2016), p. 481
+- Test 2: How deep does the mantle go?
+  - About 40 km
+  - ✔ About 2,890 km
+  - All the way to the centre
+  - Explanation: To about 2,890 km, nearly halfway to the centre of the Earth.
+  - Source: PREM, Table I, p. 308
+
+### Beginner · Outer core
+
+*id: outer-core · layer*
+
+**Summary:** Deeper still is the outer core: liquid metal, mostly iron and nickel, from about 2,890 to 5,150 km down. As the liquid moves, it makes Earth’s magnetic field (PREM, Table I, p. 308; McDonough & Sun 1995, p. 223; Song & Richards 1996, p. 221).
+
+**More detail:** S waves, the earthquake waves that cannot travel through liquid, do not get through the outer core. That is how we know it is liquid (PREM, Table I, p. 308). It is mostly iron with some nickel (McDonough & Sun 1995, p. 223), and its movement keeps Earth’s magnetic field going (Song & Richards 1996, p. 221).
+
+**How it is drawn:** drawn as one even layer of liquid metal.
+
+**Cited numbers:**
+
+- Made of: liquid metal: mostly iron, with some nickel (mcdonough1995: Abstract, p. 223)
+- How deep: about 2,890–5,150 km (prem1981: Table I, p. 308)
+
+**Common questions:**
+
+1. Q: How do we know the outer core is liquid?
+   A: S waves from earthquakes cannot travel through liquid, and none get through the outer core.
+   Source: PREM, Table I, p. 308 [prem1981]
+2. Q: What makes Earth’s magnetic field?
+   A: The moving liquid metal in the outer core.
+   Source: Song & Richards, p. 221 [song1996]
+
+**Learn about this part (drill-in):**
+
+- How it works: [quake view] Follow the blue S waves: every one stops at the outer core. The amber P waves cross it, bending as they slow down.
+- Opening question: Is the outer core solid or liquid?
+  - Solid
+  - ✔ Liquid
+  - Explanation: Liquid metal, mostly iron and nickel.
+  - Source: PREM, Table I, p. 308; McDonough & Sun (1995), p. 223
+- Test 1: What is the outer core made of?
+  - Rock
+  - ✔ Mostly iron and nickel
+  - Water and ice
+  - Explanation: Liquid metal, mostly iron and nickel.
+  - Source: McDonough & Sun (1995), p. 223
+- Test 2: What does the moving liquid in the outer core make?
+  - Earthquakes
+  - ✔ Earth’s magnetic field
+  - Volcanoes
+  - Explanation: Earth’s magnetic field.
+  - Source: Song & Richards (1996), p. 221
+
+### Beginner · Inner core
+
+*id: inner-core · layer*
+
+**Summary:** At the very centre is the inner core: a solid ball of iron about 1,220 km from its middle to its edge. It is very hot, about 5,000–6,000 K, and it slowly grows as liquid metal freezes onto it (Song & Richards 1996, p. 221; Hirose et al. 2013, p. 658).
+
+**More detail:** S waves travel through the inner core again, so it is solid (PREM, Table I, p. 308). The core has been cooling since it formed, and as it cools, liquid iron from the outer core freezes onto the inner core, so it slowly grows (Song & Richards 1996, p. 221).
+
+**How it is drawn:** drawn as a plain solid ball.
+
+**Cited numbers:**
+
+- Size: about 1,220 km from its middle to its edge (song1996: p. 221)
+- Temperature at the centre: about 5,000–6,000 K (hirose2013: p. 658)
+
+**Common questions:**
+
+1. Q: Is the centre of the Earth liquid or solid?
+   A: Solid: S waves pass through the inner core, and they cannot cross a liquid.
+   Source: PREM, Table I, p. 308 [prem1981]
+2. Q: Is the inner core growing?
+   A: Yes, slowly, as liquid iron from the outer core freezes onto it.
+   Source: Song & Richards, p. 221 [song1996]
+
+**Learn about this part (drill-in):**
+
+- How it works: [vs view] The cross-section is coloured by S-wave speed. The outer core is dark: 0, liquid. The inner core lights up again: S waves pass, so it is solid.
+- Opening question: What is at the very centre of the Earth?
+  - ✔ A solid ball of iron
+  - An empty space
+  - A pool of lava
+  - Explanation: A solid ball of iron about 1,220 km from its middle to its edge.
+  - Source: Song & Richards (1996), p. 221
+- Test 1: Is the inner core hot?
+  - No, it is cold
+  - ✔ Yes, very hot: about 5,000–6,000 K
+  - Explanation: Yes, very hot: about 5,000–6,000 K.
+  - Source: Hirose et al. (2013), p. 658
+- Test 2: Is the inner core growing?
+  - ✔ Yes, slowly, as liquid metal freezes onto it
+  - No, it is shrinking
+  - Explanation: Yes, slowly, as liquid iron from the outer core freezes onto it.
+  - Source: Song & Richards (1996), p. 221
+
+### Beginner · Core–mantle boundary
+
+*id: cmb · boundary*
+
+**Summary:** About 2,890 km down, the rocky mantle meets the liquid metal core. Here the material changes most: the metal below is much heavier than the rock above (PREM, Table I, p. 308).
+
+**More detail:** Across this line the density (how heavy a block of the same size is) jumps from 5.6 to 9.9 g/cm^3^, the biggest jump inside the Earth. S waves travel through the rock above but stop at the liquid metal below (PREM, Table I, p. 308).
+
+**How it is drawn:** drawn as a smooth sphere.
+
+**Cited numbers:**
+
+- How deep: about 2,890 km (prem1981: Table I, p. 308)
+- Density (how heavy a same-sized block is): jumps from 5.6 to 9.9 g/cm^3^ (prem1981: Table I, p. 308)
+
+**Common questions:**
+
+1. Q: What meets at the core–mantle boundary?
+   A: The rocky mantle above and the liquid metal core below.
+   Source: PREM, Table I, p. 308 [prem1981]
+
+**Learn about this part (drill-in):**
+
+- How it works: [density view] The cross-section is coloured by density. Follow it down: the colour brightens slowly through the mantle, then jumps at the core.
+- Opening question: Where does the material inside the Earth change most?
+  - ✔ Where rock meets the metal core
+  - Just under the ground
+  - At the very centre
+  - Explanation: Where the rocky mantle meets the liquid metal core, about 2,890 km down.
+  - Source: PREM, Table I, p. 308
+- Test 1: What meets at the core–mantle boundary?
+  - Crust and air
+  - ✔ The rocky mantle and the liquid metal core
+  - Explanation: The rocky mantle above and the liquid metal core below.
+  - Source: PREM, Table I, p. 308
+- Test 2: Which is heavier: the rock above the boundary or the metal below?
+  - The rock above
+  - ✔ The metal below
+  - Explanation: The metal below: density jumps from 5.6 to 9.9 g/cm^3^.
+  - Source: PREM, Table I, p. 308
 
 ## Normal
 
@@ -468,28 +721,29 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: crust comparison activity
-- Opening question: Before you start: where do you think the crust is thicker?
+- Opening question: Where do you think the crust is thicker?
   - Under the oceans
   - ✔ Under the continents
   - About the same everywhere
   - Explanation: Under the continents. Normal oceanic igneous crust is about 7 km thick; continental crust averages about 40 km.
   - Source: White et al. (1992), p. 19,683; Mooney et al. (1998), Plate 1, p. 733
-- Test 1: How is new ocean crust made?
-  - ✔ Mantle rock rises at a mid-ocean ridge and partly melts as the pressure on it drops
-  - Continental crust sinks and melts into ocean crust
-  - Lava from volcanoes on land flows out over the sea floor
-  - Explanation: At mid-ocean ridges, mantle rock rises and partly melts as the pressure on it drops. The melt builds igneous crust about 7 km thick.
-  - Source: White et al. (1992), pp. 19,683–19,684
-- Test 2: Is the crust the same thing as a tectonic plate?
-  - Yes: a plate is a piece of the crust
-  - ✔ No: a plate is the crust plus the top of the mantle
-  - Explanation: No. A plate is a piece of the lithosphere: the crust plus the top of the mantle.
-  - Source: Garnero et al. (2016), p. 481
-- Test 3: Which is denser?
-  - The crust
-  - ✔ The mantle rock just below the crust
-  - They are about the same
-  - Explanation: The mantle rock below, at about 3.4 g/cm^3^, against 2.6–2.9 g/cm^3^ for the crust.
+- Test 1: What is the crust?
+  - ✔ Earth’s outer layer of rock
+  - A liquid layer deep inside
+  - A layer of air around the Earth
+  - Explanation: The crust is Earth’s outermost layer of rock.
+  - Source: White et al. (1992), p. 19,683; Mooney et al. (1998), p. 733
+- Test 2: About how thick is continental crust on average?
+  - About 4 km
+  - ✔ About 40 km
+  - About 400 km
+  - Explanation: About 40 km on average, reaching about 70 km under Tibet. Ocean crust is thinner, about 7 km.
+  - Source: Mooney et al. (1998), Plate 1, p. 733; White et al. (1992), p. 19,683
+- Test 3: How dense is crust rock?
+  - About 1 g/cm^3^, like water
+  - ✔ 2.6–2.9 g/cm^3^
+  - About 13 g/cm^3^
+  - Explanation: 2.6–2.9 g/cm^3^ in PREM, the reference Earth model.
   - Source: PREM, Table I, p. 308
 
 ### Normal · Lithosphere
@@ -531,30 +785,30 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [behaviour view] In this view the crust and the top of the mantle share one colour (blue): they move together as one plate.
-- Opening question: Before you start: where is new lithosphere made?
+- Opening question: Where is new lithosphere made?
   - ✔ At mid-ocean ridges
   - At subduction zones
   - In the core
   - Explanation: At mid-ocean ridges, where plates move apart and melted mantle rock forms new crust.
   - Source: Garnero et al. (2016), p. 481; White et al. (1992), pp. 19,683–19,684
-- Test 1: What happens to old lithosphere?
-  - ✔ It sinks into the mantle at subduction zones
-  - It melts at mid-ocean ridges
-  - It stays at the surface for ever
-  - Explanation: It sinks back into the mantle at subduction zones. Around the Pacific, most imaged slabs stall above 660 km or are trapped at 660–1,000 km.
-  - Source: Garnero et al. (2016), p. 481; Fukao & Obayashi (2013), p. 5920
+- Test 1: What makes up the lithosphere?
+  - ✔ The crust and the top of the mantle
+  - The mantle and the core
+  - Only the crust
+  - Explanation: The crust and the uppermost mantle. Together they make up the tectonic plates.
+  - Source: PREM, pp. 300, 308; Garnero et al. (2016), p. 481
 - Test 2: Where does this model put the base of the lithosphere?
   - At the Moho, the base of the crust
   - ✔ At 80 km, the base of PREM’s seismic lid
   - At 660 km
   - Explanation: At 80 km, the base of PREM’s seismic lid, used as a proxy. The lithosphere carries on below the Moho.
   - Source: PREM, pp. 300, 308
-- Test 3: What changes in PREM at 80 km, the base of the lid?
-  - ✔ Shear waves are damped much more: Q~μ~ drops from 600 to 80
-  - The rock turns liquid
-  - The density doubles
-  - Explanation: The damping of shear waves changes sharply: the shear quality factor Q~μ~ drops from 600 to 80. Shear waves still pass, so the rock is still solid.
-  - Source: PREM, Table I, p. 308
+- Test 3: In this picture, why do the crust and the top of the mantle share one colour?
+  - ✔ They move together as one plate
+  - They are both liquid
+  - They are the same kind of rock
+  - Explanation: They move together as one plate: the lithosphere.
+  - Source: Garnero et al. (2016), p. 481
 
 ### Normal · Asthenosphere
 
@@ -594,13 +848,13 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [behaviour view] The orange band under the plates is the asthenosphere: the same mantle rock as the blue plate above, but it behaves differently.
-- Opening question: Before you start: is the asthenosphere liquid?
+- Opening question: Is the asthenosphere liquid?
   - Yes, it is molten rock
   - ✔ No, it is solid
   - Explanation: No. PREM gives it a shear-wave speed above zero, and shear waves cannot travel through a liquid.
   - Source: PREM, Table I, p. 308
 - Test 1: Why is it called the low-velocity zone?
-  - ✔ Shear waves travel a little more slowly there than in the lid above
+  - ✔ S waves travel more slowly there
   - The plates move slowly over it
   - Rock moves through it slowly
   - Explanation: In PREM the effective isotropic shear-wave speed keeps falling below the lid: from about 4.47 km/s at 80 km to about 4.42 km/s just above 220 km.
@@ -611,12 +865,12 @@ Messages, buttons and prompts written directly in the code (one line each, as in
   - 660–2,890 km
   - Explanation: The model illustrates it at 80–220 km, the depth of PREM’s low-velocity zone.
   - Source: PREM, Table I, p. 308
-- Test 3: Where does the melt for new ocean crust come from?
-  - ✔ Mantle rock rising beneath mid-ocean ridges, partly melting as the pressure drops
-  - The liquid outer core
-  - Melted continental crust
-  - Explanation: From mantle rock rising beneath mid-ocean ridges. As it rises the pressure drops and part of it melts.
-  - Source: White et al. (1992), pp. 19,683–19,684
+- Test 3: How is the asthenosphere different from the plate above it?
+  - It is liquid iron
+  - ✔ Same rock, but it behaves differently
+  - It is made of crust
+  - Explanation: It is the same mantle rock as the plate above, but it behaves differently, and seismic waves travel a little more slowly through it.
+  - Source: PREM, Table I and footnote, p. 308
 
 ### Normal · Mantle
 
@@ -665,17 +919,17 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [layers view] In the cross-section, blue slabs of old plate sink, and pale plumes of hot rock rise from near the core. Where they sit is illustrative, and the speeds are not to scale.
-- Opening question: Before you start: is the mantle solid or liquid?
+- Opening question: Is the mantle solid or liquid?
   - Mostly liquid rock (magma)
   - ✔ Solid rock that flows very slowly
   - Explanation: Solid: shear waves pass through it. Over geological time it convects, heated by the core below and by radioactive decay.
   - Source: PREM, Table I, p. 308; Garnero et al. (2016), p. 481
-- Test 1: What happens to most plates that sink into the mantle?
-  - They sink straight to the core
-  - ✔ They stall above 660 km or are trapped at 660–1,000 km
-  - They melt at once
-  - Explanation: In a seismic survey around the Pacific, most imaged slabs were stagnant above 660 km or trapped at 660–1,000 km. Some penetrate deeper, and one definitely reached the deep lower mantle.
-  - Source: Fukao & Obayashi (2013), pp. 5920, 5932
+- Test 1: About how deep does the mantle go?
+  - About 40 km
+  - ✔ About 2,890 km
+  - All the way to the centre
+  - Explanation: From the base of the crust to about 2,890 km, just under halfway to Earth’s centre.
+  - Source: PREM, Table I, p. 308
 - Test 2: What is a mantle plume?
   - ✔ A column of hot rock rising through the mantle
   - A sinking plate
@@ -684,7 +938,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
   - Source: French & Romanowicz (2015), pp. 95–97
 - Test 3: What heats the mantle?
   - Friction from the moving plates
-  - ✔ The hot core below, and the decay of uranium, thorium and potassium inside it
+  - ✔ The hot core below, and radioactive rock inside it
   - Explanation: The hot outer core below, and the decay of uranium, thorium and potassium inside the mantle.
   - Source: Garnero et al. (2016), p. 481
 
@@ -733,7 +987,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [quake view] Follow the blue S waves: every one stops at the outer core. The amber P waves cross it, bending as they slow down.
-- Opening question: Before you start: is the outer core solid or liquid?
+- Opening question: Is the outer core solid or liquid?
   - Solid
   - ✔ Liquid
   - Explanation: Liquid. PREM gives it a shear-wave speed of zero: no shear waves come through it.
@@ -744,9 +998,9 @@ Messages, buttons and prompts written directly in the code (one line each, as in
   - Explanation: S waves: they cannot travel through a liquid. P waves do cross it, slowing from about 13.7 to about 8.1 km/s as they enter.
   - Source: PREM, Table I, p. 308
 - Test 2: What is the outer core made of?
-  - ✔ Iron and nickel, with about 10% of lighter elements
-  - Magnesium-rich rock
-  - Liquid rock like lava
+  - ✔ Mostly iron and nickel
+  - Rock
+  - Lava
   - Explanation: Iron and nickel, with about 10% of lighter elements such as oxygen, sulfur or silicon.
   - Source: McDonough & Sun (1995), Abstract, p. 223
 - Test 3: What keeps Earth’s magnetic field going?
@@ -801,7 +1055,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [vs view] The cross-section is coloured by S-wave speed. The outer core is dark: 0, liquid. The inner core lights up again: S waves pass, so it is solid.
-- Opening question: Before you start: is the inner core solid or liquid?
+- Opening question: Is the inner core solid or liquid?
   - Liquid, like the outer core
   - ✔ Solid
   - Explanation: Solid. Shear waves travel through it, at about 3.5 km/s just inside its boundary, and they cannot cross a liquid.
@@ -812,11 +1066,11 @@ Messages, buttons and prompts written directly in the code (one line each, as in
   - No, it never changes
   - Explanation: Yes, slowly. As the core cools, liquid iron freezes onto the inner core.
   - Source: Song & Richards (1996), p. 221
-- Test 2: How was the inner core discovered?
-  - ✔ From seismic waves, in 1936
-  - By drilling
-  - From the magnetic field, in 1996
-  - Explanation: From seismic waves, in 1936.
+- Test 2: How big is the inner core?
+  - About 12 km across
+  - ✔ About 1,220 km in radius
+  - Half the size of the Earth
+  - Explanation: It is a solid iron sphere about 1,220 km in radius.
   - Source: Song & Richards (1996), p. 221
 - Test 3: How dense is the centre of the Earth?
   - About 3 g/cm^3^
@@ -863,7 +1117,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [composition view] The Moho is where the orange crust meets the green mantle rock: two different kinds of rock.
-- Opening question: Before you start: what is the Moho?
+- Opening question: What is the Moho?
   - ✔ The base of the crust
   - The base of the tectonic plate
   - The top of the core
@@ -880,11 +1134,12 @@ Messages, buttons and prompts written directly in the code (one line each, as in
   - ✔ Under the continents
   - Explanation: Under the continents. Measured from sea level, CRUST 5.1 puts the average Moho at 38 km under continents and 12.6 km under oceans.
   - Source: Mooney et al. (1998), §8, p. 735
-- Test 3: Is the Moho the bottom of the tectonic plate?
-  - Yes
-  - ✔ No, the plate carries on below it
-  - Explanation: No. The plate (the lithosphere) carries on below the Moho; this model uses PREM’s seismic lid, to 80 km, to stand for it.
-  - Source: PREM, Table I, p. 308
+- Test 3: What is on each side of the Moho?
+  - ✔ Crust above, mantle rock below
+  - Mantle above, core below
+  - Ocean above, crust below
+  - Explanation: Crust above and mantle rock below: two different kinds of rock. Seismic waves speed up as they cross into the mantle.
+  - Source: PREM, Table I and footnote, p. 308
 
 ### Normal · Core–mantle boundary
 
@@ -925,14 +1180,14 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [density view] The cross-section is coloured by density. Follow it down: the colour brightens slowly through the mantle, then jumps at the core.
-- Opening question: Before you start: where inside the Earth is the biggest jump in density?
+- Opening question: Where inside the Earth is the biggest jump in density?
   - At the Moho
   - ✔ At the core–mantle boundary
   - At the centre
   - Explanation: At the core–mantle boundary, where rock meets metal: from 5.6 to 9.9 g/cm^3^.
   - Source: PREM, Table I, p. 308
 - Test 1: What happens to S waves at the core–mantle boundary?
-  - ✔ They stop, because the core below is liquid
+  - ✔ They stop, because the core is liquid
   - They speed up
   - They pass straight through
   - Explanation: They stop, because the core below is liquid. P waves slow sharply, from about 13.7 to about 8.1 km/s.
@@ -943,12 +1198,12 @@ Messages, buttons and prompts written directly in the code (one line each, as in
   - About 5,150 km
   - Explanation: About 2,890 km in both PREM and ak135.
   - Source: PREM, Table I, p. 308; ak135, Table 3, pp. 122–123
-- Test 3: Which way does heat cross it?
-  - ✔ From the core into the mantle
-  - From the mantle into the core
-  - No heat crosses it
-  - Explanation: From the core into the mantle, which helps drive mantle convection. How much is highly uncertain: an estimated 5–13 TW.
-  - Source: Garnero et al. (2016), p. 481; Davies & Davies (2010), §4.8, p. 22
+- Test 3: What changes most at the core–mantle boundary?
+  - ✔ Density: rock meets much heavier metal
+  - The rock turns to ice
+  - Nothing changes
+  - Explanation: The density jumps from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth, as the rocky mantle meets the liquid iron core.
+  - Source: PREM, Table I, p. 308
 
 ## Intermediate
 
@@ -1018,7 +1273,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] Solid. Moves with its tectonic plate. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: How thick is continental crust?
+- Opening question (think, then reveal): How thick is continental crust?
   - Answer: Typically 30–45 km, with a global average of 38 km in CRUST 5.1 (Mooney et al. 1998). Christensen & Mooney’s weighted average is 41.1 km (1995).
   - Source: CRUST 5.1, p. 744; Christensen & Mooney, p. 9761
 - Test 1 (think, then reveal): Where is continental crust thinnest and thickest?
@@ -1071,7 +1326,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: crust comparison activity
-- Opening question: Before you start: where is new ocean crust thicker?
+- Opening question: Where is new ocean crust thicker?
   - At normal mid-ocean ridges
   - ✔ Where spreading centres cross plume-heated mantle
   - It is the same everywhere
@@ -1136,7 +1391,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] Solid. Moves with its tectonic plate. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: Why count the top of the mantle as part of the plate?
+- Opening question (think, then reveal): Why count the top of the mantle as part of the plate?
   - Answer: Plates are pieces of lithosphere, the crust plus the uppermost mantle (Garnero et al. 2016). PREM treats its lid, 24.4–80 km, as the main part of the seismic lithosphere.
   - Source: Garnero et al., p. 481; PREM, pp. 300, 308
 - Test 1 (think, then reveal): How dense is the lithospheric mantle in PREM?
@@ -1189,7 +1444,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [behaviour view] The orange band under the plates is the asthenosphere: the same mantle rock as the blue plate above, but it behaves differently.
-- Opening question: Before you start: is PREM’s low-velocity zone molten?
+- Opening question: Is PREM’s low-velocity zone molten?
   - Yes, it is a liquid layer
   - ✔ No, shear waves still pass through it
   - Explanation: No. Its effective isotropic shear-wave speed stays above 4.4 km/s; the liquid outer core has a shear-wave speed of 0.
@@ -1254,7 +1509,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth. The cut face shows this as a schematic; where the slabs and plumes sit is illustrative; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What mineral dominates the upper mantle?
+- Opening question (think, then reveal): What mineral dominates the upper mantle?
   - Answer: Olivine, Mg~2~SiO~4~, down to about 400 km (Pearson et al. 2014).
   - Source: Pearson et al., p. 221
 - Test 1 (think, then reveal): What is the pyrolite model’s mantle chemistry?
@@ -1312,7 +1567,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [layers view] The transition zone is the band between the 410 and 660 km boundaries. At the 410 km line olivine turns into wadsleyite. Deeper, at about 520 km, wadsleyite turns into ringwoodite, which lasts down to the 660 km line. These high-pressure forms are thought to make up most of the band.
-- Opening question: Before you start: what happens to olivine below about 410 km?
+- Opening question: What happens to olivine below about 410 km?
   - It melts
   - ✔ It gives way to its high-pressure forms, wadsleyite and ringwoodite
   - Nothing changes
@@ -1379,7 +1634,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [layers view] In the cross-section, blue slabs of old plate sink, and pale plumes of hot rock rise from near the core. Where they sit is illustrative, and the speeds are not to scale.
-- Opening question: Before you start: where do most sinking slabs around the Pacific end up?
+- Opening question: Where do most sinking slabs around the Pacific end up?
   - At the core–mantle boundary
   - ✔ Stagnant above 660 km or trapped at 660–1,000 km
   - Back at the surface
@@ -1448,7 +1703,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [quake view] Follow the blue S waves: every one stops at the outer core. The amber P waves cross it, bending as they slow down.
-- Opening question: Before you start: how much of the core is lighter elements such as oxygen, sulfur or silicon?
+- Opening question: How much of the core is lighter elements such as oxygen, sulfur or silicon?
   - None
   - ✔ About 10 ± 5%
   - About half
@@ -1516,7 +1771,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [vs view] The cross-section is coloured by S-wave speed. The outer core is dark: 0, liquid. The inner core lights up again: S waves pass, so it is solid.
-- Opening question: Before you start: does the inner core turn exactly with the mantle?
+- Opening question: Does the inner core turn exactly with the mantle?
   - Yes, always
   - ✔ Not exactly: its rotation relative to the mantle has changed over time
   - Explanation: Not exactly. In 1996 it was estimated to turn about 1° per year faster; Yang & Song infer the difference nearly stopped around 2009 and may have reversed slightly.
@@ -1580,7 +1835,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] A boundary where seismic wave speeds change. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: How is the Moho detected?
+- Opening question (think, then reveal): How is the Moho detected?
   - Answer: As a jump in P-wave speed where crust gives way to mantle: 6.80 to 8.11 km/s in PREM.
   - Source: PREM, Table I, p. 308
 - Test 1 (think, then reveal): What is Pn?
@@ -1636,7 +1891,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] A boundary where seismic wave speeds change. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What changes at PREM’s lid base?
+- Opening question (think, then reveal): What changes at PREM’s lid base?
   - Answer: The shear quality factor Q~μ~ drops from 600 to 80, so shear waves are damped more strongly below it.
   - Source: PREM, Table I, p. 308
 - Test 1 (think, then reveal): Why call it a proxy?
@@ -1676,7 +1931,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [labmap view] Each ocean cell is coloured by the depth of the base of the plate, worked out from the age of its sea floor: pale near the mid-ocean ridges, where the plate is young and thin, and darker on older floor. The oldest floor, in the western Pacific, is beyond the measured ages and shows grey.
-- Opening question: Before you start: is the base of the ocean plates at the same depth everywhere?
+- Opening question: Is the base of the ocean plates at the same depth everywhere?
   - Yes, about 80 km everywhere
   - ✔ No: it gets deeper as the plate gets older
   - No: it gets shallower as the plate gets older
@@ -1744,7 +1999,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] A boundary where seismic wave speeds change. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What changes at the 410?
+- Opening question (think, then reveal): What changes at the 410?
   - Answer: Olivine gives way to its high-pressure forms, wadsleyite and ringwoodite (Pearson et al. 2014).
   - Source: Pearson et al., p. 221
 - Test 1 (think, then reveal): How big is the density jump?
@@ -1801,7 +2056,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] A boundary where seismic wave speeds change. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: How big is the density jump at the 660?
+- Opening question (think, then reveal): How big is the density jump at the 660?
   - Answer: From 3.99 to 4.38 g/cm^3^ in PREM.
   - Source: PREM, Table I, p. 308
 - Test 1 (think, then reveal): What happens to slabs that reach it?
@@ -1860,7 +2115,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [temperature view] The cross-section is coloured by temperature: the brighter, the hotter. Through most of the mantle the colour changes only slowly; the big step is just above the core.
-- Opening question: Before you start: how hot is the core–mantle boundary?
+- Opening question: How hot is the core–mantle boundary?
   - About 1,000 K
   - ✔ About 4,050 K
   - About 10,000 K
@@ -1929,7 +2184,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] A boundary where seismic wave speeds change. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What happens at the inner-core boundary?
+- Opening question (think, then reveal): What happens at the inner-core boundary?
   - Answer: Liquid outer core freezes onto the solid inner core, so the inner core grows (Song & Richards 1996).
   - Source: Song & Richards, p. 221
 - Test 1 (think, then reveal): How does the shear-wave speed change?
@@ -2022,7 +2277,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] Solid. Moves with its tectonic plate. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: How do the two seismic thickness estimates differ?
+- Opening question (think, then reveal): How do the two seismic thickness estimates differ?
   - Answer: Christensen & Mooney’s weighted compilation gives 41.1 km (1995); CRUST 5.1 gives a global continental average of 38 km (Mooney et al. 1998).
   - Source: Christensen & Mooney, p. 9761; CRUST 5.1, p. 744
 - Test 1 (think, then reveal): How does crustal thickness vary by tectonic type in CRUST 5.1?
@@ -2077,7 +2332,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] Solid. Moves with its tectonic plate. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What are the two independent estimates of oceanic crustal thickness?
+- Opening question (think, then reveal): What are the two independent estimates of oceanic crustal thickness?
   - Answer: Seismic measurements give 7.1 ± 0.8 km; rare earth element inversions give 8.3 ± 1.5 km (White et al. 1992).
   - Source: White et al., p. 19,683
 - Test 1 (think, then reveal): What are the P-wave speeds and thicknesses of layers 2 and 3?
@@ -2128,7 +2383,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] Solid. Moves with its tectonic plate. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What is transversely isotropic in PREM, and over what depth?
+- Opening question (think, then reveal): What is transversely isotropic in PREM, and over what depth?
   - Answer: Wave speeds depend on direction relative to a vertical symmetry axis, from 24.4 to 220 km.
   - Source: PREM, Table I footnote, p. 308
 - Test 1 (think, then reveal): What effective isotropic v~S~ does PREM give for the lid?
@@ -2180,7 +2435,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] Solid: shear waves pass, but more slowly and more damped than in the plate above. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What effective isotropic v~S~ does PREM give across the low-velocity zone?
+- Opening question (think, then reveal): What effective isotropic v~S~ does PREM give across the low-velocity zone?
   - Answer: 4.471 km/s at 80 km falling to 4.419 km/s at 220 km.
   - Source: PREM, Table I footnote, p. 308
 - Test 1 (think, then reveal): What is Q~μ~ in the low-velocity zone, and why does it matter?
@@ -2234,7 +2489,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth. The cut face shows this as a schematic; where the slabs and plumes sit is illustrative; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What does PREM give just below 220 km?
+- Opening question (think, then reveal): What does PREM give just below 220 km?
   - Answer: Density 3.436 g/cm^3^, v~P~ 8.559 km/s and v~S~ 4.644 km/s.
   - Source: PREM, Table I, p. 308
 - Test 1 (think, then reveal): What is Mg#, and what is it in the pyrolite model?
@@ -2290,7 +2545,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [layers view] The transition zone is the band between the 410 and 660 km boundaries. At the 410 km line olivine turns into wadsleyite. Deeper, at about 520 km, wadsleyite turns into ringwoodite, which lasts down to the 660 km line. These high-pressure forms are thought to make up most of the band.
-- Opening question: Before you start: how much water does FTIR find in the ringwoodite inclusion in diamond JUc29?
+- Opening question: How much water does FTIR find in the ringwoodite inclusion in diamond JUc29?
   - None
   - ✔ A minimum of 1.4–1.5 wt% H~2~O, with large uncertainty
   - Exactly 2.5 wt%
@@ -2357,7 +2612,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [tomo view] The cut is coloured by real S-wave speed from SEMUCB-WM1, against the average at each depth: red is slower, blue faster. Look for the broad slow regions at the base of the mantle: one beneath the Pacific, the other beneath the South Atlantic and Africa.
-- Opening question: Before you start: French & Romanowicz image broad plume conduits. Could thin plumes, about 200 km wide, explain the same anomaly?
+- Opening question: French & Romanowicz image broad plume conduits. Could thin plumes, about 200 km wide, explain the same anomaly?
   - Yes, easily
   - ✔ Only with an implausible 1,500–2,000 °C temperature excess
   - Explanation: Only with an implausible 1,500–2,000 °C excess in their resolution test; 400–500 °C is plausible for broad conduits.
@@ -2431,7 +2686,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth. The cut face shows this as a schematic; where the slabs and plumes sit is illustrative; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: How do Lay et al. define D″?
+- Opening question (think, then reveal): How do Lay et al. define D″?
   - Answer: As the lowermost ~200 km of the mantle (1998).
   - Source: Lay et al., p. 461
 - Test 1 (think, then reveal): What discontinuities occur within it?
@@ -2475,7 +2730,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [layers view] The band of short streaks just above the core, from about 2,700 km, is post-perovskite. The streaks stand for lined-up platy crystals; their size, spacing and even spread round the cut are schematic.
-- Opening question: Before you start: when does MgSiO~3~ perovskite become post-perovskite?
+- Opening question: When does MgSiO~3~ perovskite become post-perovskite?
   - ✔ Above 125 GPa and 2,500 K, about 2,700 km deep
   - At 660 km, where ringwoodite breaks down
   - Never: perovskite is stable down to the core
@@ -2542,7 +2797,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [layers view] The two dark blobs on the core are the provinces, drawn as schematic cross-sections. Their shapes and positions are illustrative.
-- Opening question: Before you start: what share of the core–mantle boundary do the two LLSVPs cover?
+- Opening question: What share of the core–mantle boundary do the two LLSVPs cover?
   - About 3%
   - ✔ About 30%
   - About 90%
@@ -2611,7 +2866,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] Liquid: shear-wave speed is 0, so it flows. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What PREM values bound the outer core?
+- Opening question (think, then reveal): What PREM values bound the outer core?
   - Answer: Top: 9.903 g/cm^3^, v~P~ 8.065 km/s. Base: 12.166 g/cm^3^, 10.356 km/s. v~S~ = 0 throughout.
   - Source: PREM, Table I, p. 308
 - Test 1 (think, then reveal): Do PREM and ak135 agree that it is liquid?
@@ -2673,7 +2928,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [vs view] The cross-section is coloured by S-wave speed. The outer core is dark: 0, liquid. The inner core lights up again: S waves pass, so it is solid.
-- Opening question: Before you start: how have estimates of inner-core super-rotation changed since 1996?
+- Opening question: How have estimates of inner-core super-rotation changed since 1996?
   - They have grown larger
   - ✔ They have fallen, from 1–3° per year to under 0.5° per year in some studies, and some find none
   - They have stayed at 1° per year
@@ -2739,7 +2994,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [layers view] The small white ball at the centre is the proposed innermost inner core, drawn at about 300 km radius.
-- Opening question: Before you start: is the innermost inner core established?
+- Opening question: Is the innermost inner core established?
   - Yes, all studies agree
   - ✔ No: it was proposed in 2002, and a 2014 review found the evidence not compelling
   - Explanation: No. Ishii & Dziewoński proposed it; Deuss found the evidence not compelling.
@@ -2803,7 +3058,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] A boundary where seismic wave speeds change. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What mean Moho depths does CRUST 5.1 give?
+- Opening question (think, then reveal): What mean Moho depths does CRUST 5.1 give?
   - Answer: 21.8 km globally, 38.0 km under continents and 12.6 km under oceans (with 4.0 km of water), below sea level (Mooney et al. 1998).
   - Source: CRUST 5.1, Section 8, p. 735
 - Test 1 (think, then reveal): Why do PREM and ak135 put the Moho at different depths?
@@ -2860,7 +3115,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] A boundary where seismic wave speeds change. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What changes at 80 km in PREM?
+- Opening question (think, then reveal): What changes at 80 km in PREM?
   - Answer: Q~μ~ falls from 600 to 80.
   - Source: PREM, Table I, p. 308
 - Test 1 (think, then reveal): Does ak135 have a boundary at 80 km?
@@ -2904,7 +3159,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [labmap view] Each ocean cell is coloured by the depth of the base of the plate, from its sea-floor age and Fischer et al.’s measured depths, joined straight. Grey cells are younger than 25 or older than 129 Ma, outside the measured ages.
-- Opening question: Before you start: how thick is 129-million-year-old Pacific lithosphere, measured with receiver functions?
+- Opening question: How thick is 129-million-year-old Pacific lithosphere, measured with receiver functions?
   - ✔ 82 ± 4.4 km
   - 104 km
   - About 200 km
@@ -2971,7 +3226,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] A boundary where seismic wave speeds change. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What P-wave jump does PREM give at 400 km?
+- Opening question (think, then reveal): What P-wave jump does PREM give at 400 km?
   - Answer: 8.905 → 9.134 km/s.
   - Source: PREM, Table I, p. 308
 - Test 1 (think, then reveal): What density jump?
@@ -3015,7 +3270,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [layers view] The faint line inside the transition zone, between the 410 and 660 km boundaries, is the 520. It is drawn sharp and all the way round; the real boundary is a gradient and is not seen everywhere.
-- Opening question: Before you start: does PREM have a discontinuity at 520 km?
+- Opening question: Does PREM have a discontinuity at 520 km?
   - Yes, a strong one
   - ✔ No: PREM has none at 520 km, like most reference models
   - Explanation: No. Unlike the 410 and 660, the 520 is missing from most reference models, and PREM has none at 520 km.
@@ -3079,7 +3334,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] A boundary where seismic wave speeds change. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What P-wave jump does PREM give at 670 km?
+- Opening question (think, then reveal): What P-wave jump does PREM give at 670 km?
   - Answer: 10.266 → 10.751 km/s.
   - Source: PREM, Table I, p. 308
 - Test 1 (think, then reveal): What density jump?
@@ -3136,7 +3391,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in):**
 
 - How it works: [temperature view] The cross-section is coloured by temperature. The mantle follows Katsura’s adiabat to 2,587 K at 2,800 km; the step from there to about 4,050 K at the core is the thermal boundary layer. How big that step is, is debated: the legend gives both estimates.
-- Opening question: Before you start: do the estimates of the boundary layer above the core agree?
+- Opening question: Do the estimates of the boundary layer above the core agree?
   - Yes, to within 10 K
   - ✔ Not quite: about 1,000 ± 500 K (Lay et al.) against about 1,400 K (Anzellini et al.)
   - Explanation: Not quite. Lay et al. (1998) estimate 1,000 ± 500 K across it; Anzellini et al. (2013), from iron melting, imply about 1,400 K and ~10 TW of heat flow.
@@ -3204,7 +3459,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
 - How it works: [layers view] A boundary where seismic wave speeds change. The dots’ motion shows this; speeds are not to scale.
-- Opening question (think, then reveal): Before you start: What P-wave jump does PREM give at the ICB?
+- Opening question (think, then reveal): What P-wave jump does PREM give at the ICB?
   - Answer: 10.356 → 11.028 km/s.
   - Source: PREM, Table I, p. 308
 - Test 1 (think, then reveal): What shear-wave speed do PREM and ak135 give just inside the inner core?

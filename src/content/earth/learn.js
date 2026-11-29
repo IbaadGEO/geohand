@@ -10,8 +10,8 @@ export const LOOPS = {
   starter: {
     'crust': {
       check: item(
-        'Before you start: what is the crust?',
-        ['The thin, hard, rocky outside of the Earth', 'A layer of liquid metal', 'The air around the Earth'],
+        'What is the crust?',
+        ['The thin rocky outside of the Earth', 'A layer of liquid metal', 'The air around the Earth'],
         0,
         'The crust is the thin, hard, rocky outside of the Earth: the ground under your feet and under the sea.',
         'White et al. (1992), p. 19,683; Mooney et al. (1998), p. 733', 'white1992', 'mooney1998',
@@ -35,8 +35,8 @@ export const LOOPS = {
     },
     'mantle': {
       check: item(
-        'Before you start: what is under the crust?',
-        ['The mantle: a very thick layer of hot rock', 'Water', 'The centre of the Earth'],
+        'What is under the crust?',
+        ['The mantle, a thick layer of hot rock', 'Water', 'The centre of the Earth'],
         0,
         'The mantle: a very thick layer of hot rock, down to about 2,890 km.',
         'PREM, Table I, p. 308', 'prem1981',
@@ -44,14 +44,14 @@ export const LOOPS = {
       tests: [
         item(
           'Is the mantle solid or liquid?',
-          ['Solid rock that flows very slowly over millions of years', 'Liquid, like lava'],
+          ['Solid rock that flows very slowly', 'Liquid, like lava'],
           0,
           'Solid. S waves, which cannot travel through liquid, pass through it. Over millions of years it still flows very slowly.',
           'PREM, Table I, p. 308; Garnero et al. (2016), p. 481', 'prem1981', 'garnero2016',
         ),
         item(
           'How deep does the mantle go?',
-          ['About 40 km', 'About 2,890 km, nearly halfway to the centre', 'All the way to the centre'],
+          ['About 40 km', 'About 2,890 km', 'All the way to the centre'],
           1,
           'To about 2,890 km, nearly halfway to the centre of the Earth.',
           'PREM, Table I, p. 308', 'prem1981',
@@ -60,7 +60,7 @@ export const LOOPS = {
     },
     'outer-core': {
       check: item(
-        'Before you start: is the outer core solid or liquid?',
+        'Is the outer core solid or liquid?',
         ['Solid', 'Liquid'],
         1,
         'Liquid metal, mostly iron and nickel.',
@@ -85,7 +85,7 @@ export const LOOPS = {
     },
     'inner-core': {
       check: item(
-        'Before you start: what is at the very centre of the Earth?',
+        'What is at the very centre of the Earth?',
         ['A solid ball of iron', 'An empty space', 'A pool of lava'],
         0,
         'A solid ball of iron about 1,220 km from its middle to its edge.',
@@ -110,8 +110,8 @@ export const LOOPS = {
     },
     'cmb': {
       check: item(
-        'Before you start: where inside the Earth does the material change most?',
-        ['Where the rocky mantle meets the metal core', 'Just under the ground', 'At the very centre'],
+        'Where does the material inside the Earth change most?',
+        ['Where rock meets the metal core', 'Just under the ground', 'At the very centre'],
         0,
         'Where the rocky mantle meets the liquid metal core, about 2,890 km down.',
         'PREM, Table I, p. 308', 'prem1981',
@@ -138,7 +138,7 @@ export const LOOPS = {
     crust: {
       see: 'compare', // the oceanic/continental Moho comparison (ui/crustActivity.js)
       check: item(
-        'Before you start: where do you think the crust is thicker?',
+        'Where do you think the crust is thicker?',
         ['Under the oceans', 'Under the continents', 'About the same everywhere'],
         1,
         'Under the continents. Normal oceanic igneous crust is about 7 km thick; continental crust averages about 40 km.',
@@ -147,7 +147,7 @@ export const LOOPS = {
       tests: [
         item(
           'What is the crust?',
-          ['Earth’s outermost layer of rock', 'The liquid layer in the middle of the Earth', 'A layer of air around the Earth'],
+          ['Earth’s outer layer of rock', 'A liquid layer deep inside', 'A layer of air around the Earth'],
           0,
           'The crust is Earth’s outermost layer of rock.',
           'White et al. (1992), p. 19,683; Mooney et al. (1998), p. 733', 'white1992', 'mooney1998',
@@ -171,7 +171,7 @@ export const LOOPS = {
     lithosphere: {
       see: { view: 'behaviour', look: 'In this view the crust and the top of the mantle share one colour (blue): they move together as one plate.' },
       check: item(
-        'Before you start: where is new lithosphere made?',
+        'Where is new lithosphere made?',
         ['At mid-ocean ridges', 'At subduction zones', 'In the core'],
         0,
         'At mid-ocean ridges, where plates move apart and melted mantle rock forms new crust.',
@@ -193,7 +193,7 @@ export const LOOPS = {
           'PREM, pp. 300, 308', 'prem1981',
         ),
         item(
-          'In the behaviour view, why do the crust and the top of the mantle share one colour?',
+          'In this picture, why do the crust and the top of the mantle share one colour?',
           ['They move together as one plate', 'They are both liquid', 'They are the same kind of rock'],
           0,
           'They move together as one plate: the lithosphere.',
@@ -204,7 +204,7 @@ export const LOOPS = {
     asthenosphere: {
       see: { view: 'behaviour', look: 'The orange band under the plates is the asthenosphere: the same mantle rock as the blue plate above, but it behaves differently.' },
       check: item(
-        'Before you start: is the asthenosphere liquid?',
+        'Is the asthenosphere liquid?',
         ['Yes, it is molten rock', 'No, it is solid'],
         1,
         'No. PREM gives it a shear-wave speed above zero, and shear waves cannot travel through a liquid.',
@@ -213,7 +213,7 @@ export const LOOPS = {
       tests: [
         item(
           'Why is it called the low-velocity zone?',
-          ['Shear waves travel a little more slowly there than in the lid above', 'The plates move slowly over it', 'Rock moves through it slowly'],
+          ['S waves travel more slowly there', 'The plates move slowly over it', 'Rock moves through it slowly'],
           0,
           'In PREM the effective isotropic shear-wave speed keeps falling below the lid: from about 4.47 km/s at 80 km to about 4.42 km/s just above 220 km.',
           'PREM, Table I and footnote, p. 308', 'prem1981',
@@ -227,7 +227,7 @@ export const LOOPS = {
         ),
         item(
           'How is the asthenosphere different from the plate above it?',
-          ['It is liquid iron', 'It is the same mantle rock, but it behaves differently', 'It is made of crust'],
+          ['It is liquid iron', 'Same rock, but it behaves differently', 'It is made of crust'],
           1,
           'It is the same mantle rock as the plate above, but it behaves differently, and seismic waves travel a little more slowly through it.',
           'PREM, Table I and footnote, p. 308', 'prem1981',
@@ -237,7 +237,7 @@ export const LOOPS = {
     mantle: {
       see: { view: 'layers', look: 'In the cross-section, blue slabs of old plate sink, and pale plumes of hot rock rise from near the core. Where they sit is illustrative, and the speeds are not to scale.' },
       check: item(
-        'Before you start: is the mantle solid or liquid?',
+        'Is the mantle solid or liquid?',
         ['Mostly liquid rock (magma)', 'Solid rock that flows very slowly'],
         1,
         'Solid: shear waves pass through it. Over geological time it convects, heated by the core below and by radioactive decay.',
@@ -246,7 +246,7 @@ export const LOOPS = {
       tests: [
         item(
           'About how deep does the mantle go?',
-          ['About 40 km', 'About 2,890 km, just under halfway to the centre', 'All the way to the centre'],
+          ['About 40 km', 'About 2,890 km', 'All the way to the centre'],
           1,
           'From the base of the crust to about 2,890 km, just under halfway to Earth’s centre.',
           'PREM, Table I, p. 308', 'prem1981',
@@ -260,7 +260,7 @@ export const LOOPS = {
         ),
         item(
           'What heats the mantle?',
-          ['Friction from the moving plates', 'The hot core below, and the decay of uranium, thorium and potassium inside it'],
+          ['Friction from the moving plates', 'The hot core below, and radioactive rock inside it'],
           1,
           'The hot outer core below, and the decay of uranium, thorium and potassium inside the mantle.',
           'Garnero et al. (2016), p. 481', 'garnero2016',
@@ -270,7 +270,7 @@ export const LOOPS = {
     'outer-core': {
       see: { view: 'quake', look: 'Follow the blue S waves: every one stops at the outer core. The amber P waves cross it, bending as they slow down.' },
       check: item(
-        'Before you start: is the outer core solid or liquid?',
+        'Is the outer core solid or liquid?',
         ['Solid', 'Liquid'],
         1,
         'Liquid. PREM gives it a shear-wave speed of zero: no shear waves come through it.',
@@ -286,7 +286,7 @@ export const LOOPS = {
         ),
         item(
           'What is the outer core made of?',
-          ['Iron and nickel, with about 10% of lighter elements', 'Magnesium-rich rock', 'Liquid rock like lava'],
+          ['Mostly iron and nickel', 'Rock', 'Lava'],
           0,
           'Iron and nickel, with about 10% of lighter elements such as oxygen, sulfur or silicon.',
           'McDonough & Sun (1995), Abstract, p. 223', 'mcdonough1995',
@@ -303,7 +303,7 @@ export const LOOPS = {
     'inner-core': {
       see: { view: 'vs', look: 'The cross-section is coloured by S-wave speed. The outer core is dark: 0, liquid. The inner core lights up again: S waves pass, so it is solid.' },
       check: item(
-        'Before you start: is the inner core solid or liquid?',
+        'Is the inner core solid or liquid?',
         ['Liquid, like the outer core', 'Solid'],
         1,
         'Solid. Shear waves travel through it, at about 3.5 km/s just inside its boundary, and they cannot cross a liquid.',
@@ -336,7 +336,7 @@ export const LOOPS = {
     moho: {
       see: { view: 'composition', look: 'The Moho is where the orange crust meets the green mantle rock: two different kinds of rock.' },
       check: item(
-        'Before you start: what is the Moho?',
+        'What is the Moho?',
         ['The base of the crust', 'The base of the tectonic plate', 'The top of the core'],
         0,
         'The base of the crust, where seismic waves speed up as they pass into mantle rock.',
@@ -369,7 +369,7 @@ export const LOOPS = {
     cmb: {
       see: { view: 'density', look: 'The cross-section is coloured by density. Follow it down: the colour brightens slowly through the mantle, then jumps at the core.' },
       check: item(
-        'Before you start: where inside the Earth is the biggest jump in density?',
+        'Where inside the Earth is the biggest jump in density?',
         ['At the Moho', 'At the core–mantle boundary', 'At the centre'],
         1,
         'At the core–mantle boundary, where rock meets metal: from 5.6 to 9.9 g/cm^3^.',
@@ -378,7 +378,7 @@ export const LOOPS = {
       tests: [
         item(
           'What happens to S waves at the core–mantle boundary?',
-          ['They stop, because the core below is liquid', 'They speed up', 'They pass straight through'],
+          ['They stop, because the core is liquid', 'They speed up', 'They pass straight through'],
           0,
           'They stop, because the core below is liquid. P waves slow sharply, from about 13.7 to about 8.1 km/s.',
           'PREM, Table I, p. 308', 'prem1981',
@@ -392,7 +392,7 @@ export const LOOPS = {
         ),
         item(
           'What changes most at the core–mantle boundary?',
-          ['Density jumps, from 5.6 to 9.9 g/cm^3^, as rock meets metal', 'The rock turns to ice', 'Nothing changes'],
+          ['Density: rock meets much heavier metal', 'The rock turns to ice', 'Nothing changes'],
           0,
           'The density jumps from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth, as the rocky mantle meets the liquid iron core.',
           'PREM, Table I, p. 308', 'prem1981',
@@ -405,7 +405,7 @@ export const LOOPS = {
     'oceanic-crust': {
       see: 'compare',
       check: item(
-        'Before you start: where is new ocean crust thicker?',
+        'Where is new ocean crust thicker?',
         ['At normal mid-ocean ridges', 'Where spreading centres cross plume-heated mantle', 'It is the same everywhere'],
         1,
         'Over plume-heated mantle: 10.3 ± 1.7 km, against 7.1 ± 0.8 km for normal crust. Hotter mantle melts more as it rises.',
@@ -426,7 +426,7 @@ export const LOOPS = {
     asthenosphere: {
       see: { view: 'behaviour', look: 'The orange band under the plates is the asthenosphere: the same mantle rock as the blue plate above, but it behaves differently.' },
       check: item(
-        'Before you start: is PREM’s low-velocity zone molten?',
+        'Is PREM’s low-velocity zone molten?',
         ['Yes, it is a liquid layer', 'No, shear waves still pass through it'],
         1,
         'No. Its effective isotropic shear-wave speed stays above 4.4 km/s; the liquid outer core has a shear-wave speed of 0.',
@@ -447,7 +447,7 @@ export const LOOPS = {
     'transition-zone': {
       see: { view: 'layers', look: 'The transition zone is the band between the 410 and 660 km boundaries. At the 410 km line olivine turns into wadsleyite. Deeper, at about 520 km, wadsleyite turns into ringwoodite, which lasts down to the 660 km line. These high-pressure forms are thought to make up most of the band.' },
       check: item(
-        'Before you start: what happens to olivine below about 410 km?',
+        'What happens to olivine below about 410 km?',
         ['It melts', 'It gives way to its high-pressure forms, wadsleyite and ringwoodite', 'Nothing changes'],
         1,
         'It gives way to wadsleyite and ringwoodite, which are thought to dominate the zone down to 660 km.',
@@ -468,7 +468,7 @@ export const LOOPS = {
     'lower-mantle': {
       see: { view: 'layers', look: 'In the cross-section, blue slabs of old plate sink, and pale plumes of hot rock rise from near the core. Where they sit is illustrative, and the speeds are not to scale.' },
       check: item(
-        'Before you start: where do most sinking slabs around the Pacific end up?',
+        'Where do most sinking slabs around the Pacific end up?',
         ['At the core–mantle boundary', 'Stagnant above 660 km or trapped at 660–1,000 km', 'Back at the surface'],
         1,
         'Most imaged slabs were stagnant above 660 km or trapped at 660–1,000 km. Some penetrate deeper.',
@@ -489,7 +489,7 @@ export const LOOPS = {
     'outer-core': {
       see: { view: 'quake', look: 'Follow the blue S waves: every one stops at the outer core. The amber P waves cross it, bending as they slow down.' },
       check: item(
-        'Before you start: how much of the core is lighter elements such as oxygen, sulfur or silicon?',
+        'How much of the core is lighter elements such as oxygen, sulfur or silicon?',
         ['None', 'About 10 ± 5%', 'About half'],
         1,
         'About 10 ± 5%, in an iron–nickel alloy. Which elements, and how much of each, is still uncertain.',
@@ -510,7 +510,7 @@ export const LOOPS = {
     'inner-core': {
       see: { view: 'vs', look: 'The cross-section is coloured by S-wave speed. The outer core is dark: 0, liquid. The inner core lights up again: S waves pass, so it is solid.' },
       check: item(
-        'Before you start: does the inner core turn exactly with the mantle?',
+        'Does the inner core turn exactly with the mantle?',
         ['Yes, always', 'Not exactly: its rotation relative to the mantle has changed over time'],
         1,
         'Not exactly. In 1996 it was estimated to turn about 1° per year faster; Yang & Song infer the difference nearly stopped around 2009 and may have reversed slightly.',
@@ -531,7 +531,7 @@ export const LOOPS = {
     'lab-measured': {
       see: { view: 'labmap', look: 'Each ocean cell is coloured by the depth of the base of the plate, worked out from the age of its sea floor: pale near the mid-ocean ridges, where the plate is young and thin, and darker on older floor. The oldest floor, in the western Pacific, is beyond the measured ages and shows grey.' },
       check: item(
-        'Before you start: is the base of the ocean plates at the same depth everywhere?',
+        'Is the base of the ocean plates at the same depth everywhere?',
         ['Yes, about 80 km everywhere', 'No: it gets deeper as the plate gets older', 'No: it gets shallower as the plate gets older'],
         1,
         'No. Measured with receiver functions, it deepens as the plate ages and cools: about 55 km at 25 million years and 82 km at 129 million years.',
@@ -552,7 +552,7 @@ export const LOOPS = {
     cmb: {
       see: { view: 'temperature', look: 'The cross-section is coloured by temperature: the brighter, the hotter. Through most of the mantle the colour changes only slowly; the big step is just above the core.' },
       check: item(
-        'Before you start: how hot is the core–mantle boundary?',
+        'How hot is the core–mantle boundary?',
         ['About 1,000 K', 'About 4,050 K', 'About 10,000 K'],
         1,
         'About 4,050 ± 500 K, estimated from the melting of iron.',
@@ -575,7 +575,7 @@ export const LOOPS = {
     'transition-zone': {
       see: { view: 'layers', look: 'The transition zone is the band between the 410 and 660 km boundaries. At the 410 km line olivine turns into wadsleyite. Deeper, at about 520 km, wadsleyite turns into ringwoodite, which lasts down to the 660 km line. These high-pressure forms are thought to make up most of the band.' },
       check: item(
-        'Before you start: how much water does FTIR find in the ringwoodite inclusion in diamond JUc29?',
+        'How much water does FTIR find in the ringwoodite inclusion in diamond JUc29?',
         ['None', 'A minimum of 1.4–1.5 wt% H~2~O, with large uncertainty', 'Exactly 2.5 wt%'],
         1,
         'A minimum of 1.4–1.5 wt% H~2~O, with large uncertainty.',
@@ -596,7 +596,7 @@ export const LOOPS = {
     'lower-mantle': {
       see: { view: 'tomo', look: 'The cut is coloured by real S-wave speed from SEMUCB-WM1, against the average at each depth: red is slower, blue faster. Look for the broad slow regions at the base of the mantle: one beneath the Pacific, the other beneath the South Atlantic and Africa.' },
       check: item(
-        'Before you start: French & Romanowicz image broad plume conduits. Could thin plumes, about 200 km wide, explain the same anomaly?',
+        'French & Romanowicz image broad plume conduits. Could thin plumes, about 200 km wide, explain the same anomaly?',
         ['Yes, easily', 'Only with an implausible 1,500–2,000 °C temperature excess'],
         1,
         'Only with an implausible 1,500–2,000 °C excess in their resolution test; 400–500 °C is plausible for broad conduits.',
@@ -617,7 +617,7 @@ export const LOOPS = {
     llsvp: {
       see: { view: 'layers', look: 'The two dark blobs on the core are the provinces, drawn as schematic cross-sections. Their shapes and positions are illustrative.' },
       check: item(
-        'Before you start: what share of the core–mantle boundary do the two LLSVPs cover?',
+        'What share of the core–mantle boundary do the two LLSVPs cover?',
         ['About 3%', 'About 30%', 'About 90%'],
         1,
         'About 30%, with reduced velocities up to 1,200 km above the boundary in places.',
@@ -638,7 +638,7 @@ export const LOOPS = {
     'inner-core': {
       see: { view: 'vs', look: 'The cross-section is coloured by S-wave speed. The outer core is dark: 0, liquid. The inner core lights up again: S waves pass, so it is solid.' },
       check: item(
-        'Before you start: how have estimates of inner-core super-rotation changed since 1996?',
+        'How have estimates of inner-core super-rotation changed since 1996?',
         ['They have grown larger', 'They have fallen, from 1–3° per year to under 0.5° per year in some studies, and some find none', 'They have stayed at 1° per year'],
         1,
         'They have fallen from 1–3° per year to under 0.5° per year in some studies; some find no super-rotation.',
@@ -659,7 +659,7 @@ export const LOOPS = {
     'innermost-inner-core': {
       see: { view: 'layers', look: 'The small white ball at the centre is the proposed innermost inner core, drawn at about 300 km radius.' },
       check: item(
-        'Before you start: is the innermost inner core established?',
+        'Is the innermost inner core established?',
         ['Yes, all studies agree', 'No: it was proposed in 2002, and a 2014 review found the evidence not compelling'],
         1,
         'No. Ishii & Dziewoński proposed it; Deuss found the evidence not compelling.',
@@ -680,7 +680,7 @@ export const LOOPS = {
     d520: {
       see: { view: 'layers', look: 'The faint line inside the transition zone, between the 410 and 660 km boundaries, is the 520. It is drawn sharp and all the way round; the real boundary is a gradient and is not seen everywhere.' },
       check: item(
-        'Before you start: does PREM have a discontinuity at 520 km?',
+        'Does PREM have a discontinuity at 520 km?',
         ['Yes, a strong one', 'No: PREM has none at 520 km, like most reference models'],
         1,
         'No. Unlike the 410 and 660, the 520 is missing from most reference models, and PREM has none at 520 km.',
@@ -701,7 +701,7 @@ export const LOOPS = {
     'post-perovskite': {
       see: { view: 'layers', look: 'The band of short streaks just above the core, from about 2,700 km, is post-perovskite. The streaks stand for lined-up platy crystals; their size, spacing and even spread round the cut are schematic.' },
       check: item(
-        'Before you start: when does MgSiO~3~ perovskite become post-perovskite?',
+        'When does MgSiO~3~ perovskite become post-perovskite?',
         ['Above 125 GPa and 2,500 K, about 2,700 km deep', 'At 660 km, where ringwoodite breaks down', 'Never: perovskite is stable down to the core'],
         0,
         'Above 125 GPa and 2,500 K, conditions reached about 2,700 km deep.',
@@ -722,7 +722,7 @@ export const LOOPS = {
     'lab-measured': {
       see: { view: 'labmap', look: 'Each ocean cell is coloured by the depth of the base of the plate, from its sea-floor age and Fischer et al.’s measured depths, joined straight. Grey cells are younger than 25 or older than 129 Ma, outside the measured ages.' },
       check: item(
-        'Before you start: how thick is 129-million-year-old Pacific lithosphere, measured with receiver functions?',
+        'How thick is 129-million-year-old Pacific lithosphere, measured with receiver functions?',
         ['82 ± 4.4 km', '104 km', 'About 200 km'],
         0,
         '82 ± 4.4 km. The 104 km is the asymptote of the fitted cooling-plate model, not a measured depth.',
@@ -743,7 +743,7 @@ export const LOOPS = {
     cmb: {
       see: { view: 'temperature', look: 'The cross-section is coloured by temperature. The mantle follows Katsura’s adiabat to 2,587 K at 2,800 km; the step from there to about 4,050 K at the core is the thermal boundary layer. How big that step is, is debated: the legend gives both estimates.' },
       check: item(
-        'Before you start: do the estimates of the boundary layer above the core agree?',
+        'Do the estimates of the boundary layer above the core agree?',
         ['Yes, to within 10 K', 'Not quite: about 1,000 ± 500 K (Lay et al.) against about 1,400 K (Anzellini et al.)'],
         1,
         'Not quite. Lay et al. (1998) estimate 1,000 ± 500 K across it; Anzellini et al. (2013), from iron melting, imply about 1,400 K and ~10 TW of heat flow.',
@@ -776,7 +776,7 @@ for (const [level, { parts }] of Object.entries(EARTH)) {
     LOOPS[level][p.id] = {
       recall: true,
       see: { view: 'layers', look: st ? `${st.label}. ${st.shown || 'The dots’ motion shows this'}; speeds are not to scale.` : p.short },
-      check: { ...recall(p.questions[0]), q: `Before you start: ${p.questions[0].q}` },
+      check: recall(p.questions[0]),
       tests: p.questions.slice(1, 4).map(recall),
     };
   }
