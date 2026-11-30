@@ -11,7 +11,7 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Layers · Waves · Evidence
 - Menu
 - Level
-- New here? Do 1, 2 and 3 in order, then play.
+- New here? Do 1, 2 and 3 in order.
 - Watch the tour
 - A short guided tour of the Earth
 - Lesson
@@ -28,7 +28,8 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Earthquake waves
 - How we know the outer core is liquid
 - Earth playground
-- Change the Earth and see what could happen
+- You’ve explored enough to play. Change the Earth and see what could happen.
+- Open the playground
 - Choose a layer or boundary
 - Move this part aside
 - Learn about this part
@@ -279,6 +280,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Sources: ${sources}
 - Step ${k + 1}, ${name}
 - You got ${right} of ${answered.length} quick checks right.
+- learn about this part
 - Start the lesson
 - Start the lesson here
 - ${n} step${n === 1 ? '' : 's'}
@@ -288,6 +290,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Move this part aside
 - Learn about this part again (last time ${done.score} of ${done.total})
 - Learn about this part: about 2 minutes
+- You’ve explored enough to play. The Earth playground is now in the menu.
 - ${tour.i + 1} of ${tour.steps.length}
 - ${VIEWS[i].label} data could not be loaded
 - See it in ${VIEWS[i].label}

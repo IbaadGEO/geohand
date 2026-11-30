@@ -285,6 +285,7 @@ const lowerTitle = (t) => (/^.[a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) :
 
 /** The step dots (coloured by quick check answers) and, on the last step, the recap. */
 function renderLessonProgress() {
+  if (lesson.i === lesson.steps.length - 1) unlockPlay(); // reached the lesson's recap
   const dots = $('lesson-dots');
   dots.replaceChildren(...lesson.steps.map((st, k) => {
     const d = document.createElement('button');
@@ -384,6 +385,7 @@ layerPicker.onchange = () => {
   setMode('explore');
   scene.setSel(i);
   showPart(i);
+  noteExplored(i);
 };
 
 function setLevel(id) {
@@ -433,6 +435,7 @@ function closeLearn() {
   learnHost.replaceChildren();
   $('info').hidden = false;
   showPart(scene.sel);
+  if (Object.keys(loadProgress()).length) unlockPlay(); // finished a "learn about this part"
 }
 /** Sets up and saves the 3D model for the drill-in stages of part index i. */
 let drillPick = null; // while a drill-in asks the learner to find its part: (picked index) => void
@@ -546,6 +549,7 @@ function pickPart(i) {
   scene.setSel(i);
   cardClosed = -1;
   showPart(i);
+  noteExplored(i);
 }
 
 // ------------------------------------------------------------------ part card: learn this part, or start the lesson here
@@ -668,10 +672,29 @@ function highlight(i) {
   mouseHover = -1;
   scene.explodeTarget = i < 0 || scene.uniforms.uProp.value > 0 ? 0 : Math.max(scene.explodeTarget, 0.65);
   showPart(i);
+  noteExplored(i);
   $('panel').scrollTop = 0;
 }
 
 // ------------------------------------------------------------------ automatic tour (no hands or mouse needed)
+// The Earth playground is its own section, shown once someone has explored enough:
+// a finished tour, lesson, earthquake waves or "learn about this part", or four parts looked at in Explore.
+const PLAY_KEY = 'geohand.playUnlocked';
+const explored = new Set();
+const playUnlocked = () => { try { return localStorage.getItem(PLAY_KEY) === '1' || Object.keys(loadProgress()).length > 0; } catch { return false; } };
+function unlockPlay() {
+  const section = $('play-section');
+  if (!section.hidden) return;
+  try { localStorage.setItem(PLAY_KEY, '1'); } catch { /* shown for this visit only */ }
+  section.hidden = false;
+  section.classList.add('new');
+  toast('You’ve explored enough to play. The Earth playground is now in the menu.', 4000);
+}
+$('play-section').hidden = !playUnlocked(); // a returning visitor keeps it, without the message
+/** A part the learner picked themselves in Explore. */
+function noteExplored(i) {
+  if (i >= 0 && mode === 'explore' && !tour && !playground && explored.add(scene.parts[i].id).size >= 4) unlockPlay();
+}
 let tour = null; // { steps, i, t, paused }
 const tourBar = $('tour');
 
@@ -703,7 +726,10 @@ function showTourStep() {
 }
 function tourMove(d) {
   if (!tour) return;
-  if (tour.i + d >= tour.steps.length) return stopTour();
+  if (tour.i + d >= tour.steps.length) {
+    stopTour();
+    return unlockPlay();
+  }
   tour.i = Math.max(0, tour.i + d);
   showTourStep();
 }
@@ -1537,6 +1563,7 @@ function showMission() {
   next.hidden = help.hidden = true;
   drillPick = null;
   $('mission-title').textContent = MISSION.title;
+  if (step === 'done') unlockPlay();
   $('mission-count').textContent = step === 'done' ? 'Done' : `Step ${mission.i + 1} of ${MISSION_STEPS.length - 1}`;
   if (step === 'predict') {
     say(MS.predict.text);
