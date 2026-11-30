@@ -22,6 +22,7 @@ uniform float uPR;
 uniform float uScatter;
 uniform float uHi;
 uniform float uSel;
+uniform float uFlash;
 uniform float uIsolate;
 uniform vec2 uPull;
 varying vec3 vColor;
@@ -41,10 +42,11 @@ void main() {
   float hi = abs(aPart - uHi) < 0.5 ? 1.0 : 0.0;
   float sel = abs(aPart - uSel) < 0.5 ? 1.0 : 0.0;
   float boost = max(hi, sel);
-  gl_PointSize = uSize * uPR * (0.8 + 0.5 * fract(aSeed * 7.13)) * (1.0 + 0.7 * boost) * (${CAM_Z.toFixed(1)} / -mv.z);
+  float flash = sel * uFlash; // a newly picked part flashes briefly
+  gl_PointSize = uSize * uPR * (0.8 + 0.5 * fract(aSeed * 7.13)) * (1.0 + 0.7 * boost + 0.6 * flash) * (${CAM_Z.toFixed(1)} / -mv.z);
   // boundaries glow steadily a little brighter than the layers
   float glow = m > 4.5 ? 1.0 : 0.85;
-  vColor = mix(aColor * glow, vec3(1.0), 0.45 * boost);
+  vColor = mix(aColor * glow, vec3(1.0), min(1.0, 0.45 * boost + 0.5 * flash));
   float visiblePart = uIsolate < 0.0 || abs(aPart - uIsolate) < 0.5 ? 1.0 : 0.0;
   // with a layer highlighted, the others fade back so it reads clearly
   float dim = uSel >= 0.0 && sel < 0.5 ? 0.3 : 1.0;
@@ -72,7 +74,7 @@ void main() {
   gl_Position.xy += uPull * gl_Position.w;
 }`;
 const FACE_FRAG = /* glsl */ `
-uniform float uProp; uniform float uScatter; uniform float uIsolate; uniform float uSel; uniform float uPart; uniform float uPropOnly;
+uniform float uProp; uniform float uScatter; uniform float uIsolate; uniform float uSel; uniform float uFlash; uniform float uPart; uniform float uPropOnly;
 varying vec3 vC;
 varying float vTop;
 varying vec2 vXZ;
@@ -115,6 +117,7 @@ void main() {
     c = mix(c, vec3(1.0, 0.9, 0.55) * wave(pl.y - ft), pl.x);
     a = mix(a, 0.95, max(sl.x, pl.x));
   }
+  if (abs(uPart - uSel) < 0.5) c = mix(c, vec3(1.0), 0.45 * uFlash);
   gl_FragColor = vec4(c, a * (1.0 - uScatter) * dim);
 }`;
 
@@ -127,6 +130,12 @@ void main() {
   float a = smoothstep(0.5, 0.05, d);
   gl_FragColor = vec4(vColor, a * vA);
 }`;
+
+const FLASH_S = 0.6; // one flash; two in a row (one with reduced motion), under 2 a second
+/** Brightness 0..1 of a picked part, e seconds after it was picked. */
+export function flashAt(e, reduced = false) {
+  return e >= 0 && e < FLASH_S * (reduced ? 1 : 2) ? 0.5 - 0.5 * Math.cos((2 * Math.PI * e) / FLASH_S) : 0;
+}
 
 /**
  * dists[i] = screen distance (px) from the cursor to part i. Returns the nearest part within maxDist,
@@ -173,6 +182,7 @@ export class HoloScene {
       uScatter: { value: 1 },
       uHi: { value: -1 },
       uSel: { value: -1 },
+      uFlash: { value: 0 }, // 0..1, pulses when a part is picked
       uIsolate: { value: -1 },
       uPull: { value: new THREE.Vector2() },
       // reduced-motion settings switch the state animation off
@@ -347,7 +357,7 @@ export class HoloScene {
     const mat = new THREE.ShaderMaterial({
       vertexShader: FACE_VERT,
       fragmentShader: FACE_FRAG,
-      uniforms: { uExplode: u.uExplode, uProp: u.uProp, uPull: u.uPull, uScatter: u.uScatter, uIsolate: u.uIsolate, uSel: u.uSel, uDir: { value: new THREE.Vector3(...inst.dir) }, uPart: { value: pi }, uPropOnly: { value: propOnly ? 1 : 0 }, uTime: u.uTime, uMotion: u.uMotion, uFlow: u.uFlow, uConvect: { value: this.motionOf(p) === 3 ? 1 : 0 } },
+      uniforms: { uExplode: u.uExplode, uProp: u.uProp, uPull: u.uPull, uScatter: u.uScatter, uIsolate: u.uIsolate, uSel: u.uSel, uFlash: u.uFlash, uDir: { value: new THREE.Vector3(...inst.dir) }, uPart: { value: pi }, uPropOnly: { value: propOnly ? 1 : 0 }, uTime: u.uTime, uMotion: u.uMotion, uFlow: u.uFlow, uConvect: { value: this.motionOf(p) === 3 ? 1 : 0 } },
       transparent: true,
       side: THREE.DoubleSide,
       depthWrite: true,
@@ -414,6 +424,7 @@ export class HoloScene {
     this.uniforms.uHi.value = i;
   }
   setSel(i) {
+    if (i >= 0 && i !== this.sel) this.flashAt = this.now ?? 0;
     this.sel = i;
     this.uniforms.uSel.value = i;
   }
@@ -516,6 +527,8 @@ export class HoloScene {
   // ------------------------------------------------------------------ frame
   update(dt, t) {
     this.idle += dt;
+    this.now = t;
+    this.uniforms.uFlash.value = flashAt(t - (this.flashAt ?? -99), this.uniforms.uMotion.value < 0.5);
     // Slow device: after a 5 s warm-up, 3 s under ~35 fps drops sharpness to 1x, once.
     this.frameAvg += (dt - this.frameAvg) * 0.1;
     const slow = t > 5 && !document.hidden && this.frameAvg > 1 / 35;
