@@ -27,6 +27,21 @@ export async function sendQuestion(payload, fetchImpl = fetch) {
   }
 }
 
+const ANSWER_FAILED = 'An answer could not be found right now. You can still send the question.';
+const ANSWER_ERRORS = { 429: 'You have asked a lot of questions. Please try again later.', 503: 'Answers are resting for now. You can still send the question.' };
+
+/** Asks /api/answer. { ok: true, answer } with answer null when GeoHand's notes do not cover it; else { ok: false, message }. */
+export async function getAnswer(payload, fetchImpl = fetch) {
+  try {
+    const res = await fetchImpl('/api/answer', { method: 'POST', referrerPolicy: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (res.status !== 200) return { ok: false, message: ANSWER_ERRORS[res.status] || ANSWER_FAILED };
+    const d = await res.json();
+    return { ok: true, answer: typeof d.answer === 'string' && d.answer ? d.answer : null };
+  } catch {
+    return { ok: false, message: ANSWER_FAILED };
+  }
+}
+
 const FORMS = {
   question: {
     min: 5, max: 500, label: 'Your question', field: 'question',

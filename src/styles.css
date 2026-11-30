@@ -239,6 +239,8 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .ask-btn:disabled { opacity: 0.4; cursor: default; }
 .ask-note { color: var(--muted); font-size: 11px; }
 .ask-status { color: var(--core); }
+.ai-answer { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 6px; }
+.ai-answer p { margin: 0; }
 
 /* controls drawer */
 details.controls { display: flex; flex-direction: column; gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); }

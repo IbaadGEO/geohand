@@ -1,0 +1,52 @@
+// POST /api/answer: answers a visitor's question from GeoHand's own notes for their level, using a model through Vercel AI Gateway.
+// Nothing is stored. The IP is used only, hashed, for the rate limit, and a site-wide daily cap bounds the spend.
+import { readSubmission } from './_lib/validate.js';
+import { rateKey, checkRate } from './_lib/rateLimit.js';
+import { buildMessages, readAnswer } from './_lib/answer.js';
+
+const MAX_BYTES = 4096;
+const GATEWAY = 'https://ai-gateway.vercel.sh/v1/chat/completions';
+const MODEL = 'google/gemini-3-flash'; // AI_MODEL overrides, so the model can change without a deploy of new code
+const LIMITS = { prefix: 'ai', perHour: 15, perDay: 40 }; // per visitor, kept apart from the question inbox's budget
+const DAILY_MAX = 300; // answers per UTC day for the whole site; AI_DAILY_MAX overrides
+const TIMEOUT_MS = 20000;
+
+const json = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+const nope = (status) => json(status, { ok: false });
+
+export async function handleAnswer(request, { store, env, fetchImpl = fetch, now = Date.now() }) {
+  try {
+    const key = env.AI_GATEWAY_API_KEY || env.VERCEL_OIDC_TOKEN;
+    if (!key) return nope(503);
+    const r = await readSubmission(request, env, MAX_BYTES);
+    if (r.bot) return json(200, { ok: true, answer: null });
+    if (r.status) return nope(r.status);
+    if (r.value.kind) return nope(400); // questions only, not bug reports
+    if (!(await checkRate(store, rateKey(r.ip, env.RATE_SALT, now), now, LIMITS))) return nope(429);
+    const dayKey = `ai:all:${new Date(now).toISOString().slice(0, 10)}`;
+    const n = await store.incr(dayKey);
+    if (n === 1) await store.expire(dayKey, 2 * 86400);
+    if (n > (Number(env.AI_DAILY_MAX) || DAILY_MAX)) return nope(503);
+
+    const { question, level, part } = r.value;
+    const res = await fetchImpl(GATEWAY, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: env.AI_MODEL || MODEL, messages: buildMessages(question, level, part), max_tokens: 1500, temperature: 0.2, reasoning_effort: 'low' }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) return nope(502);
+    return json(200, { ok: true, answer: readAnswer(await res.json()) }); // answer null: the notes do not cover it
+  } catch {
+    return nope(502);
+  }
+}
+
+export default {
+  async fetch(request) {
+    const { Redis } = await import('@upstash/redis');
+    const env = process.env;
+    const store = new Redis({ url: env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL, token: env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN });
+    return handleAnswer(request, { store, env });
+  },
+};

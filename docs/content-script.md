@@ -408,8 +408,13 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Words used here
 - Search the questions…
 - Search the questions
-- No answer is available yet.
 - Send this question
+- No answer is available yet.
+- Not quite it? Get an answer
+- Get an answer
+- Finding an answer…
+- Written by AI from GeoHand’s notes for this level. It can be wrong. Your question is not kept.
+- Our notes do not cover that yet.
 
 ### src/ui/ask.js
 
@@ -419,6 +424,9 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - The report could not be sent. Your text is still here, so you can try again.
 - You’ve reached the limit for questions and reports. Please try again later.
 - Other browser
+- An answer could not be found right now. You can still send the question.
+- You have asked a lot of questions. Please try again later.
+- Answers are resting for now. You can still send the question.
 - Your question
 - Your question is sent with the level and the part you have selected. Camera data is never sent, and no IP address is stored. Answered questions may appear anonymously in the README.
 - Sent with your report: the level, mouse or hands, the view, what was running, your browser and screen size. No camera images, screenshots or IP address.

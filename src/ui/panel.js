@@ -135,9 +135,9 @@ export function mountPanel(root) {
 
 /**
  * Search box in `slot`. find(query) returns searchBank results; levelLabel(id) names a level;
- * onAsk(query) is offered when nothing matches (omit to hide it).
+ * onAsk(query) is offered when nothing matches (omit to hide it). answer(query) gets a written answer (getAnswer's result).
  */
-export function mountSearch(slot, { find, levelLabel, currentLevel, onAsk }) {
+export function mountSearch(slot, { find, levelLabel, currentLevel, onAsk, answer }) {
   const input = el('input', 'search-in');
   input.type = 'search';
   input.placeholder = 'Search the questions…';
@@ -158,14 +158,34 @@ export function mountSearch(slot, { find, levelLabel, currentLevel, onAsk }) {
       if (h.where && !plainOn()) d.append(el('p', 'where', h.where));
       return d;
     });
-    if (!hits.length && query.trim().length >= 5) {
+    const q = query.trim();
+    const sendButton = () => {
+      const b = el('button', 'ask-btn', 'Send this question');
+      b.type = 'button';
+      b.onclick = () => onAsk(q);
+      return b;
+    };
+    if (!hits.length && q.length >= 5 && !answer) {
       rows.push(el('p', 'info-empty', 'No answer is available yet.'));
-      if (onAsk) {
-        const b = el('button', 'ask-btn', 'Send this question');
-        b.type = 'button';
-        b.onclick = () => onAsk(query.trim());
-        rows.push(b);
-      }
+      if (onAsk) rows.push(sendButton());
+    }
+    if (answer && q.length >= 5) {
+      // a written answer from GeoHand's notes, on request (each one costs a model call)
+      const box = el('div', 'ai-answer');
+      const get = el('button', 'ask-btn', hits.length ? 'Not quite it? Get an answer' : 'Get an answer');
+      get.type = 'button';
+      get.onclick = async () => {
+        get.disabled = true;
+        get.textContent = 'Finding an answer…';
+        const r = await answer(q);
+        const out = [];
+        if (r.ok && r.answer) out.push(el('p', '', r.answer), el('p', 'ask-note', 'Written by AI from GeoHand’s notes for this level. It can be wrong. Your question is not kept.'));
+        else out.push(el('p', 'info-empty', r.ok ? 'Our notes do not cover that yet.' : r.message));
+        if (onAsk && !(r.ok && r.answer)) out.push(sendButton());
+        box.replaceChildren(...out);
+      };
+      box.append(get);
+      rows.push(box);
     }
     list.replaceChildren(...rows);
   });

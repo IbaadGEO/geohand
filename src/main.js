@@ -29,7 +29,7 @@ import { EARTH } from './content/earth/index.js';
 import { REFS } from './content/references.js';
 import { mountPanel, mountSearch, shortRef } from './ui/panel.js';
 import { searchBank } from './ui/search.js';
-import { openAsk, browserName } from './ui/ask.js';
+import { openAsk, browserName, getAnswer } from './ui/ask.js';
 import { mountPlacement } from './ui/placement.js';
 import { renderRich, richEl, setPlain, plainOn } from './ui/richText.js';
 import { MISSION, MISSION_STEPS, predictionNote } from './content/earth/mission.js';
@@ -132,6 +132,7 @@ mountSearch(questionBank, {
       model: 'earth',
       part: scene.sel >= 0 ? scene.parts[scene.sel].id : 'general',
     })),
+  answer: (q) => getAnswer({ question: q, level, model: 'earth', part: scene.sel >= 0 ? scene.parts[scene.sel].id : 'general' }),
 });
 scene.onModel = (i, def, g) => {
   $('m-name').textContent = def.name;
@@ -567,6 +568,7 @@ const cardAsk = mountSearch($('pc-ask'), {
   levelLabel: (id) => LEVELS.find((l) => l.id === id).label,
   currentLevel: () => level,
   onAsk: (q) => openAsk(cardAsk.askHost, q, () => ({ level, model: 'earth', part: scene.parts[scene.sel]?.id || 'general' })),
+  answer: (q) => getAnswer({ question: q, level, model: 'earth', part: scene.parts[scene.sel]?.id || 'general' }),
 });
 cardAsk.input.placeholder = 'Or type your own question';
 cardAsk.input.setAttribute('aria-label', 'Type your own question');
