@@ -259,7 +259,7 @@ The list below is generated from the application's source list using `npm run up
 - United States Geological Survey (n.d.) 'At what depth do earthquakes occur? What is the significance of the depth?', *USGS FAQs*. Available at: https://www.usgs.gov/faqs/what-depth-do-earthquakes-occur-what-significance-depth
 - United States Geological Survey (n.d.) 'Determining the depth of an earthquake', *USGS Earthquake Hazards Program*. Available at: https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake
 - United States Geological Survey (n.d.) 'Earthquake magnitude, energy release, and shaking intensity', *USGS Earthquake Hazards Program*. Available at: https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity
-- United States Geological Survey (n.d.) 'M 9.5 – 1960 Great Chilean Earthquake (Valdivia Earthquake)', *USGS Earthquake Hazards Program*. Available at: https://earthquake.usgs.gov/earthquakes/eventpage/official19600522191120_30/executive
+- United States Geological Survey (n.d.) 'M 9.5 – 1960 Great Chilean Earthquake (Valdivia Earthquake)', *USGS Earthquake Hazards Program*. Available at: https://earthquake.usgs.gov/earthquakes/eventpage/official19600522191120_30/region-info
 - White, R.S., McKenzie, D. and O'Nions, R.K. (1992) 'Oceanic crustal thickness from seismic measurements and rare earth element inversions', *Journal of Geophysical Research: Solid Earth*, 97(B13), pp. 19683–19715. Available at: https://doi.org/10.1029/92jb01749
 - Yang, Y. and Song, X. (2023) 'Multidecadal variation of the Earth's inner-core rotation', *Nature Geoscience*, 16(2), pp. 182–187. Available at: https://doi.org/10.1038/s41561-022-01112-z
 <!-- references:end -->

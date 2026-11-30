@@ -49,12 +49,12 @@ export const CONTROLS = {
       },
       {
         below: 300, title: 'Intermediate',
-        text: 'Earthquakes from 70 to 300 km deep are called intermediate. Most happen inside ocean plates that are sinking back into the mantle.',
-        example: 'Inside a sinking plate', where: `${USGS_DEPTH}; USGS FAQ, At what depth do earthquakes occur`, refs: ['usgsDepth', 'usgsDepthFaq'],
+        text: 'Earthquakes from 70 to 300 km deep are called intermediate. That is deeper than where two plates grind against each other at a subduction zone, which is only active down to about 60 km.',
+        example: 'Below the plate boundary', where: `${USGS_DEPTH}; USGS FAQ, At what depth do earthquakes occur`, refs: ['usgsDepth', 'usgsDepthFaq'],
       },
       {
         below: Infinity, title: 'Deep',
-        text: 'Earthquakes from 300 to about 700 km deep are called deep. Sinking ocean plates stay cold enough inside to break this far down, for example beneath Japan and Tonga.',
+        text: 'Earthquakes from 300 to about 700 km deep are called deep. Sinking ocean plates stay cold enough inside to remain brittle this far down, so they can still break, for example beneath Japan and Tonga.',
         example: 'Beneath Japan and Tonga', where: `${USGS_DEPTH}; USGS FAQ, At what depth do earthquakes occur`, refs: ['usgsDepth', 'usgsDepthFaq'],
       },
     ],
@@ -64,13 +64,13 @@ export const CONTROLS = {
     stops: ['Frozen', 'Much cooler', 'Cooler', 'Today', 'Hotter', 'Much hotter'],
     min: -3, max: 2, step: 1,
     real: {
-      value: 0, text: 'Today the outer core is liquid iron, about 4,050 K at its top and 5,440 K at its base.',
-      where: 'Anzellini et al. (2013), p. 466; Hirose et al. (2013), Table 2, p. 675', refs: ['anzellini2013', 'hirose2013'],
+      value: 0, text: 'Today the outer core is liquid iron, about 4,050 K at its top and about 5,440 K at its base. Pure iron would melt at about 6,230 K down there, but the core’s iron is mixed with lighter elements, so it melts lower.',
+      where: 'Anzellini et al. (2013), Abstract, p. 464 and p. 466; Hirose et al. (2013), Table 2, p. 675 and Summary points, p. 682', refs: ['anzellini2013', 'hirose2013'],
     },
     bands: [
       {
         below: -2.5, title: 'Frozen solid', effect: 'freeze',
-        text: 'If the core cooled until it froze, no liquid iron would be left to flow and make a magnetic field. Mars shows what that looks like. Its core stopped making a field about 4 billion years ago, and only patches of magnetised ancient crust remain.',
+        text: 'If the core cooled until it froze, no liquid iron would be left to flow and make a magnetic field. Mars shows what that looks like. Its core stopped making a field about 4 billion years ago, and the magnetised crust left behind lines up with its ancient, cratered highlands.',
         example: 'Mars', where: 'Acuña et al. (1999), Abstract, p. 790', refs: ['acuna1999'],
       },
       {

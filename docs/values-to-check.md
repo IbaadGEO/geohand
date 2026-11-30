@@ -230,13 +230,14 @@ These could not be obtained, so they were removed from the app and nothing cites
 
 ## Earth playground
 
-`src/content/earth/playground.js` holds the playground's "what could happen" cards. Each was written from the source as read on 2026-11-30 (abstracts for the papers, the page text for USGS). The new references have no `checked` date yet.
+`src/content/earth/playground.js` holds the playground's "what could happen" cards. All values below were confirmed on 2026-11-30 against the abstracts (papers) and the page text (USGS).
 
-- [ ] USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity: a 5.3 is "moderate" and a 6.3 "strong"; each whole magnitude step is about 32 times more energy; shaking depends mostly on distance from the fault; all earthquakes of the past ~110 years sum to about Mw 9.95; Northridge (M6.7) shook more than the deeper Nisqually (M6.8)
-- [ ] USGS event page: Chile 1960 is M9.5, the largest instrumentally recorded earthquake
-- [ ] USGS, Determining the Depth of an Earthquake: shallow 0–70 km, intermediate 70–300 km, deep 300–700 km
-- [ ] USGS FAQ, At what depth do earthquakes occur: cold sinking slabs break down to about 700 km, e.g. beneath Japan and Tonga; the "most intermediate earthquakes happen inside sinking plates" wording is a reading of this page and needs checking
-- [ ] Acuña et al. (1999), Abstract, p. 790: Mars's internal dynamo stopped about 4 billion years ago; crustal magnetisation remains in the ancient highlands
-- [ ] Anzellini et al. (2013), Abstract, p. 464: the inner-core boundary temperature is close to iron's melting point there (used for "cooler grows the inner core, hotter melts it back")
-- [ ] Herzberg et al. (2010), Abstract, p. 79: mantle potential temperature 1,350 °C today, up to about 1,500–1,600 °C at 2.5–3.0 Ga; komatiite parent magmas were hotter still, consistent with hot plumes
+- [x] USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity: a 5.3 is "moderate" and a 6.3 "strong"; each whole magnitude step is "32 times more energy release"; shaking depends "mostly on the distance from the fault rupture area"; all energy over "the past ~110 years" sums to Mw 9.95; Northridge (3–11 miles deep) shook more than Nisqually (30–36 miles)
+- [x] USGS event page, region info tab: Chile 1960 is M9.5, "the largest instrumentally recorded earthquake in the world"
+- [x] USGS, Determining the Depth of an Earthquake: shallow 0–70 km, intermediate 70–300 km, deep 300–700 km
+- [x] USGS FAQ, At what depth do earthquakes occur: cold slabs "remain brittle" to as much as 700 km beneath Japan, Kamchatka and Tonga; the plate interface is active only to about 60 km. The earlier "most intermediate earthquakes happen inside sinking plates" wording was not on the page and was replaced with the 60 km fact
+- [x] Acuña et al. (1999), Abstract, p. 790: dynamo ceased in the early Noachian, about 4 billion years ago (inferred from unmagnetised Hellas and Argyre); sources correlate with the ancient cratered highlands. The card no longer says "southern" or "patches"
+- [x] Anzellini et al. (2013), Abstract, p. 464: the inner-core boundary temperature "is expected to be close to the melting point of iron" (a starting assumption of the paper). Pure iron melts at 6,230 ± 500 K there; the outer core card now says the alloy melts lower, so 5,440 K (Hirose) and 6,230 K no longer look like a clash
+- [x] Herzberg et al. (2010), Abstract, p. 79: Tp 1,350 °C today, 1,500–1,600 °C at 2.5–3.0 Ga; komatiite parent magmas hotter, "consistent with the hot plume model" (ordinary basalts came from hot ambient mantle, so the card says plumes only for komatiites)
+- [ ] Hirose et al. (2013), Table 2, p. 675 (5,440 K at the inner-core boundary) and p. 682: full text paywalled, not seen. Indirect support only: Nature Communications (2022, doi 10.1038/s41467-022-28255-2) cites Hirose et al. (2013) for "a preferred value of 5440 K" in a 5,200–5,700 K range
 - Left out for lack of a source: a temperature in kelvin at which the whole outer core would freeze (the slider uses named steps instead); a "plates stop if the mantle cools" card; any link between Mars losing its field and losing its atmosphere
