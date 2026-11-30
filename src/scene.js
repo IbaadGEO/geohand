@@ -38,18 +38,20 @@ void main() {
   // a faint shimmer on layers without a still-solid state; solids stay still
   if (m < 0.5 || m > 1.5) p += 0.006 * vec3(sin(uTime * 1.3 + aSeed * 40.0), cos(uTime * 1.1 + aSeed * 31.0), sin(uTime * 0.9 + aSeed * 23.0));
   p += aRand * uScatter * 4.0;
+  // a newly picked part pulses: it pops a little way out of the Earth (not with reduced motion), swells and turns almost white
+  float flash = abs(aPart - uSel) < 0.5 ? uFlash : 0.0;
+  p += aDir * 0.18 * flash * uMotion;
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   float hi = abs(aPart - uHi) < 0.5 ? 1.0 : 0.0;
   float sel = abs(aPart - uSel) < 0.5 ? 1.0 : 0.0;
   float boost = max(hi, sel);
-  float flash = sel * uFlash; // a newly picked part flashes briefly
-  gl_PointSize = uSize * uPR * (0.8 + 0.5 * fract(aSeed * 7.13)) * (1.0 + 0.7 * boost + 0.6 * flash) * (${CAM_Z.toFixed(1)} / -mv.z);
+  gl_PointSize = uSize * uPR * (0.8 + 0.5 * fract(aSeed * 7.13)) * (1.0 + 0.7 * boost + 1.3 * flash) * (${CAM_Z.toFixed(1)} / -mv.z);
   // boundaries glow steadily a little brighter than the layers
   float glow = m > 4.5 ? 1.0 : 0.85;
-  vColor = mix(aColor * glow, vec3(1.0), min(1.0, 0.45 * boost + 0.5 * flash));
+  vColor = mix(aColor * glow, vec3(1.0), min(1.0, 0.45 * boost + 0.85 * flash));
   float visiblePart = uIsolate < 0.0 || abs(aPart - uIsolate) < 0.5 ? 1.0 : 0.0;
   // with a layer highlighted, the others fade back so it reads clearly
-  float dim = uSel >= 0.0 && sel < 0.5 ? 0.3 : 1.0;
+  float dim = uSel >= 0.0 && sel < 0.5 ? 0.3 * (1.0 - 0.8 * uFlash) : 1.0; // the rest all but vanishes at each pulse
   // in a property view the coloured faces carry the data, so the dots step back
   // property views cut the Earth at the equator: everything above is hidden, so the coloured face lies open
   float cut = uProp > 0.5 && position.y + aDir.y > 0.012 ? 0.0 : 1.0;
@@ -99,7 +101,7 @@ void main() {
   if (uPropOnly > 0.5 && uProp < 0.5) discard;
   if (uIsolate >= 0.0 && abs(uPart - uIsolate) > 0.5) discard;
   if (uProp > 0.5 && vTop > 0.5) discard; // the upper half's faces go with the cut
-  float dim = uProp < 0.5 && uSel >= 0.0 && abs(uPart - uSel) > 0.5 ? 0.3 : 1.0; // property views show every face fully
+  float dim = uProp < 0.5 && uSel >= 0.0 && abs(uPart - uSel) > 0.5 ? 0.3 * (1.0 - 0.8 * uFlash) : 1.0; // property views show every face fully
   vec3 c = vC;
   float a = uProp < 0.5 ? 0.42 : 0.95;
   if (uConvect > 0.5 && uProp < 0.5) {
@@ -117,7 +119,7 @@ void main() {
     c = mix(c, vec3(1.0, 0.9, 0.55) * wave(pl.y - ft), pl.x);
     a = mix(a, 0.95, max(sl.x, pl.x));
   }
-  if (abs(uPart - uSel) < 0.5) c = mix(c, vec3(1.0), 0.45 * uFlash);
+  if (abs(uPart - uSel) < 0.5) c = mix(c, vec3(1.0), 0.75 * uFlash);
   gl_FragColor = vec4(c, a * (1.0 - uScatter) * dim);
 }`;
 
@@ -131,10 +133,10 @@ void main() {
   gl_FragColor = vec4(vColor, a * vA);
 }`;
 
-const FLASH_S = 0.6; // one flash; two in a row (one with reduced motion), under 2 a second
+const FLASH_S = 0.6; // one pulse; three in a row (one with reduced motion), under 2 a second
 /** Brightness 0..1 of a picked part, e seconds after it was picked. */
 export function flashAt(e, reduced = false) {
-  return e >= 0 && e < FLASH_S * (reduced ? 1 : 2) ? 0.5 - 0.5 * Math.cos((2 * Math.PI * e) / FLASH_S) : 0;
+  return e >= 0 && e < FLASH_S * (reduced ? 1 : 3) ? 0.5 - 0.5 * Math.cos((2 * Math.PI * e) / FLASH_S) : 0;
 }
 
 /**

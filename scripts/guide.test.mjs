@@ -39,12 +39,13 @@ test('guide copy follows the house style', () => {
   }
 });
 
-test('a picked part flashes twice, once with reduced motion, then stops', async () => {
+test('a picked part pulses three times, once with reduced motion, then stops', async () => {
   const { flashAt } = await import('../src/scene.js');
   assert.equal(flashAt(0), 0);
   assert.equal(flashAt(0.3), 1); // peak of the first flash
   assert.ok(flashAt(0.9) > 0.99); // peak of the second
-  assert.equal(flashAt(1.3), 0);
+  assert.ok(flashAt(1.5) > 0.99); // peak of the third
+  assert.equal(flashAt(1.9), 0);
   assert.equal(flashAt(0.9, true), 0); // reduced motion: only the first
   assert.equal(flashAt(-1), 0);
 });
