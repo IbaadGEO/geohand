@@ -40,9 +40,13 @@ export async function handleAnswer(request, { store, env, fetchImpl = fetch, now
       body: JSON.stringify({ model: env.AI_MODEL || provider.model, messages: buildMessages(question, level, part), max_tokens: 1500, temperature: 0.2, ...provider.extra }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    if (!res.ok) return nope(502);
+    if (!res.ok) {
+      console.error('answer: provider refused', res.status, (await res.text()).slice(0, 300)); // the provider's error message, never the key
+      return nope(502);
+    }
     return json(200, { ok: true, answer: readAnswer(await res.json()) }); // answer null: the notes do not cover it
-  } catch {
+  } catch (e) {
+    console.error('answer: failed', e?.name, e?.message);
     return nope(502);
   }
 }
