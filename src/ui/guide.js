@@ -18,6 +18,9 @@ export const GUIDE_STEPS = [
     text: ['Drag the Earth to turn it. Press Try it and we will start together.', 'Open your hand and move it to turn the Earth. Press Try it and we will start together.'] },
 ];
 
+/** One-off tip, shown the first time a part's card opens. */
+export const CARD_TIP = { target: '#pc-ask input', title: 'Ask your own question', text: 'Type what you want to know and the closest answers we have show up here.', button: 'Got it' };
+
 const GAP = 52; // space between the control and the bubble, where the arrow runs
 const EDGE = 8; // closest the bubble comes to the screen edge
 
@@ -57,6 +60,7 @@ export function arrowPath(side, b, t) {
 }
 
 const SEEN_KEY = 'geohand.guideSeen';
+const TIP = 'geohand.tip.'; // + tip name, once seen
 const NS = 'http://www.w3.org/2000/svg';
 
 /**
@@ -87,7 +91,7 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
   visible(false);
   const q = (s) => box.querySelector(s);
 
-  let at = -1, dir = 1, raf = 0, focused = -1, steps = GUIDE_STEPS, lit = null;
+  let at = -1, dir = 1, raf = 0, focused = -1, steps = GUIDE_STEPS, lit = null, seenKey = SEEN_KEY, onEnd = done;
   // the control being explained flashes, so it stands out even before the arrow is read
   const flash = (el) => {
     lit?.classList.remove('guide-flash');
@@ -118,7 +122,9 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
     q('p').textContent = text;
     q('.guide-count').textContent = `${k + 1} of ${steps.length}`;
     q('.guide-back').disabled = k === 0;
-    q('.guide-next').textContent = k === steps.length - 1 ? 'Try it' : 'Next';
+    // a single tip needs no number, count, Back or Skip
+    for (const s of ['.guide-no', '.guide-count', '.guide-back', '.guide-skip']) q(s).hidden = steps.length === 1;
+    q('.guide-next').textContent = step.button || (k === steps.length - 1 ? 'Try it' : 'Next');
     visible(true);
     layout();
     if (focused !== k) q('.guide-next').focus({ preventScroll: true });
@@ -129,7 +135,7 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
   function layout() {
     raf = requestAnimationFrame(layout);
     const t = rectOf(steps[at]);
-    if (!t) return;
+    if (!t) return seenKey === SEEN_KEY ? undefined : end(); // a tip's control went away (the card closed): drop the tip
     // a resize or rotation can scroll the control out of the panel's view: bring it back
     const el = steps[at].target === 'earth' ? null : document.querySelector(steps[at].target);
     const view = el?.closest('#panel')?.getBoundingClientRect() || { top: 0, bottom: innerHeight };
@@ -153,8 +159,8 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
     visible(false);
     flash(null);
     if (phone()) openPanel(false);
-    try { localStorage.setItem(SEEN_KEY, '1'); } catch { /* not remembered */ }
-    if (was >= 0) done();
+    try { localStorage.setItem(seenKey, '1'); } catch { /* not remembered */ }
+    if (was >= 0) onEnd();
   }
 
   const move = (d) => {
@@ -185,12 +191,21 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
       let seen = false;
       try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch { /* storage blocked: show it */ }
       if (seen && !force) return done();
+      try { if (force) for (const k of Object.keys(localStorage)) if (k.startsWith(TIP)) localStorage.removeItem(k); } catch { /* storage blocked */ } // replaying shows the tips again too
+      [seenKey, onEnd] = [SEEN_KEY, done];
       // only the controls this level and input show, so the count has no gaps (each measured with the panel as its step will have it)
       steps = GUIDE_STEPS.filter((st) => {
         if (phone()) openPanel(!!st.panel);
         return st.target === 'earth' || !!rectOf(st);
       });
       dir = 1;
+      show(0);
+    },
+    /** Shows one step on its own, once ever (until the guide is replayed). Nothing runs after it. */
+    tip(step, name) {
+      if (at >= 0) return;
+      try { if (localStorage.getItem(TIP + name)) return; } catch { return; }
+      [steps, seenKey, onEnd, dir] = [[step], TIP + name, () => {}, 1];
       show(0);
     },
     end,

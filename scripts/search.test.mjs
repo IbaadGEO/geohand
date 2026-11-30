@@ -42,3 +42,8 @@ test('exact question leads over a similar phrase and draft questions are exclude
   assert.equal(results[0].q, 'What is the lithosphere made of?');
   assert.ok(results.every((result) => !result.q.includes('DRAFT')));
 });
+test('equal scores favour the selected part', () => {
+  const two = { alevel: { parts: [{ id: 'mantle', questions: [q('Is it liquid?')] }, { id: 'outer-core', questions: [q('Is it liquid?')] }] } };
+  assert.equal(searchBank('liquid', two, 'alevel', 'outer-core')[0].partId, 'outer-core');
+  assert.equal(searchBank('liquid', two, 'alevel', 'mantle')[0].partId, 'mantle');
+});

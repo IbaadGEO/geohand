@@ -272,6 +272,8 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Start the lesson
 - Start the lesson here
 - ${n} step${n === 1 ? '' : 's'}
+- Or type your own question
+- Type your own question
 - Put all parts back
 - Move this part aside
 - Learn about this part again (last time ${done.score} of ${done.total})

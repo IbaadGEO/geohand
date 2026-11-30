@@ -15,8 +15,8 @@ export function normalise(s) {
     .filter((w) => w && !STOP.has(w));
 }
 
-/** Rank question matches first, using the answer text for searches phrased differently. */
-export function searchBank(query, content, level) {
+/** Rank question matches first, using the answer text for searches phrased differently. Equal scores favour `part`, then `level`. */
+export function searchBank(query, content, level, part) {
   const words = normalise(query);
   if (!words.length) return [];
   const hits = [];
@@ -35,5 +35,5 @@ export function searchBank(query, content, level) {
       }
     }
   }
-  return hits.sort((x, y) => y.score - x.score || (y.level === level) - (x.level === level)).slice(0, 8);
+  return hits.sort((x, y) => y.score - x.score || (y.partId === part) - (x.partId === part) || (y.level === level) - (x.level === level)).slice(0, 8);
 }

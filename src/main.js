@@ -33,7 +33,7 @@ import { mountPlacement } from './ui/placement.js';
 import { renderRich, setPlain, plainOn } from './ui/richText.js';
 import { MISSION, MISSION_STEPS, predictionNote } from './content/earth/mission.js';
 import { createIntro, labelsOpen } from './ui/intro.js';
-import { mountGuide } from './ui/guide.js';
+import { mountGuide, CARD_TIP } from './ui/guide.js';
 import { Lesson } from './lesson.js';
 import { LESSONS } from './content/earth/lessons.js';
 import { showCrustActivity } from './ui/crustActivity.js';
@@ -407,6 +407,9 @@ function fillCard(i) {
   const p = EARTH[level].parts.find((c) => c.id === scene.parts[i]?.id);
   if (!p) return;
   $('pc-title').textContent = p.title;
+  cardAsk.input.value = ''; // a new part starts with an empty question box
+  cardAsk.list.replaceChildren();
+  cardAsk.askHost.replaceChildren();
   renderRich($('pc-hook'), p.questions?.[0]?.q || p.short); // the part's own first cited question is the hook
   const loop = loopFor(level, p.id);
   $('pc-learn').hidden = !loop;
@@ -423,6 +426,7 @@ function updateCard() {
   card.hidden = !show;
   if (!show) return;
   if (cardKey !== `${level}:${i}`) fillCard(i);
+  if (!guide.active) guide.tip(CARD_TIP, 'card-ask'); // the arrow points out the question box the first time a card opens
   fillSee($('pc-view'), scene.parts[i]?.id);
   const all = scene.labelPoints(), p = all.find((q) => q.i === i);
   if (!p) return;
@@ -433,6 +437,16 @@ function updateCard() {
   card.style.transform = `translate(${x}px, ${clamp(p.y - h / 2, 70, H - h - 8)}px)`;
 }
 $('pc-close').onclick = () => (cardClosed = scene.sel);
+// type your own question: searches every level's question bank, and on equal matches this part's answers come first
+const cardAsk = mountSearch($('pc-ask'), {
+  find: (q) => searchBank(q, EARTH, level, scene.parts[scene.sel]?.id).slice(0, 3),
+  levelLabel: (id) => LEVELS.find((l) => l.id === id).label,
+  currentLevel: () => level,
+  onAsk: (q) => openAsk(cardAsk.askHost, q, () => ({ level, model: 'earth', part: scene.parts[scene.sel]?.id || 'general' })),
+});
+cardAsk.input.placeholder = 'Or type your own question';
+cardAsk.input.setAttribute('aria-label', 'Type your own question');
+cardAsk.input.addEventListener('focus', () => guide.active && guide.end()); // they found it: the tip can go
 $('pc-learn').onclick = () => $('part-learn').click();
 $('pc-walk').onclick = () => $('part-study').click();
 $('pc-view').onclick = (e) => views.select(+e.currentTarget.dataset.view);

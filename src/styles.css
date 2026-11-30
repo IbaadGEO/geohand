@@ -422,3 +422,12 @@ body:not(.hands) .gest:not(.mouse-help), body:not(.hands) #t-feed, body:not(.han
   #start h1 { font-size: 38px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* part card: type your own question */
+#pc-ask .search-in { margin: 0 0 8px; padding: 7px 9px; font-size: 13px; }
+#pc-ask .search-out { max-height: 38vh; overflow-y: auto; }
+#pc-ask .search-out details { padding: 6px 0; border-top: 1px solid var(--line); }
+#pc-ask .search-out summary { cursor: pointer; font-family: var(--serif); font-size: 14px; }
+#pc-ask .search-out p { margin: 4px 0 0; color: var(--soft); font-size: 12.5px; }
+#pc-ask .search-out .where { color: var(--muted); font-size: 11px; }
+#pc-ask .ask-host:not(:empty) { margin-bottom: 8px; }

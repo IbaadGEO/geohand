@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GUIDE_STEPS, placeBubble, arrowPath } from '../src/ui/guide.js';
+import { GUIDE_STEPS, CARD_TIP, placeBubble, arrowPath } from '../src/ui/guide.js';
 
 const inside = (p, b, vw, vh) => p.x >= 0 && p.y >= 0 && p.x + b.width <= vw && p.y + b.height <= vh;
 
@@ -48,4 +48,11 @@ test('a picked part pulses three times, once with reduced motion, then stops', a
   assert.equal(flashAt(1.9), 0);
   assert.equal(flashAt(0.9, true), 0); // reduced motion: only the first
   assert.equal(flashAt(-1), 0);
+});
+
+test('card tip follows the copy rules', () => {
+  for (const s of [CARD_TIP.title, CARD_TIP.text]) {
+    assert.doesNotMatch(s, /[:;]|mission/i);
+    assert.ok(s.length <= 110);
+  }
 });
