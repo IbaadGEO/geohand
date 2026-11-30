@@ -256,7 +256,7 @@ Shown under a part, beside the text that uses the word.
 
 - **plate:** Solid. Moves with its tectonic plate (Garnero et al. (2016), p. 481)
 - **creep:** Solid: shear waves pass, but more slowly and more damped than in the plate above (PREM, Table I and footnote, p. 308)
-- **convect:** Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth (PREM, Table I, p. 308; Garnero et al. (2016), p. 481; Fukao & Obayashi (2013), pp. 5920, 5932; French & Romanowicz (2015), pp. 95–96). Note: The cut face shows this as a schematic; where the slabs and plumes sit is illustrative
+- **convect:** Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth (PREM, Table I, p. 308; Garnero et al. (2016), p. 481; Fukao & Obayashi (2013), pp. 5920, 5932; French & Romanowicz (2015), pp. 95–96). Note: The dots and the cut face show this as a schematic, and where the slabs and plumes sit is illustrative
 - **liquid:** Liquid: shear-wave speed is 0, so it flows (PREM, Table I, p. 308)
 - **solid:** Solid: shear waves pass through it (PREM, Table I, p. 308)
 - **gradient:** A gradual boundary: wave speeds rise over more than 10 km, and it is not seen everywhere (Frost (2008), p. 175)
@@ -1530,7 +1530,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
-- How it works: [layers view] Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth. The cut face shows this as a schematic; where the slabs and plumes sit is illustrative; speeds are not to scale.
+- How it works: [layers view] Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth. The dots and the cut face show this as a schematic, and where the slabs and plumes sit is illustrative; speeds are not to scale.
 - Opening question (think, then reveal): What mineral dominates the upper mantle?
   - Answer: Olivine, Mg~2~SiO~4~, down to about 400 km (Pearson et al. 2014).
   - Source: Pearson et al., p. 221
@@ -2512,7 +2512,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
-- How it works: [layers view] Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth. The cut face shows this as a schematic; where the slabs and plumes sit is illustrative; speeds are not to scale.
+- How it works: [layers view] Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth. The dots and the cut face show this as a schematic, and where the slabs and plumes sit is illustrative; speeds are not to scale.
 - Opening question (think, then reveal): What does PREM give just below 220 km?
   - Answer: Density 3.436 g/cm^3^, v~P~ 8.559 km/s and v~S~ 4.644 km/s.
   - Source: PREM, Table I, p. 308
@@ -2709,7 +2709,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 **Learn about this part (drill-in, recall: built from the Common questions above):**
 
-- How it works: [layers view] Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth. The cut face shows this as a schematic; where the slabs and plumes sit is illustrative; speeds are not to scale.
+- How it works: [layers view] Solid, yet convects slowly over geological time. Blue sheets: old plates sinking; most stall above 660 km or are trapped at 660–1,000 km, some sink deeper. Pale columns: plumes of hot rock rising from near the core, imaged up to about 1,000 km depth. The dots and the cut face show this as a schematic, and where the slabs and plumes sit is illustrative; speeds are not to scale.
 - Opening question (think, then reveal): How do Lay et al. define D″?
   - Answer: As the lowermost ~200 km of the mantle (1998).
   - Source: Lay et al., p. 461

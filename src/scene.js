@@ -13,6 +13,7 @@ attribute float aPart;
 attribute vec3 aRand;
 attribute float aSeed;
 attribute float aMotion;
+attribute vec2 aShell; // inner and outer radius of the dot's part
 uniform float uMotion;
 uniform float uProp;
 uniform float uExplode;
@@ -25,20 +26,42 @@ uniform float uSel;
 uniform float uFlash;
 uniform float uIsolate;
 uniform vec2 uPull;
-uniform float uFlowT; uniform float uFrozen; uniform vec4 uHeatParts; uniform float uHeat; // Earth playground (main.js)
+uniform float uFlowT; uniform float uConvectT; uniform vec4 uFlow; uniform vec4 uHeatParts; uniform float uHeat; // Earth playground (main.js)
 varying vec3 vColor;
 varying float vA;
 vec3 rotY(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z); }
+float gap(float a, float b) { return abs(mod(a - b + 3.14159265, 6.2831853) - 3.14159265); }
+// Convection, the same schematic as the cut face (FACE_FRAG): dots in a sinking slab move down, dots in a rising plume move up,
+// each wrapping round inside its own part. Returns (+1 plume / -1 slab / 0 neither, lowest radius, highest radius).
+vec3 convectZone(vec3 q) {
+  float r = length(q), lon = atan(q.z, q.x), lat = abs(q.y) / max(r, 1e-4);
+  float lo = aShell.x, hi = aShell.y;
+  float floorR = gap(lon, 0.4) < 0.12 || gap(lon, 3.3) < 0.12 ? uFlow.y : gap(lon, 1.9) < 0.12 ? uFlow.z : gap(lon, 4.9) < 0.12 ? uFlow.w + 0.03 : -1.0;
+  if (floorR > 0.0 && lat < 0.6 && r >= floorR && r <= uFlow.x) return vec3(-1.0, max(lo, floorR), min(hi, uFlow.x));
+  vec3 n = q / max(r, 1e-4);
+  for (int i = 0; i < 3; i++) {
+    float lp = i == 0 ? 1.2 : i == 1 ? 2.7 : 4.2;
+    if (dot(n, vec3(cos(lp), 0.0, sin(lp))) > 0.97 && r < uFlow.z) return vec3(1.0, lo, min(hi, uFlow.z)); // within ~0.25 rad of the plume's axis
+  }
+  return vec3(0.0);
+}
 void main() {
   // motion shows physical state (src/content/earth/states.js); speeds are schematic, not to scale
   vec3 q = position;
   float m = uMotion > 0.5 ? aMotion : 1.0;
   if (m > 1.5 && m < 2.5) q = rotY(q, 0.05 * sin(uTime * 0.35 + aSeed * 6.283)); // creep: slow drift back and forth
   else if (m > 3.5 && m < 4.5) q = rotY(q, uFlowT * (0.32 + 0.22 * sin(q.y * 7.0 + aSeed * 2.0))); // liquid: flowing swirl (its own clock, so the playground can speed it up or stop it)
+  vec3 zone = m > 2.5 && m < 3.5 ? convectZone(q) : vec3(0.0);
+  float edge = 1.0;
+  if (zone.x != 0.0 && zone.z - zone.y > 0.01) {
+    float span = zone.z - zone.y, r = length(q);
+    float rr = zone.y + mod(r - zone.y + zone.x * uConvectT * 0.05, span);
+    edge = smoothstep(0.0, 0.015, rr - zone.y) * smoothstep(0.0, 0.015, zone.z - rr); // fade in and out where a dot wraps round
+    q *= rr / max(r, 1e-4);
+  }
   vec3 p = q + aDir * uExplode;
-  // a faint shimmer on layers without a still-solid state; solids stay still
-  bool frozen = uFrozen > 0.5 && m > 3.5 && m < 4.5; // a playground core cooled until it froze sits still like a solid
-  if ((m < 0.5 || m > 1.5) && !frozen) p += 0.006 * vec3(sin(uTime * 1.3 + aSeed * 40.0), cos(uTime * 1.1 + aSeed * 31.0), sin(uTime * 0.9 + aSeed * 23.0));
+  // only parts with no state of their own shimmer; every other motion means something
+  if (m < 0.5) p += 0.006 * vec3(sin(uTime * 1.3 + aSeed * 40.0), cos(uTime * 1.1 + aSeed * 31.0), sin(uTime * 0.9 + aSeed * 23.0));
   p += aRand * uScatter * 4.0;
   // a newly picked part pulses: it pops a little way out of the Earth (not with reduced motion), swells and turns almost white
   float flash = abs(aPart - uSel) < 0.5 ? uFlash : 0.0;
@@ -47,10 +70,12 @@ void main() {
   float hi = abs(aPart - uHi) < 0.5 ? 1.0 : 0.0;
   float sel = abs(aPart - uSel) < 0.5 ? 1.0 : 0.0;
   float boost = max(hi, sel);
-  gl_PointSize = uSize * uPR * (0.8 + 0.5 * fract(aSeed * 7.13)) * (1.0 + 0.7 * boost + 1.3 * flash) * (${CAM_Z.toFixed(1)} / -mv.z);
-  // boundaries glow steadily a little brighter than the layers
-  float glow = m > 4.5 ? 1.0 : 0.85;
-  vColor = mix(aColor * glow, vec3(1.0), min(1.0, 0.45 * boost + 0.85 * flash));
+  gl_PointSize = uSize * uPR * (0.8 + 0.5 * fract(aSeed * 7.13)) * (1.0 + 0.7 * boost + 1.3 * flash) * (zone.x != 0.0 ? 1.4 : 1.0) * (${CAM_Z.toFixed(1)} / -mv.z);
+  // boundaries glow a little brighter than the layers, with a bright band sweeping round them like a seismic wave crossing
+  float sweep = pow(0.5 + 0.5 * cos(atan(q.z, q.x) - uTime * 0.6), 12.0);
+  float glow = m > 4.5 ? 1.0 + 0.6 * sweep : 0.85;
+  vec3 base = zone.x < 0.0 ? mix(aColor, vec3(0.42, 0.66, 1.0), 0.85) : zone.x > 0.0 ? mix(aColor, vec3(1.0, 0.9, 0.55), 0.85) : aColor; // slabs blue, plumes pale, as on the cut face
+  vColor = mix(base * glow, vec3(1.0), min(1.0, 0.45 * boost + 0.85 * flash));
   if (any(lessThan(abs(uHeatParts - aPart), vec4(0.5)))) vColor = mix(vColor, uHeat > 0.0 ? vec3(1.0, 0.42, 0.12) : vec3(0.42, 0.68, 1.0), min(0.75, abs(uHeat) * 0.75));
   float visiblePart = uIsolate < 0.0 || abs(aPart - uIsolate) < 0.5 ? 1.0 : 0.0;
   // with a layer highlighted, the others fade back so it reads clearly
@@ -58,7 +83,8 @@ void main() {
   // in a property view the coloured faces carry the data, so the dots step back
   // property views cut the Earth at the equator: everything above is hidden, so the coloured face lies open
   float cut = uProp > 0.5 && position.y + aDir.y > 0.012 ? 0.0 : 1.0;
-  vA = (0.9 - 0.9 * uScatter) * (1.0 + 0.2 * boost) * visiblePart * dim * cut * (uProp > 0.5 ? 0.3 : 1.0);
+  // in the mantle, rock outside the slabs and plumes steps back so the moving rock reads
+  vA = edge * (m > 2.5 && m < 3.5 && zone.x == 0.0 ? 0.55 : 1.0) * (0.9 - 0.9 * uScatter) * (1.0 + 0.2 * boost) * visiblePart * dim * cut * (uProp > 0.5 ? 0.3 : 1.0);
   gl_Position = projectionMatrix * mv;
   gl_Position.xy += uPull * gl_Position.w;
 }`;
@@ -164,7 +190,7 @@ function hexRgb(hex) {
 }
 
 export class HoloScene {
-  /** motionOf(part) -> motion code for its dots (0 = default shimmer).
+  /** motionOf(part) -> motion code for its dots (0 = a faint shimmer, for parts with no state).
    *  faceColors(part, depthKm) -> ['#rrggbb' | null, ...]: the face colour in views 1..4 (null = the layer's colour). */
   constructor(canvas, models, buildArg, motionOf = () => 0, faceColors = () => ({})) {
     this.models = models;
@@ -198,7 +224,7 @@ export class HoloScene {
       uFlow: { value: new THREE.Vector4() }, // set by the model (main.js)
       uProp: { value: 0 }, // 0 layers, 1..4 the property views (ui/propertyView.js)
       // Earth playground: liquid flow and convection run on their own clocks so a rate change never jumps the pattern
-      uFlowT: { value: 0 }, uConvectT: { value: 0 }, uFrozen: { value: 0 },
+      uFlowT: { value: 0 }, uConvectT: { value: 0 },
       uHeatParts: { value: new THREE.Vector4(-1, -1, -1, -1) }, uHeat: { value: 0 }, // up to 4 part indices tinted warmer (+) or cooler (-)
     };
     this.material = new THREE.ShaderMaterial({
@@ -293,6 +319,7 @@ export class HoloScene {
     const rnd = new Float32Array(total * 3);
     const seed = new Float32Array(total);
     const motion = new Float32Array(total);
+    const shell = new Float32Array(total * 2);
     let maxR = 0;
     let k = 0;
     const meta = [];
@@ -301,6 +328,8 @@ export class HoloScene {
       const mo = this.motionOf(p);
       const anchors = [];
       const samples = [];
+      const k0 = k;
+      let rIn = Infinity, rOut = 0;
       p.instances.forEach((inst) => {
         anchors.push({ a: [inst.anchor[0] - c[0], inst.anchor[1] - c[1], inst.anchor[2] - c[2]], d: inst.dir });
         const q = inst.cloud.p;
@@ -317,10 +346,14 @@ export class HoloScene {
           rnd.set([s * Math.cos(tt) * rr, uu * rr, s * Math.sin(tt) * rr], k * 3);
           seed[k] = Math.random();
           motion[k] = mo;
+          const rk = Math.hypot(x, y, z);
+          rIn = Math.min(rIn, rk);
+          rOut = Math.max(rOut, rk);
           maxR = Math.max(maxR, Math.hypot(x + inst.dir[0], y + inst.dir[1], z + inst.dir[2]));
           if (inst.pickable !== false && Math.random() < 160 / Math.max(160, n)) samples.push(x, y, z, inst.dir[0], inst.dir[1], inst.dir[2]);
         }
       });
+      for (let j = k0; j < k; j++) shell.set([rIn, rOut], j * 2);
       // a boundary is a flat ring round the axis: its label goes to whichever edge of the ring is outermost on screen
       const a0 = p.instances[0].anchor, ring = p.kind === 'boundary' ? { o: [-c[0], a0[1] - c[1], -c[2]], r: Math.hypot(a0[0], a0[2]) } : null;
       meta.push({ id: p.id, kind: p.kind, name: p.name, desc: p.desc, color: p.color, anchors, ring, samples: new Float32Array(samples) });
@@ -333,6 +366,7 @@ export class HoloScene {
     geo.setAttribute('aPart', new THREE.BufferAttribute(part, 1));
     geo.setAttribute('aRand', new THREE.BufferAttribute(rnd, 3));
     geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+    geo.setAttribute('aShell', new THREE.BufferAttribute(shell, 2));
     geo.setAttribute('aMotion', new THREE.BufferAttribute(motion, 1));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 50);
     const faces = [];
@@ -575,7 +609,6 @@ export class HoloScene {
     const u = this.uniforms, play = this.play;
     u.uFlowT.value += dt * play.flowRate;
     u.uConvectT.value += dt * play.convectRate;
-    u.uFrozen.value = play.flowRate === 0 ? 1 : 0;
     u.uHeat.value = play.heat;
     u.uHeatParts.value.set(...[...play.heatParts, -1, -1, -1, -1].slice(0, 4));
     this.group.rotation.set(this.rot.x, this.rot.y, this.rot.z, 'YXZ');
