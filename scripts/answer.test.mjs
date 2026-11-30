@@ -92,6 +92,9 @@ test('the site-wide daily cap stops answers', async () => {
   assert.equal((await handleAnswer(r('1.1.1.1'), { store, env: { ...env, AI_DAILY_MAX: '1' }, fetchImpl: reply('ok') })).status, 200);
   assert.equal((await handleAnswer(r('2.2.2.2'), { store, env: { ...env, AI_DAILY_MAX: '1' }, fetchImpl: reply('ok') })).status, 503);
 });
+test('used-up credit reads as resting (503)', async () => {
+  assert.equal((await handleAnswer(req(good), { store: fakeStore(), env, fetchImpl: async () => new Response('no credit', { status: 402 }) })).status, 503);
+});
 test('a gateway error or timeout is 502', async () => {
   assert.equal((await handleAnswer(req(good), { store: fakeStore(), env, fetchImpl: async () => new Response('no', { status: 500 }) })).status, 502);
   assert.equal((await handleAnswer(req(good), { store: fakeStore(), env, fetchImpl: async () => { throw new Error('timeout'); } })).status, 502);

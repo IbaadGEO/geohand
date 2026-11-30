@@ -12,7 +12,7 @@ const PROVIDERS = {
   gateway: { url: 'https://ai-gateway.vercel.sh/v1/chat/completions', model: 'deepseek/deepseek-v4.1-flash', extra: { reasoning_effort: 'low' } },
 };
 const LIMITS = { prefix: 'ai', perHour: 15, perDay: 40 }; // per visitor, kept apart from the question inbox's budget
-const DAILY_MAX = 300; // answers per UTC day for the whole site; AI_DAILY_MAX overrides
+const DAILY_MAX = 40; // answers per UTC day for the whole site, so AI Gateway's free $5 a month lasts the month; AI_DAILY_MAX overrides
 const TIMEOUT_MS = 20000;
 
 const json = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -42,7 +42,7 @@ export async function handleAnswer(request, { store, env, fetchImpl = fetch, now
     });
     if (!res.ok) {
       console.error('answer: provider refused', res.status, (await res.text()).slice(0, 300)); // the provider's error message, never the key
-      return nope(502);
+      return nope(res.status === 402 ? 503 : 502); // 402: credit used up, so answers rest until it renews
     }
     return json(200, { ok: true, answer: readAnswer(await res.json()) }); // answer null: the notes do not cover it
   } catch (e) {
