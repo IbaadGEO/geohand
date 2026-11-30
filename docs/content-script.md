@@ -20,7 +20,9 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Explore
 - Back
 - Next
+- Lesson steps
 - Play this lesson for me
+- Read aloud
 - See it
 - Finish and start exploring
 - Start the lesson again
@@ -269,7 +271,11 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Pause the lesson
 - Play this lesson for me
 - Step ${lesson.i + 1} of ${lesson.steps.length}
+- Your turn. Point at the ${nxTitle} and hold to go on.
+- Your turn. Click the ${nxTitle} on the model to go on.
 - Sources: ${sources}
+- Step ${k + 1}, ${name}
+- You got ${right} of ${answered.length} quick checks right.
 - Start the lesson
 - Start the lesson here
 - ${n} step${n === 1 ? '' : 's'}
@@ -432,6 +438,8 @@ Messages, buttons and prompts written directly in the code (one line each, as in
    - Sources: PREM, Table I, p. 308; Song & Richards (1996), p. 221
 5. **[inner-core]** At the centre is a solid ball of iron, about 1,220 km from middle to edge, slowly growing as liquid metal freezes onto it.
    - Sources: Song & Richards (1996), p. 221
+6. **[inner-core]** Now put the layers in order, from the surface to the centre.
+   - Sources: PREM, Table I, p. 308 · activity: order (crust, mantle, outer-core, inner-core)
 
 ### Tour (Beginner)
 
@@ -1228,6 +1236,8 @@ Messages, buttons and prompts written directly in the code (one line each, as in
    - Sources: PREM, Table I, p. 308; Davies & Davies (2010), §4.8, p. 22
 7. **[icb]** Shear waves return at 3.50 km/s: the inner core is solid, and it grows as the liquid outer core freezes onto it.
    - Sources: PREM, Table I, p. 308; Song & Richards (1996), p. 221
+8. **[icb]** Now put the layers in order, from the surface to the centre.
+   - Sources: ak135, Table 3; PREM, Table I, p. 308 · activity: order (continental-crust, asthenosphere, transition-zone, lower-mantle, outer-core, inner-core)
 
 ### Tour (Intermediate)
 
@@ -2226,6 +2236,8 @@ Messages, buttons and prompts written directly in the code (one line each, as in
    - Sources: Song & Richards (1996), pp. 222–223; Deuss (2014), p. 115; Yang & Song (2023), pp. 182, 184–185
 10. **[innermost-inner-core]** A central region about 300 km in radius with different anisotropy has been proposed. Deuss finds the evidence not compelling.
    - Sources: Ishii & Dziewoński (2002), p. 14026; Deuss (2014), p. 111
+11. **[cmb]** Now put these boundaries in order of depth, shallowest first.
+   - Sources: ak135, Table 3; PREM, Table I, p. 308; Frost (2008), p. 172 · activity: order (moho, lab, d410, d520, d660, cmb, icb)
 
 ### Tour (Advanced)
 

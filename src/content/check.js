@@ -42,6 +42,7 @@ export function checkContent(model, refs, { release = false } = {}, lessons) {
       (lessons[level] || []).forEach((s, i) => {
         if (!ids.has(s.focus)) errors.push(`lesson ${level} step ${i + 1}: focus "${s.focus}" is not a part at this level`);
         useRefs(`lesson ${level} step ${i + 1}`, s.refs);
+        for (const id of s.order || []) if (!ids.has(id)) errors.push(`lesson ${level} step ${i + 1}: order "${id}" is not a part at this level`);
       });
     }
   }

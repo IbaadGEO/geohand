@@ -12,7 +12,8 @@ export function caption(part) {
   return (part.numbers || []).slice(0, 3).map((n) => `${n.label}: ${n.value}`).join(' · ');
 }
 
-const readS = (text) => Math.min(MAX_S, Math.max(MIN_S, 2.5 + words(text) / READ_WPS));
+/** Seconds to read a caption comfortably. */
+export const readS = (text) => Math.min(MAX_S, Math.max(MIN_S, 2.5 + words(text) / READ_WPS));
 export const CHECK_WAIT = 20; // seconds a tour question waits for an answer before showing it; a clock counts down and pauses with the tour
 
 /** parts: content parts in surface-down order; checks: part id -> check question (learn.js).

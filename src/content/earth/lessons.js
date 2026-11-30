@@ -1,4 +1,5 @@
-// Guided lessons, one per level. A step: { focus: partId, explode: 0..1, view: { x, y, z } radians, text, refs, where? }.
+// Guided lessons, one per level. A step: { focus: partId, explode: 0..1, view: { x, y, z } radians, text, refs, where?, activity?, order? }.
+// activity 'order': put the parts in `order` (surface down) into that order.
 const say = (focus, explode, y, text, where, ...refs) => ({ focus, explode, view: { x: 0.35, y, z: 0 }, text, where, refs });
 
 export const LESSONS = {
@@ -9,6 +10,7 @@ export const LESSONS = {
     say('cmb', 1, 1.4, 'About 2,890 km down, the rocky mantle meets the metal core. The metal below is much heavier than the rock above.', 'PREM, Table I, p. 308', 'prem1981'),
     say('outer-core', 1, 1.5, 'The outer core is liquid metal, mostly iron and nickel. As it moves, it makes Earth’s magnetic field.', 'PREM, Table I, p. 308; Song & Richards (1996), p. 221', 'prem1981', 'song1996'),
     say('inner-core', 1, 1.8, 'At the centre is a solid ball of iron, about 1,220 km from middle to edge, slowly growing as liquid metal freezes onto it.', 'Song & Richards (1996), p. 221', 'song1996'),
+    { ...say('inner-core', 1, 1.8, 'Now put the layers in order, from the surface to the centre.', 'PREM, Table I, p. 308', 'prem1981'), activity: 'order', order: ['crust', 'mantle', 'outer-core', 'inner-core'] },
   ],
   alevel: [
     {
@@ -41,6 +43,10 @@ export const LESSONS = {
       'PREM, Table I, p. 308; Davies & Davies (2010), §4.8, p. 22', 'prem1981', 'davies2010'),
     say('icb', 1, 1.8, 'Shear waves return at 3.50 km/s: the inner core is solid, and it grows as the liquid outer core freezes onto it.',
       'PREM, Table I, p. 308; Song & Richards (1996), p. 221', 'prem1981', 'song1996'),
+    {
+      ...say('icb', 1, 1.8, 'Now put the layers in order, from the surface to the centre.', 'ak135, Table 3; PREM, Table I, p. 308', 'ak1351995', 'prem1981'),
+      activity: 'order', order: ['continental-crust', 'asthenosphere', 'transition-zone', 'lower-mantle', 'outer-core', 'inner-core'],
+    },
   ],
   postgrad: [
     say('transition-zone', 0.6, 0.45, 'How do we know the transition zone holds water? A ringwoodite inclusion in a Brazilian diamond carries at least 1.4–1.5 wt% H~2~O, implying about 1 wt% where it came from.',
@@ -63,5 +69,9 @@ export const LESSONS = {
       'Song & Richards (1996), pp. 222–223; Deuss (2014), p. 115; Yang & Song (2023), pp. 182, 184–185', 'song1996', 'deuss2014', 'yang2023'),
     say('innermost-inner-core', 1, 1.8, 'A central region about 300 km in radius with different anisotropy has been proposed. Deuss finds the evidence not compelling.',
       'Ishii & Dziewoński (2002), p. 14026; Deuss (2014), p. 111', 'ishii2002', 'deuss2014'),
+    {
+      ...say('cmb', 1, 1.5, 'Now put these boundaries in order of depth, shallowest first.', 'ak135, Table 3; PREM, Table I, p. 308; Frost (2008), p. 172', 'ak1351995', 'prem1981', 'frost2008'),
+      activity: 'order', order: ['moho', 'lab', 'd410', 'd520', 'd660', 'cmb', 'icb'],
+    },
   ],
 };

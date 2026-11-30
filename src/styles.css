@@ -126,7 +126,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 
 /* layer chooser, question bank and lesson */
 .learning-tools { display: grid; gap: 7px; }
-.learning-tools select, .learning-tools button, .question-bank summary, #lesson-play, #lesson-finish, #lesson-restart, #lesson-activity button, .learn-activity button {
+.learning-tools select, .learning-tools button, .question-bank summary, #lesson-play, #lesson-voice, #lesson-finish, #lesson-restart, #lesson-recap button, #lesson-activity button, .learn-activity button {
   font: inherit; color: var(--text); background: var(--raise); border: 1px solid var(--line); border-radius: 2px; padding: 7px 9px; text-align: left;
 }
 .learning-tools select { appearance: none; padding-right: 28px; background: var(--raise) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a8a092' stroke-width='1.4'/%3E%3C/svg%3E") right 10px center / 10px no-repeat; }
@@ -145,8 +145,8 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .lesson-head b { color: var(--muted); }
 .lesson-head button { margin-left: 5px; padding: 4px 12px; border-radius: var(--pill); border: 1px solid var(--rule); background: transparent; font-size: 12px; }
 .lesson-head button:disabled { opacity: 0.35; cursor: default; }
-#lesson-play { margin-bottom: 8px; }
-#lesson-play[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.lesson-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#lesson-play[aria-pressed="true"], #lesson-voice[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 #lesson-activity, #lesson-finish, #lesson-restart { margin-top: 8px; }
 #lesson-restart { display: block; border-style: dashed; color: var(--muted); }
 #lesson-q { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
@@ -167,6 +167,17 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .learn-activity .boundary-choice[aria-pressed="true"], .learn-activity .boundary-choice:disabled { background: #1d1915; border-color: var(--accent); color: var(--accent); }
 .activity-choices { display: flex; flex-wrap: wrap; gap: 5px; }
 .activity-feedback:not(:empty) { margin-top: 6px; }
+.order-choices button.right { border-color: var(--right); }
+.order-choices button i { font-style: normal; font-weight: 650; color: var(--right); margin-right: 6px; }
+#lesson-dots { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 6px -5px; }
+.lesson-dot { width: 22px; height: 22px; padding: 6px; border-radius: 50%; border: 0; background: var(--line); background-clip: content-box; cursor: pointer; }
+.lesson-dot:hover { background-color: var(--muted); }
+.lesson-dot.right { background-color: var(--right); }
+.lesson-dot.wrong { background-color: var(--wrong); }
+.lesson-dot[aria-current="step"] { padding: 4px; background-color: var(--accent); }
+#lesson-task { margin: 8px 0 0; font-size: 12.5px; color: var(--accent); }
+#lesson-recap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+#lesson-recap p { margin: 0; }
 
 /* part details in the panel */
 .info { display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.5; color: var(--soft); }

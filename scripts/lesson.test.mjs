@@ -27,3 +27,12 @@ test('empty lesson has no step', () => assert.equal(new Lesson([]).step, null));
 test('every lesson step focuses on a part at its level', () => assert.deepEqual(checkContent(EARTH, REFS, {}, LESSONS).errors, []));
 test('lesson check catches a missing part', () =>
   assert.match(checkContent(EARTH, REFS, {}, { alevel: [{ focus: 'd410', refs: [] }] }).errors[0], /focus "d410"/));
+test('every put-in-order list runs from the surface down, with no ties', async () => {
+  const { GEOMETRY } = await import('../src/models/earth.js');
+  for (const [level, steps] of Object.entries(LESSONS)) for (const s of steps.filter((x) => x.order)) {
+    const tops = s.order.map((id) => GEOMETRY[id][0]);
+    assert.ok(tops.every((t, k) => k === 0 || t > tops[k - 1]), `${level}: ${s.order.join(', ')}`);
+  }
+});
+test('lesson check catches an order part that is not at the level', () =>
+  assert.match(checkContent(EARTH, REFS, {}, { starter: [{ focus: 'crust', refs: [], order: ['d410'] }] }).errors[0], /order "d410"/));

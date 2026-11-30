@@ -83,7 +83,7 @@ const levelLabel = (id) => LEVELS.find((l) => l.id === id).label;
 for (const [lvl, model] of Object.entries(EARTH)) {
   w(`## ${levelLabel(lvl)}`, '');
   w(`### Guided lesson (${levelLabel(lvl)})`, '');
-  (LESSONS[lvl] || []).forEach((s, i) => w(`${i + 1}. **[${s.focus}]** ${s.text}`, `   - Sources: ${s.where || s.refs.join(', ')}${s.activity ? ` · activity: ${s.activity}` : ''}`));
+  (LESSONS[lvl] || []).forEach((s, i) => w(`${i + 1}. **[${s.focus}]** ${s.text}`, `   - Sources: ${s.where || s.refs.join(', ')}${s.activity ? ` · activity: ${s.activity}${s.order ? ` (${s.order.join(', ')})` : ''}` : ''}`));
   w('');
   w(`### Tour (${levelLabel(lvl)})`, '', `- Opening: ${levelLabel(lvl)} tour: ${model.parts.length} parts, from the surface down to the centre.`, '- Each part: its Summary (below), plus the last question of its drill-in when that drill-in is multiple choice.', '- Closing: Back to the whole Earth. Pick a layer to look closer, or play the tour again.', '');
   for (const p of model.parts) {

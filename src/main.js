@@ -9,7 +9,8 @@ import { GEOMETRY, KM } from './models/earth.js';
 import { HandTracker } from './handTracking.js';
 import { GestureEngine, HAND_CONNECTIONS } from './gestureEngine.js';
 import { Hold, HOLD_S } from './hold.js';
-import { buildTour, CHECK_WAIT } from './tour.js';
+import { buildTour, CHECK_WAIT, readS } from './tour.js';
+import { showOrderActivity } from './ui/orderActivity.js';
 import { loopFor, LOOPS } from './content/earth/learn.js';
 import { runLoop, loadProgress } from './ui/learnLoop.js';
 import { stateOf } from './content/earth/states.js';
@@ -175,21 +176,41 @@ $('btn-place').onclick = () => {
 
 // ------------------------------------------------------------------ lessons
 let lesson = new Lesson(LESSONS[level]);
-const LESSON_KEY = 'geohand.lesson.'; // + level: the step to carry on from
+const LESSON_KEY = 'geohand.lesson.'; // + level: { i: step to carry on from, answers: { step: answered right } }
+const VOICE_KEY = 'geohand.voice';
+let lessonAnswers = {};
 let viewTarget = null; // eased camera angle for the current lesson step
 let walkthroughPlaying = false;
 let walkthroughTimer;
 let walkthroughComplete = false;
+const speech = globalThis.speechSynthesis;
+let voiceOn = false;
+try { voiceOn = !!speech && localStorage.getItem(VOICE_KEY) === '1'; } catch { /* off */ }
+
+function loadLesson() {
+  try {
+    const v = JSON.parse(localStorage.getItem(LESSON_KEY + level));
+    return typeof v === 'number' ? { i: v } : v || {};
+  } catch {
+    return {};
+  }
+}
+function saveLesson() {
+  try { localStorage.setItem(LESSON_KEY + level, JSON.stringify({ i: lesson.i, answers: lessonAnswers })); } catch { /* not remembered */ }
+}
 
 function setWalkthrough(playing) {
   walkthroughPlaying = playing;
   clearTimeout(walkthroughTimer);
+  if (!playing) speech?.cancel();
   $('lesson-play').textContent = playing ? 'Pause the lesson' : 'Play this lesson for me';
   $('lesson-play').setAttribute('aria-pressed', String(playing));
 }
 
 function setMode(m, keepIsolation = false) {
   if (m === 'lesson') endMission();
+  if (m === 'lesson' && mode !== 'lesson') lessonAnswers = loadLesson().answers || {};
+  if (m !== 'lesson') speech?.cancel();
   mode = m;
   $('mode-explore').classList.toggle('on', m === 'explore');
   $('mode-lesson').classList.toggle('on', m === 'lesson');
@@ -218,28 +239,91 @@ function enterStep() {
   scene.setHover(-1);
   showPart(i);
   $('info').hidden = Boolean(s.activity);
-  showCrustActivity($('lesson-activity'), s.activity, walkthroughPlaying);
+  const partTitle = (id) => EARTH[level].parts.find((p) => p.id === id)?.title || id;
+  if (s.activity === 'order') {
+    showOrderActivity($('lesson-activity'), s.order.map((id) => ({ id, title: partTitle(id) })), {
+      demonstrate: walkthroughPlaying,
+      onRight: (id) => scene.setSel(scene.parts.findIndex((p) => p.id === id)),
+    });
+  } else showCrustActivity($('lesson-activity'), s.activity, walkthroughPlaying);
   $('lesson-count').textContent = `Step ${lesson.i + 1} of ${lesson.steps.length}`;
   renderRich($('lesson-text'), s.text);
+  // your turn: find the next stop on the model to move on
+  const nx = lesson.steps[lesson.i + 1];
+  const task = $('lesson-task');
+  task.hidden = walkthroughPlaying || !!s.activity || !nx || nx.focus === s.focus;
+  const nxTitle = nx && lowerTitle(partTitle(nx.focus));
+  task.textContent = task.hidden ? '' : camOn ? `Your turn. Point at the ${nxTitle} and hold to go on.` : `Your turn. Click the ${nxTitle} on the model to go on.`;
   const sources = s.where || s.refs?.map((id) => shortRef(REFS[id])).join('; ');
   $('lesson-src').textContent = sources && !plainOn() ? `Sources: ${sources}` : '';
   fillSee($('lesson-see'), s.focus);
   if (walkthroughPlaying || s.activity) $('lesson-see').hidden = true;
   showLessonCheck(!walkthroughPlaying && !s.activity && lessonCheck(s.focus));
-  try { localStorage.setItem(LESSON_KEY + level, lesson.i); } catch { /* not remembered */ }
+  saveLesson();
+  renderLessonProgress();
   $('lesson-restart').hidden = lesson.i === 0;
   $('lesson-back').disabled = lesson.i === 0;
   $('lesson-next').disabled = lesson.i === lesson.steps.length - 1;
   $('lesson-finish').hidden = lesson.i !== lesson.steps.length - 1;
   clearTimeout(walkthroughTimer);
-  if (walkthroughPlaying) {
+  speech?.cancel();
+  // playing: move on once the step is read aloud, or after the time it takes to read it
+  const advance = (ms) => {
+    clearTimeout(walkthroughTimer);
     walkthroughTimer = setTimeout(() => {
       if (lesson.next()) enterStep();
       else {
         walkthroughComplete = true;
         setWalkthrough(false);
       }
-    }, s.activity ? 16000 : 12000);
+    }, ms);
+  };
+  const readMs = (s.activity ? 16 : readS(s.text)) * 1000;
+  if (voiceOn && speech) {
+    const u = new SpeechSynthesisUtterance($('lesson-text').textContent);
+    u.lang = 'en-GB';
+    u.onend = () => walkthroughPlaying && lesson.step === s && advance(1200);
+    speech.speak(u);
+    if (walkthroughPlaying) advance(readMs * 2); // in case the voice never reports that it finished
+  } else if (walkthroughPlaying) advance(readMs);
+}
+const lowerTitle = (t) => (/^.[a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t); // keeps LAB, PREM
+
+/** The step dots (coloured by quick check answers) and, on the last step, the recap. */
+function renderLessonProgress() {
+  const dots = $('lesson-dots');
+  dots.replaceChildren(...lesson.steps.map((st, k) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = `lesson-dot${k in lessonAnswers ? (lessonAnswers[k] ? ' right' : ' wrong') : ''}`;
+    const name = EARTH[level].parts.find((p) => p.id === st.focus)?.title || st.focus;
+    d.title = `Step ${k + 1}, ${name}`;
+    d.setAttribute('aria-label', d.title);
+    if (k === lesson.i) d.setAttribute('aria-current', 'step');
+    d.onclick = () => {
+      lesson.i = k;
+      enterStep();
+    };
+    return d;
+  }));
+  const recap = $('lesson-recap');
+  const last = lesson.i === lesson.steps.length - 1;
+  const answered = Object.keys(lessonAnswers);
+  recap.hidden = !last || !answered.length;
+  if (recap.hidden) return;
+  const right = answered.filter((k) => lessonAnswers[k]).length;
+  recap.replaceChildren(richEl('b', 'lesson-q-head', 'How you did'), richEl('p', 'learn-q', `You got ${right} of ${answered.length} quick checks right.`));
+  const missed = [...new Set(answered.filter((k) => !lessonAnswers[k]).map((k) => lesson.steps[k]?.focus).filter(Boolean))];
+  for (const id of missed) {
+    const b = recap.appendChild(richEl('button', '', `Look closer at the ${lowerTitle(EARTH[level].parts.find((p) => p.id === id)?.title || id)}`));
+    b.type = 'button';
+    b.onclick = () => {
+      setMode('explore');
+      const i = scene.parts.findIndex((p) => p.id === id);
+      scene.setSel(i);
+      showPart(i);
+      $('part-learn').click();
+    };
   }
 }
 // the first multiple choice drill-in question that is not the tour's (the tour asks the last one)
@@ -265,6 +349,9 @@ function showLessonCheck(it) {
         x.classList.toggle('right', i === it.answer);
         x.classList.toggle('wrong', i === k && k !== it.answer);
       });
+      lessonAnswers[lesson.i] = k === it.answer;
+      saveLesson();
+      renderLessonProgress();
       fb.replaceChildren(richEl('b', k === it.answer ? 'ok' : 'no', k === it.answer ? 'Correct. ' : 'Not quite. '), richEl('span', '', it.explain));
     };
   });
@@ -273,14 +360,24 @@ function showLessonCheck(it) {
 const lessonMove = (forward) => (forward ? lesson.next() : lesson.back()) && enterStep();
 $('mode-explore').onclick = () => setMode('explore');
 $('mode-lesson').onclick = () => {
-  let k = 0;
-  try { k = Number(localStorage.getItem(LESSON_KEY + level)) || 0; } catch { /* start at the top */ }
-  if (mode !== 'lesson') lesson.i = Math.min(k, lesson.steps.length - 1); // carry on where this level's lesson was left
+  if (mode !== 'lesson') lesson.i = Math.min(Number(loadLesson().i) || 0, lesson.steps.length - 1); // carry on where this level's lesson was left
   setMode('lesson');
 };
 $('lesson-restart').onclick = () => {
   lesson.i = 0;
+  lessonAnswers = {};
   enterStep();
+};
+const setVoice = (on) => {
+  voiceOn = on;
+  $('lesson-voice').setAttribute('aria-pressed', String(on));
+  try { localStorage.setItem(VOICE_KEY, on ? '1' : '0'); } catch { /* not remembered */ }
+};
+$('lesson-voice').hidden = !speech;
+setVoice(voiceOn);
+$('lesson-voice').onclick = () => {
+  setVoice(!voiceOn);
+  if (mode === 'lesson') voiceOn ? enterStep() : speech.cancel();
 };
 $('lesson-back').onclick = () => lessonMove(false);
 $('lesson-next').onclick = () => lessonMove(true);
@@ -294,6 +391,7 @@ $('lesson-play').onclick = () => {
 $('lesson-finish').onclick = () => {
   setMode('explore');
   lesson.jumpToPart('crust');
+  lessonAnswers = {};
   try { localStorage.removeItem(LESSON_KEY + level); } catch { /* nothing kept */ }
 };
 layerPicker.onchange = () => {
@@ -431,9 +529,20 @@ $('part-learn').onclick = () => {
   learnHost.scrollIntoView({ block: 'start', behavior: 'smooth' });
 };
 
+/** The lesson's your-turn task: picking the next stop moves on. True when the pick was used. */
+function lessonFind(i) {
+  if ($('lesson-task').hidden || i < 0) return false;
+  if (scene.parts[i].id === lesson.steps[lesson.i + 1]?.focus) {
+    toast('Found it');
+    lessonMove(true);
+  } else toast(`That is the ${lowerTitle(scene.parts[i].name)}. Try again.`);
+  return true;
+}
+
 /** Pick part i (or -1) with the mouse or by pointing: select it and show its card. */
 function pickPart(i) {
   if (drillPick) return void (i >= 0 && drillPick(i)); // the drill-in's find-the-part task takes the pick
+  if (mode === 'lesson' && lessonFind(i)) return;
   scene.setSel(i);
   cardClosed = -1;
   showPart(i);
@@ -1054,9 +1163,10 @@ addEventListener('pointerup', (e) => {
   const moved = mouseDrag.moved;
   mouseDrag = null;
   scene.holdVel = false;
-  if (!moved && mode === 'explore' && scene.isolatedPart < 0) {
+  if (!moved && scene.isolatedPart < 0) {
     const idx = scene.pick(e.clientX, e.clientY, 80);
-    pickPart(idx === scene.sel ? -1 : idx);
+    if (mode === 'explore') pickPart(idx === scene.sel ? -1 : idx);
+    else if (mode === 'lesson') lessonFind(idx);
   }
 });
 // double-click anywhere off the panel: reset
