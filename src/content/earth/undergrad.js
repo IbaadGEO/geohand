@@ -59,7 +59,7 @@ export default {
       ],
     }),
     P('upper-mantle', 'layer', 'Upper mantle', {
-      short: "This part of the upper mantle extends from 220 km to the 410 km discontinuity and is dominated by olivine (Pearson et al. 2014, p. 221; PREM; ak135).",
+      short: "Below the asthenosphere, the upper mantle continues from 220 km down to the 410 km discontinuity. It is mostly olivine (Pearson et al. 2014, p. 221; PREM; ak135).",
       long: "Below the low-velocity zone, the solid mantle is dominated by olivine, Mg~2~SiO~4~, down to about 400 km (Pearson et al. 2014, p. 221). The pyrolite model gives its bulk chemistry, as oxides, as SiO~2~ 45.0, MgO 37.8, FeO 8.05, Al~2~O~3~ 4.45 and CaO 3.55 wt% (McDonough & Sun 1995, Table 4, p. 237). Density rises with pressure from 3.44 to 3.54 g/cm^3^ between 220 and 400 km (PREM, Table I, p. 308). The mantle is heated from below by the core and from within by radioactive decay, and convects over geological time (Garnero et al. 2016, p. 481).",
       simplification: "Shown from 220 km down to 410 km (ak135); PREM puts the boundary at 400 km.",
       questions: [
@@ -138,7 +138,7 @@ export default {
       ],
     }),
     P('lab', 'boundary', 'Base of the plate: PREM average', {
-      short: "PREM’s seismic lid ends at 80 km, where the shear quality factor Q~μ~ decreases from 600 to 80: the lower Q~μ~, the more shear waves are damped. This boundary is used as a proxy for the lithosphere–asthenosphere boundary in the model (PREM, pp. 300, 308).",
+      short: "PREM’s seismic lid ends at 80 km. Below it the shear quality factor Q~μ~ drops from 600 to 80, so shear waves are damped more. The model uses this depth to stand in for the lithosphere–asthenosphere boundary (PREM, pp. 300, 308).",
       long: "Because PREM is a global average, it assigns a single depth to the base of the seismic lid: 80 km. There the shear quality factor Q~μ~ drops from 600 to 80, and below it the effective isotropic shear-wave speed keeps falling through the low-velocity zone (Dziewonski & Anderson 1981, Table I and footnote, p. 308). Dziewonski & Anderson treat the lid as the main part of the seismic lithosphere (pp. 300, 308), so this model draws the boundary between plate and asthenosphere here. The real boundary varies. Under the oceans it deepens as plates age: about 55 km at 25 million years and 82 km at 129 million years in one receiver-function study, and under old continents depleted mantle reaches roughly 200 km (Fischer et al. 2010, pp. 553, 565).",
       simplification: "A single depth, 80 km, used everywhere. The real boundary varies in depth: the measured line shows how.",
       questions: [
@@ -161,7 +161,7 @@ export default {
       ],
     }),
     P('d410', 'boundary', '410 km discontinuity', {
-      short: "This discontinuity marks the top of the mantle transition zone, where olivine changes into its high-pressure forms. Its depth is 410 km in ak135 and 400 km in PREM (Pearson et al. 2014, p. 221).",
+      short: "The 410 km discontinuity marks the top of the mantle transition zone, where olivine changes into its high-pressure forms. Its depth is 410 km in ak135 and 400 km in PREM (Pearson et al. 2014, p. 221).",
       long: "Olivine dominates to about 400 km depth; below that its high-pressure forms wadsleyite and ringwoodite take over (Pearson et al. 2014, p. 221). The change shows as a jump in density, from 3.54 to 3.72 g/cm^3^ in PREM (Table I, p. 308). PREM puts the boundary at 400 km and ak135 at 410 km (Table 3, pp. 122–123).",
       simplification: "Shown as a sharp surface at 410 km.",
       questions: [
@@ -203,7 +203,7 @@ export default {
       ],
     }),
     P('icb', 'boundary', 'Inner-core boundary', {
-      short: "At 5,149.5 km in PREM, the liquid outer core meets the solid inner core and freezes onto it (Song & Richards 1996, p. 221; PREM).",
+      short: "At 5,149.5 km in PREM, the liquid outer core meets the solid inner core. Here liquid iron slowly freezes onto the inner core (Song & Richards 1996, p. 221; PREM).",
       long: "Shear-wave propagation resumes at the inner-core boundary: v~S~ rises from 0 to 3.50 km/s and density from 12.17 to 12.76 g/cm^3^ (PREM, Table I, p. 308). PREM puts it at 5,149.5 km and ak135 at 5,153.5 km (Table 3, pp. 122–123). The inner core grows as the liquid outer core freezes onto it here (Song & Richards 1996, p. 221).",
       simplification: "Shown as a smooth sphere.",
       questions: [

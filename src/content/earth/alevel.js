@@ -7,7 +7,7 @@ export default {
   level: 'alevel',
   parts: [
     P('crust', 'layer', 'Crust', {
-      short: "The crust is Earth’s outermost layer of rock. Normal oceanic igneous crust is about 7 km thick, while continental crust averages about 40 km (White et al. 1992, p. 19,683; Mooney et al. 1998, p. 733).",
+      short: "The crust is Earth’s outermost layer of rock. Under the oceans it is about 7 km thick, while under the continents it averages about 40 km (White et al. 1992, p. 19,683; Mooney et al. 1998, p. 733).",
       long: "Oceanic crust forms at mid-ocean ridges. Mantle rock rises beneath the ridge, partly melts as the pressure on it drops, and the melt builds igneous crust about 7 km thick: basaltic lavas and dykes on top, over a thicker layer that is probably mainly gabbro (White et al. 1992, pp. 19,683–19,684). Continental crust is thicker: about 40 km on average in the CRUST 5.1 model, reaching about 70 km under Tibet (Mooney et al. 1998, Plate 1, p. 733). Its bulk chemistry, expressed as oxides, is richer in silica: about 61% SiO~2~ by weight (Rudnick & Gao 2003, Table 11, p. 53), against about 45% in the pyrolite model of the mantle (McDonough & Sun 1995, Table 4, p. 237).",
       simplification: "All crust is drawn as one 35 km layer, shown about 4 times thicker than true scale so you can see it.",
       questions: [
@@ -21,7 +21,7 @@ export default {
       ],
     }),
     P('lithosphere', 'layer', 'Lithosphere', {
-      short: "The lithosphere includes the crust and uppermost mantle, which together make up the tectonic plates. The model uses PREM’s seismic lid base at 80 km as its lower boundary (PREM, pp. 300, 308; Garnero et al. 2016, p. 481).",
+      short: "The lithosphere includes the crust and uppermost mantle, which together make up the tectonic plates. In this model the plates reach 80 km down (PREM, pp. 300, 308; Garnero et al. 2016, p. 481).",
       long: "PREM identifies a seismic region in the mantle directly beneath the crust down to 80 km that Dziewonski & Anderson (1981, pp. 300, 308) call the LID. They treat it as the main part of the seismic lithosphere. Below it is PREM's low-velocity zone, which this model draws as the asthenosphere. New lithosphere is made at mid-ocean ridges, and old lithosphere sinks back into the mantle at subduction zones (Garnero et al. 2016, p. 481).",
       simplification: "only the mantle part (35–80 km) is drawn here; the crust above it is part of the lithosphere too. PREM is a global average, so it gives one depth, 80 km. The 80 km line is a seismic boundary in PREM, used here as a proxy (PREM, pp. 300, 308).",
       questions: [
@@ -34,7 +34,7 @@ export default {
       ],
     }),
     P('asthenosphere', 'layer', 'Asthenosphere', {
-      short: "Beneath the plates is the asthenosphere. Here it is represented by PREM’s low-velocity zone, 80–220 km deep, where seismic waves travel more slowly (PREM, Table I and footnote, p. 308).",
+      short: "Beneath the plates is the asthenosphere. In this model it lies 80 to 220 km down, where earthquake waves travel more slowly (PREM, Table I and footnote, p. 308).",
       long: "PREM identifies this region as the low-velocity zone. The model’s effective isotropic shear-wave speed decreases slightly through this interval and stays above zero, consistent with a solid response on seismic timescales (PREM, Table I and footnote, p. 308). The plates above move as part of the slow convection of the mantle beneath them (Garnero et al. 2016, p. 481).",
       simplification: "drawn as PREM's low-velocity zone, 80–220 km deep. PREM is a global average, so it gives one depth range for the whole Earth (PREM, pp. 299–300, 308).",
       questions: [
@@ -47,7 +47,7 @@ export default {
       ],
     }),
     P('mantle', 'layer', 'Mantle', {
-      short: "The mantle is solid rock extending from the base of the crust to about 2,890 km, just under halfway to Earth’s centre. It flows over geological time (PREM, Table I, p. 308; Garnero et al. 2016, p. 481).",
+      short: "The mantle is solid rock extending from the base of the crust to about 2,890 km, just under halfway to Earth’s centre. Although solid, it flows very slowly over millions of years (PREM, Table I, p. 308; Garnero et al. 2016, p. 481).",
       long: "On seismic timescales, the mantle behaves as a solid: shear waves pass through it (PREM, Table I, p. 308). It still moves, very slowly: it is heated from below by the hot outer core and from within by the decay of uranium, thorium and potassium, and it convects over geological time (Garnero et al. 2016, p. 481). Cold plates sink into it at subduction zones; in a circum-Pacific survey, most imaged slabs were stagnant above 660 km or trapped at 660–1,000 km (Fukao & Obayashi 2013, p. 5920). Under Hawaii, Iceland and Samoa, seismic images show broad columns of slow waves rooted near its base, which French & Romanowicz (2015, pp. 95–96) interpret as plumes of hot rock. Its bulk chemistry in the pyrolite model is about 45% SiO~2~ and 38% MgO by weight, expressed as oxides (McDonough & Sun 1995, Table 4, p. 237).",
       simplification: "drawn as one layer from 220 km down; the plate and the softer layer above it are drawn separately. The thin outer layers are drawn thicker than true scale so you can see them, so depths on the drawing are only approximate.",
       questions: [

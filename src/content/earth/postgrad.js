@@ -24,7 +24,7 @@ export default {
       ],
     }, 'crust'),
     P('oceanic-crust', 'layer', 'Oceanic crust', {
-      short: "Seismic refraction and rare earth element inversions provide independent estimates of oceanic crustal thickness: 7.1 ± 0.8 and 8.3 ± 1.5 km (White et al. 1992, p. 19,683).",
+      short: "Seismic refraction and rare earth element inversions give two independent estimates of oceanic crustal thickness, 7.1 ± 0.8 km and 8.3 ± 1.5 km (White et al. 1992, p. 19,683).",
       long: "White et al. (1992, p. 19,683) compiled seismic measurements showing normal igneous oceanic crust to be 7.1 ± 0.8 km, with bounds of 5.0–8.5 km. Their mean structure has layer 2 at 2.11 ± 0.55 km with P-wave speeds of 2.5–6.6 km/s, over layer 3 at 4.97 ± 0.90 km and 6.6–7.6 km/s, probably mainly gabbro (Table 8, p. 19,698). Independently, inverting rare earth element concentrations for how much the mantle melted gives 8.3 ± 1.5 km. Crust is 10.3 ± 1.7 km where spreading centres cross plume-heated mantle, and about 20 km on aseismic ridges above plume centres (p. 19,683). CRUST 5.1 uses a standard ocean 6.5 km thick in three layers, with P-wave speeds of 5.0, 6.6 and 7.1 km/s (Mooney et al. 1998, Section 6, p. 734). Ocean floor younger than 66.5 Ma loses 23.1 TW at 128 mW m^-2^, and older floor 7.8 TW at 66 mW m^-2^ (Davies & Davies 2010, Section 3, p. 16).",
       simplification: same('oceanic-crust'),
       questions: [
@@ -76,7 +76,7 @@ export default {
       ],
     }, 'mantle'),
     P('transition-zone', 'layer', 'Mantle transition zone', {
-      short: "The transition zone between 410 and 660 km is dominated by wadsleyite and ringwoodite. A ringwoodite inclusion in diamond JUc29 contains at least 1.4–1.5 wt% H~2~O (Pearson et al. 2014, pp. 221–222).",
+      short: "The transition zone between 410 and 660 km is dominated by wadsleyite and ringwoodite. It can hold water, as a ringwoodite inclusion in a diamond (sample JUc29) contains at least 1.4–1.5 wt% H~2~O (Pearson et al. 2014, pp. 221–222).",
       long: "PREM places the zone at 400–670 km, with an internal boundary at 600 km (radius 5,771 km); ak135 at 410–660 km (Table I, p. 308; Table 3, pp. 122–123). Wadsleyite and ringwoodite, the high-pressure forms of olivine, are thought to dominate it, and can hold up to about 2.5 wt% water (Pearson et al. 2014, p. 221). Pearson et al. describe ringwoodite included in a diamond, JUc29, from Juína, Brazil: to their knowledge, the first terrestrial find of a high-pressure olivine polymorph. FTIR gives a minimum of 1.4–1.5 wt% H~2~O in the inclusion, with large uncertainty (pp. 221–222). They estimate about 1.0 wt% water in the transition zone it sampled (p. 223). One inclusion constrains one place; whether the zone is this wet everywhere is not settled by this sample.",
       simplification: same('transition-zone'),
       questions: [
@@ -140,7 +140,7 @@ export default {
       ],
     }, 'lower-mantle'),
     P('outer-core', 'layer', 'Outer core', {
-      short: "The outer core is liquid Fe–Ni with 5–15% of O, S, Si or a combination. Approximately 86% of Earth’s iron is located in the core (McDonough & Sun 1995, p. 223).",
+      short: "The outer core is liquid Fe–Ni with 5–15% of lighter elements such as O, S or Si. Approximately 86% of Earth’s iron is located in the core (McDonough & Sun 1995, p. 223).",
       long: "In PREM, v~S~ = 0 throughout, with density 9.903 g/cm^3^ and v~P~ 8.065 km/s at the top, rising to 12.166 g/cm^3^ and 10.356 km/s at the base (Table I, p. 308). ak135 agrees that v~S~ is 0 through the outer core (Table 3, pp. 122–123). McDonough & Sun (1995, p. 223) model the core as Fe–Ni with 5–15% of a light element (about 10 ± 5%): oxygen, sulfur, silicon or a mix, which remains uncertain. About 86% of Earth’s iron is in the core, and the whole core is about 32.5% of Earth’s mass (p. 244). Heat crossing into the mantle is estimated at 5–13 TW (Davies & Davies 2010, Section 4.8, p. 22).",
       simplification: same('outer-core'),
       questions: [
@@ -181,7 +181,7 @@ export default {
       ],
     }, 'inner-core'),
     P('moho', 'boundary', 'Moho', {
-      short: "CRUST 5.1 gives a global mean Moho depth of 21.8 km below sea level. Reference depths differ: 24.4 km in PREM and 35 km in ak135 (Mooney et al. 1998, p. 735).",
+      short: "CRUST 5.1 gives a global mean Moho depth of 21.8 km below sea level. Reference models place it at different depths, 24.4 km in PREM and 35 km in ak135 (Mooney et al. 1998, p. 735).",
       long: "CRUST 5.1 gives mean Moho depths below sea level of 21.8 km globally, 38.0 km under continents and 12.6 km under oceans, including 4.0 km of water (Mooney et al. 1998, Section 8, p. 735). Reference models use a single Moho: 24.4 km in PREM, beneath a 3 km ocean layer, and 35 km in ak135, which uses continental-style crust (PREM, Table I, p. 308; Kennett et al. 1995, p. 110). In PREM the P-wave speed jumps from 6.80 to 8.11 km/s; under continents Pn averages 8.09 km/s (Christensen & Mooney 1995, p. 9761). Neither 24.4 nor 35 km is an average for the whole planet in the same sense.",
       simplification: same('moho'),
       questions: [
@@ -208,7 +208,7 @@ export default {
       ],
     }),
     P('lab-measured', 'boundary', 'Measured LAB (by plate age)', {
-      short: "The measured lithosphere–asthenosphere boundary: under the oceans it deepens with plate age, fitting a cooling plate; beneath cratons the asthenosphere lies deeper (Fischer et al. 2010, pp. 551, 565).",
+      short: "The measured lithosphere–asthenosphere boundary is not at one depth. Under the oceans it deepens with plate age, as a cooling plate would; beneath cratons the asthenosphere lies deeper (Fischer et al. 2010, pp. 551, 565).",
       long: "Receiver functions show oceanic lithosphere thickening with age, from 55 km at 25 Ma to 76 ± 1.8 km at 49 Ma and 82 ± 4.4 km at 129 Ma, fitting a cooling plate with an asymptotic thickness of 104 km. Under ocean islands, reported depths of 40–140 km mostly do not track age (Fischer et al. 2010, p. 565). Oceanic lithosphere is consistent with a dry, depleted layer over a hydrated, fertile asthenosphere; beneath cratons the asthenosphere is deeper (Abstract, p. 551), with depleted mantle reaching roughly 200 km (p. 553).",
       simplification: same('lab-measured'),
       questions: [
@@ -231,7 +231,7 @@ export default {
       ],
     }),
     P('d520', 'boundary', '520 km discontinuity', {
-      short: "A weaker boundary inside the transition zone, where wadsleyite becomes ringwoodite at about 17.5 GPa (Frost 2008, p. 172). Most reference models leave it out.",
+      short: "This is a weaker boundary inside the transition zone, where wadsleyite becomes ringwoodite at about 17.5 GPa (Frost 2008, p. 172). Most reference models leave it out.",
       long: "In a pyrolite mantle, wadsleyite turns into ringwoodite at about 17.5 GPa, roughly 520 km deep (Frost 2008, p. 172). Unlike the 410 and 660, this discontinuity is missing from most reference models (p. 174); PREM has none at 520 km (Table I, p. 308). It is not seen everywhere. It shows up in lower-frequency seismic waves but not in high-frequency (1 Hz) ones, which fits a speed gradient more than 10 km thick; the transformation itself spreads over about 25 km (p. 175).",
       simplification: "Drawn as a sharp surface at 520 km all the way round. The real boundary is a gradient about 25 km wide and is not observed globally (Frost 2008, p. 175).",
       questions: [
@@ -268,7 +268,7 @@ export default {
       ],
     }),
     P('icb', 'boundary', 'Inner-core boundary', {
-      short: "PREM places this boundary at 5,149.5 km and ak135 at 5,153.5 km. Across it, PREM’s v~P~ increases from 10.356 to 11.028 km/s, while v~S~ appears at 3.504 km/s.",
+      short: "PREM places this boundary at 5,149.5 km and ak135 at 5,153.5 km. Across it, PREM’s v~P~ increases from 10.356 to 11.028 km/s, and v~S~ rises from 0 to 3.504 km/s.",
       long: "PREM places the boundary at 5,149.5 km; ak135 at 5,153.5 km. Both give v~S~ = 3.504 km/s just inside the inner core, which is an independent agreement. PREM’s v~P~ jumps from 10.356 to 11.028 km/s and density from 12.17 to 12.76 g/cm^3^ (Table I, p. 308; Table 3, pp. 122–123). The inner core grows as the outer core freezes onto it (Song & Richards 1996, p. 221). Deuss (2014, p. 103) describes an isotropic layer about 60–80 km thick just below it.",
       simplification: same('icb'),
       questions: [

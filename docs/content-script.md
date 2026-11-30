@@ -336,7 +336,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 - ${n.label}: ${n.value}
 - Inside the Earth
-- ${levelLabel} tour: ${parts.length} parts, starting at the surface and moving towards the centre.
+- This ${levelLabel} tour visits ${parts.length} parts, from the surface down to the centre.
 - Back at the full Earth model. Select a layer to explore it, or test yourself with Learn about this part.
 
 ### src/ui/learnLoop.js
@@ -457,7 +457,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: crust · layer*
 
-**Summary:** The crust is the thin, hard, rocky outside of the Earth: the ground under your feet and under the sea. Under the oceans it is about 7 km thick. Under the land it is about 40 km thick on average (White et al. 1992; Mooney et al. 1998).
+**Summary:** The crust is the thin, hard, rocky outside of the Earth, the ground under your feet and under the sea. Under the oceans it is about 7 km thick. Under the land it is about 40 km thick on average (White et al. 1992; Mooney et al. 1998).
 
 **More detail:** From the surface to the centre of the Earth is 6,371 km (PREM). Next to that, the crust is very thin: about 7 km under the oceans and about 40 km under the land on average, up to about 70 km under Tibet (White et al. 1992, p. 19,683; Mooney et al. 1998, Plate 1, p. 733).
 
@@ -502,7 +502,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: mantle · layer*
 
-**Summary:** Under the crust is the mantle: a very thick layer of hot rock that goes down to about 2,890 km, nearly halfway to the centre. It is solid, but over millions of years it slowly flows (PREM, Table I, p. 308; Garnero et al. 2016, p. 481).
+**Summary:** Under the crust is the mantle, a very thick layer of hot rock that goes down to about 2,890 km, nearly halfway to the centre. It is solid, but over millions of years it slowly flows (PREM, Table I, p. 308; Garnero et al. 2016, p. 481).
 
 **More detail:** Earthquakes send out waves that travel through the Earth. One kind, the S wave, can only travel through solids, and S waves pass through the mantle: that is how we know it is solid (PREM, Table I, p. 308). Heat from the core below, and from natural radioactivity inside the rock, keeps the mantle moving very slowly (Garnero et al. 2016, p. 481).
 
@@ -546,7 +546,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: outer-core · layer*
 
-**Summary:** Deeper still is the outer core: liquid metal, mostly iron and nickel, from about 2,890 to 5,150 km down. As the liquid moves, it makes Earth’s magnetic field (PREM, Table I, p. 308; McDonough & Sun 1995, p. 223; Song & Richards 1996, p. 221).
+**Summary:** Deeper still is the outer core, made of liquid metal, mostly iron and nickel. It lies from about 2,890 to 5,150 km down. As the liquid moves, it makes Earth’s magnetic field (PREM, Table I, p. 308; McDonough & Sun 1995, p. 223; Song & Richards 1996, p. 221).
 
 **More detail:** S waves, the earthquake waves that cannot travel through liquid, do not get through the outer core. That is how we know it is liquid (PREM, Table I, p. 308). It is mostly iron with some nickel (McDonough & Sun 1995, p. 223), and its movement keeps Earth’s magnetic field going (Song & Richards 1996, p. 221).
 
@@ -591,7 +591,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: inner-core · layer*
 
-**Summary:** At the very centre is the inner core: a solid ball of iron about 1,220 km from its middle to its edge. It is very hot, about 5,000–6,000 K, and it slowly grows as liquid metal freezes onto it (Song & Richards 1996, p. 221; Hirose et al. 2013, p. 658).
+**Summary:** At the very centre is the inner core, a solid ball of iron about 1,220 km from its middle to its edge. It is very hot, about 5,000–6,000 K, and it slowly grows as liquid metal freezes onto it (Song & Richards 1996, p. 221; Hirose et al. 2013, p. 658).
 
 **More detail:** S waves travel through the inner core again, so it is solid (PREM, Table I, p. 308). The core has been cooling since it formed, and as it cools, liquid iron from the outer core freezes onto the inner core, so it slowly grows (Song & Richards 1996, p. 221).
 
@@ -635,7 +635,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: cmb · boundary*
 
-**Summary:** About 2,890 km down, the rocky mantle meets the liquid metal core. Here the material changes most: the metal below is much heavier than the rock above (PREM, Table I, p. 308).
+**Summary:** About 2,890 km down, the rocky mantle meets the liquid metal core. Here the material changes the most, because the metal below is much heavier than the rock above (PREM, Table I, p. 308).
 
 **More detail:** Across this line the density (how heavy a block of the same size is) jumps from 5.6 to 9.9 g/cm^3^, the biggest jump inside the Earth. S waves travel through the rock above but stop at the liquid metal below (PREM, Table I, p. 308).
 
@@ -699,7 +699,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: crust · layer*
 
-**Summary:** The crust is Earth’s outermost layer of rock. Normal oceanic igneous crust is about 7 km thick, while continental crust averages about 40 km (White et al. 1992, p. 19,683; Mooney et al. 1998, p. 733).
+**Summary:** The crust is Earth’s outermost layer of rock. Under the oceans it is about 7 km thick, while under the continents it averages about 40 km (White et al. 1992, p. 19,683; Mooney et al. 1998, p. 733).
 
 **More detail:** Oceanic crust forms at mid-ocean ridges. Mantle rock rises beneath the ridge, partly melts as the pressure on it drops, and the melt builds igneous crust about 7 km thick: basaltic lavas and dykes on top, over a thicker layer that is probably mainly gabbro (White et al. 1992, pp. 19,683–19,684). Continental crust is thicker: about 40 km on average in the CRUST 5.1 model, reaching about 70 km under Tibet (Mooney et al. 1998, Plate 1, p. 733). Its bulk chemistry, expressed as oxides, is richer in silica: about 61% SiO~2~ by weight (Rudnick & Gao 2003, Table 11, p. 53), against about 45% in the pyrolite model of the mantle (McDonough & Sun 1995, Table 4, p. 237).
 
@@ -769,7 +769,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: lithosphere · layer*
 
-**Summary:** The lithosphere includes the crust and uppermost mantle, which together make up the tectonic plates. The model uses PREM’s seismic lid base at 80 km as its lower boundary (PREM, pp. 300, 308; Garnero et al. 2016, p. 481).
+**Summary:** The lithosphere includes the crust and uppermost mantle, which together make up the tectonic plates. In this model the plates reach 80 km down (PREM, pp. 300, 308; Garnero et al. 2016, p. 481).
 
 **More detail:** PREM identifies a seismic region in the mantle directly beneath the crust down to 80 km that Dziewonski & Anderson (1981, pp. 300, 308) call the LID. They treat it as the main part of the seismic lithosphere. Below it is PREM's low-velocity zone, which this model draws as the asthenosphere. New lithosphere is made at mid-ocean ridges, and old lithosphere sinks back into the mantle at subduction zones (Garnero et al. 2016, p. 481).
 
@@ -833,7 +833,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: asthenosphere · layer*
 
-**Summary:** Beneath the plates is the asthenosphere. Here it is represented by PREM’s low-velocity zone, 80–220 km deep, where seismic waves travel more slowly (PREM, Table I and footnote, p. 308).
+**Summary:** Beneath the plates is the asthenosphere. In this model it lies 80 to 220 km down, where earthquake waves travel more slowly (PREM, Table I and footnote, p. 308).
 
 **More detail:** PREM identifies this region as the low-velocity zone. The model’s effective isotropic shear-wave speed decreases slightly through this interval and stays above zero, consistent with a solid response on seismic timescales (PREM, Table I and footnote, p. 308). The plates above move as part of the slow convection of the mantle beneath them (Garnero et al. 2016, p. 481).
 
@@ -895,7 +895,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: mantle · layer*
 
-**Summary:** The mantle is solid rock extending from the base of the crust to about 2,890 km, just under halfway to Earth’s centre. It flows over geological time (PREM, Table I, p. 308; Garnero et al. 2016, p. 481).
+**Summary:** The mantle is solid rock extending from the base of the crust to about 2,890 km, just under halfway to Earth’s centre. Although solid, it flows very slowly over millions of years (PREM, Table I, p. 308; Garnero et al. 2016, p. 481).
 
 **More detail:** On seismic timescales, the mantle behaves as a solid: shear waves pass through it (PREM, Table I, p. 308). It still moves, very slowly: it is heated from below by the hot outer core and from within by the decay of uranium, thorium and potassium, and it convects over geological time (Garnero et al. 2016, p. 481). Cold plates sink into it at subduction zones; in a circum-Pacific survey, most imaged slabs were stagnant above 660 km or trapped at 660–1,000 km (Fukao & Obayashi 2013, p. 5920). Under Hawaii, Iceland and Samoa, seismic images show broad columns of slow waves rooted near its base, which French & Romanowicz (2015, pp. 95–96) interpret as plumes of hot rock. Its bulk chemistry in the pyrolite model is about 45% SiO~2~ and 38% MgO by weight, expressed as oxides (McDonough & Sun 1995, Table 4, p. 237).
 
@@ -1493,7 +1493,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: upper-mantle · layer · within mantle*
 
-**Summary:** This part of the upper mantle extends from 220 km to the 410 km discontinuity and is dominated by olivine (Pearson et al. 2014, p. 221; PREM; ak135).
+**Summary:** Below the asthenosphere, the upper mantle continues from 220 km down to the 410 km discontinuity. It is mostly olivine (Pearson et al. 2014, p. 221; PREM; ak135).
 
 **More detail:** Below the low-velocity zone, the solid mantle is dominated by olivine, Mg~2~SiO~4~, down to about 400 km (Pearson et al. 2014, p. 221). The pyrolite model gives its bulk chemistry, as oxides, as SiO~2~ 45.0, MgO 37.8, FeO 8.05, Al~2~O~3~ 4.45 and CaO 3.55 wt% (McDonough & Sun 1995, Table 4, p. 237). Density rises with pressure from 3.44 to 3.54 g/cm^3^ between 220 and 400 km (PREM, Table I, p. 308). The mantle is heated from below by the core and from within by radioactive decay, and convects over geological time (Garnero et al. 2016, p. 481).
 
@@ -1873,7 +1873,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: lab · boundary*
 
-**Summary:** PREM’s seismic lid ends at 80 km, where the shear quality factor Q~μ~ decreases from 600 to 80: the lower Q~μ~, the more shear waves are damped. This boundary is used as a proxy for the lithosphere–asthenosphere boundary in the model (PREM, pp. 300, 308).
+**Summary:** PREM’s seismic lid ends at 80 km. Below it the shear quality factor Q~μ~ drops from 600 to 80, so shear waves are damped more. The model uses this depth to stand in for the lithosphere–asthenosphere boundary (PREM, pp. 300, 308).
 
 **More detail:** Because PREM is a global average, it assigns a single depth to the base of the seismic lid: 80 km. There the shear quality factor Q~μ~ drops from 600 to 80, and below it the effective isotropic shear-wave speed keeps falling through the low-velocity zone (Dziewonski & Anderson 1981, Table I and footnote, p. 308). Dziewonski & Anderson treat the lid as the main part of the seismic lithosphere (pp. 300, 308), so this model draws the boundary between plate and asthenosphere here. The real boundary varies. Under the oceans it deepens as plates age: about 55 km at 25 million years and 82 km at 129 million years in one receiver-function study, and under old continents depleted mantle reaches roughly 200 km (Fischer et al. 2010, pp. 553, 565).
 
@@ -1981,7 +1981,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: d410 · boundary*
 
-**Summary:** This discontinuity marks the top of the mantle transition zone, where olivine changes into its high-pressure forms. Its depth is 410 km in ak135 and 400 km in PREM (Pearson et al. 2014, p. 221).
+**Summary:** The 410 km discontinuity marks the top of the mantle transition zone, where olivine changes into its high-pressure forms. Its depth is 410 km in ak135 and 400 km in PREM (Pearson et al. 2014, p. 221).
 
 **More detail:** Olivine dominates to about 400 km depth; below that its high-pressure forms wadsleyite and ringwoodite take over (Pearson et al. 2014, p. 221). The change shows as a jump in density, from 3.54 to 3.72 g/cm^3^ in PREM (Table I, p. 308). PREM puts the boundary at 400 km and ak135 at 410 km (Table 3, pp. 122–123).
 
@@ -2165,7 +2165,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: icb · boundary*
 
-**Summary:** At 5,149.5 km in PREM, the liquid outer core meets the solid inner core and freezes onto it (Song & Richards 1996, p. 221; PREM).
+**Summary:** At 5,149.5 km in PREM, the liquid outer core meets the solid inner core. Here liquid iron slowly freezes onto the inner core (Song & Richards 1996, p. 221; PREM).
 
 **More detail:** Shear-wave propagation resumes at the inner-core boundary: v~S~ rises from 0 to 3.50 km/s and density from 12.17 to 12.76 g/cm^3^ (PREM, Table I, p. 308). PREM puts it at 5,149.5 km and ak135 at 5,153.5 km (Table 3, pp. 122–123). The inner core grows as the liquid outer core freezes onto it here (Song & Richards 1996, p. 221).
 
@@ -2317,7 +2317,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: oceanic-crust · layer · within crust*
 
-**Summary:** Seismic refraction and rare earth element inversions provide independent estimates of oceanic crustal thickness: 7.1 ± 0.8 and 8.3 ± 1.5 km (White et al. 1992, p. 19,683).
+**Summary:** Seismic refraction and rare earth element inversions give two independent estimates of oceanic crustal thickness, 7.1 ± 0.8 km and 8.3 ± 1.5 km (White et al. 1992, p. 19,683).
 
 **More detail:** White et al. (1992, p. 19,683) compiled seismic measurements showing normal igneous oceanic crust to be 7.1 ± 0.8 km, with bounds of 5.0–8.5 km. Their mean structure has layer 2 at 2.11 ± 0.55 km with P-wave speeds of 2.5–6.6 km/s, over layer 3 at 4.97 ± 0.90 km and 6.6–7.6 km/s, probably mainly gabbro (Table 8, p. 19,698). Independently, inverting rare earth element concentrations for how much the mantle melted gives 8.3 ± 1.5 km. Crust is 10.3 ± 1.7 km where spreading centres cross plume-heated mantle, and about 20 km on aseismic ridges above plume centres (p. 19,683). CRUST 5.1 uses a standard ocean 6.5 km thick in three layers, with P-wave speeds of 5.0, 6.6 and 7.1 km/s (Mooney et al. 1998, Section 6, p. 734). Ocean floor younger than 66.5 Ma loses 23.1 TW at 128 mW m^-2^, and older floor 7.8 TW at 66 mW m^-2^ (Davies & Davies 2010, Section 3, p. 16).
 
@@ -2529,7 +2529,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: transition-zone · layer · within mantle*
 
-**Summary:** The transition zone between 410 and 660 km is dominated by wadsleyite and ringwoodite. A ringwoodite inclusion in diamond JUc29 contains at least 1.4–1.5 wt% H~2~O (Pearson et al. 2014, pp. 221–222).
+**Summary:** The transition zone between 410 and 660 km is dominated by wadsleyite and ringwoodite. It can hold water, as a ringwoodite inclusion in a diamond (sample JUc29) contains at least 1.4–1.5 wt% H~2~O (Pearson et al. 2014, pp. 221–222).
 
 **More detail:** PREM places the zone at 400–670 km, with an internal boundary at 600 km (radius 5,771 km); ak135 at 410–660 km (Table I, p. 308; Table 3, pp. 122–123). Wadsleyite and ringwoodite, the high-pressure forms of olivine, are thought to dominate it, and can hold up to about 2.5 wt% water (Pearson et al. 2014, p. 221). Pearson et al. describe ringwoodite included in a diamond, JUc29, from Juína, Brazil: to their knowledge, the first terrestrial find of a high-pressure olivine polymorph. FTIR gives a minimum of 1.4–1.5 wt% H~2~O in the inclusion, with large uncertainty (pp. 221–222). They estimate about 1.0 wt% water in the transition zone it sampled (p. 223). One inclusion constrains one place; whether the zone is this wet everywhere is not settled by this sample.
 
@@ -2848,7 +2848,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: outer-core · layer*
 
-**Summary:** The outer core is liquid Fe–Ni with 5–15% of O, S, Si or a combination. Approximately 86% of Earth’s iron is located in the core (McDonough & Sun 1995, p. 223).
+**Summary:** The outer core is liquid Fe–Ni with 5–15% of lighter elements such as O, S or Si. Approximately 86% of Earth’s iron is located in the core (McDonough & Sun 1995, p. 223).
 
 **More detail:** In PREM, v~S~ = 0 throughout, with density 9.903 g/cm^3^ and v~P~ 8.065 km/s at the top, rising to 12.166 g/cm^3^ and 10.356 km/s at the base (Table I, p. 308). ak135 agrees that v~S~ is 0 through the outer core (Table 3, pp. 122–123). McDonough & Sun (1995, p. 223) model the core as Fe–Ni with 5–15% of a light element (about 10 ± 5%): oxygen, sulfur, silicon or a mix, which remains uncertain. About 86% of Earth’s iron is in the core, and the whole core is about 32.5% of Earth’s mass (p. 244). Heat crossing into the mantle is estimated at 5–13 TW (Davies & Davies 2010, Section 4.8, p. 22).
 
@@ -3045,7 +3045,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: moho · boundary*
 
-**Summary:** CRUST 5.1 gives a global mean Moho depth of 21.8 km below sea level. Reference depths differ: 24.4 km in PREM and 35 km in ak135 (Mooney et al. 1998, p. 735).
+**Summary:** CRUST 5.1 gives a global mean Moho depth of 21.8 km below sea level. Reference models place it at different depths, 24.4 km in PREM and 35 km in ak135 (Mooney et al. 1998, p. 735).
 
 **More detail:** CRUST 5.1 gives mean Moho depths below sea level of 21.8 km globally, 38.0 km under continents and 12.6 km under oceans, including 4.0 km of water (Mooney et al. 1998, Section 8, p. 735). Reference models use a single Moho: 24.4 km in PREM, beneath a 3 km ocean layer, and 35 km in ak135, which uses continental-style crust (PREM, Table I, p. 308; Kennett et al. 1995, p. 110). In PREM the P-wave speed jumps from 6.80 to 8.11 km/s; under continents Pn averages 8.09 km/s (Christensen & Mooney 1995, p. 9761). Neither 24.4 nor 35 km is an average for the whole planet in the same sense.
 
@@ -3155,7 +3155,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: lab-measured · boundary*
 
-**Summary:** The measured lithosphere–asthenosphere boundary: under the oceans it deepens with plate age, fitting a cooling plate; beneath cratons the asthenosphere lies deeper (Fischer et al. 2010, pp. 551, 565).
+**Summary:** The measured lithosphere–asthenosphere boundary is not at one depth. Under the oceans it deepens with plate age, as a cooling plate would; beneath cratons the asthenosphere lies deeper (Fischer et al. 2010, pp. 551, 565).
 
 **More detail:** Receiver functions show oceanic lithosphere thickening with age, from 55 km at 25 Ma to 76 ± 1.8 km at 49 Ma and 82 ± 4.4 km at 129 Ma, fitting a cooling plate with an asymptotic thickness of 104 km. Under ocean islands, reported depths of 40–140 km mostly do not track age (Fischer et al. 2010, p. 565). Oceanic lithosphere is consistent with a dry, depleted layer over a hydrated, fertile asthenosphere; beneath cratons the asthenosphere is deeper (Abstract, p. 551), with depleted mantle reaching roughly 200 km (p. 553).
 
@@ -3266,7 +3266,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: d520 · boundary · within transition-zone*
 
-**Summary:** A weaker boundary inside the transition zone, where wadsleyite becomes ringwoodite at about 17.5 GPa (Frost 2008, p. 172). Most reference models leave it out.
+**Summary:** This is a weaker boundary inside the transition zone, where wadsleyite becomes ringwoodite at about 17.5 GPa (Frost 2008, p. 172). Most reference models leave it out.
 
 **More detail:** In a pyrolite mantle, wadsleyite turns into ringwoodite at about 17.5 GPa, roughly 520 km deep (Frost 2008, p. 172). Unlike the 410 and 660, this discontinuity is missing from most reference models (p. 174); PREM has none at 520 km (Table I, p. 308). It is not seen everywhere. It shows up in lower-frequency seismic waves but not in high-frequency (1 Hz) ones, which fits a speed gradient more than 10 km thick; the transformation itself spreads over about 25 km (p. 175).
 
@@ -3442,7 +3442,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 *id: icb · boundary*
 
-**Summary:** PREM places this boundary at 5,149.5 km and ak135 at 5,153.5 km. Across it, PREM’s v~P~ increases from 10.356 to 11.028 km/s, while v~S~ appears at 3.504 km/s.
+**Summary:** PREM places this boundary at 5,149.5 km and ak135 at 5,153.5 km. Across it, PREM’s v~P~ increases from 10.356 to 11.028 km/s, and v~S~ rises from 0 to 3.504 km/s.
 
 **More detail:** PREM places the boundary at 5,149.5 km; ak135 at 5,153.5 km. Both give v~S~ = 3.504 km/s just inside the inner core, which is an independent agreement. PREM’s v~P~ jumps from 10.356 to 11.028 km/s and density from 12.17 to 12.76 g/cm^3^ (Table I, p. 308; Table 3, pp. 122–123). The inner core grows as the outer core freezes onto it (Song & Richards 1996, p. 221). Deuss (2014, p. 103) describes an isotropic layer about 60–80 km thick just below it.
 
