@@ -36,7 +36,7 @@ test('a reply is tidied and clipped', () => {
   assert.equal([...readAnswer({ choices: [{ message: { content: 'x'.repeat(2000) } }] })].length, 900);
 });
 
-test('answers a valid question with the configured model and key', async () => {
+test('without a DeepSeek key it goes through AI Gateway, with AI_MODEL if set', async () => {
   let sent;
   const fetchImpl = async (url, init) => {
     sent = { url, init, body: JSON.parse(init.body) };
@@ -47,6 +47,18 @@ test('answers a valid question with the configured model and key', async () => {
   assert.equal(sent.url, 'https://ai-gateway.vercel.sh/v1/chat/completions');
   assert.equal(sent.init.headers.Authorization, 'Bearer test-key');
   assert.equal(sent.body.model, 'openai/some-model');
+});
+test('a DeepSeek key calls DeepSeek directly, with thinking off', async () => {
+  let sent;
+  const fetchImpl = async (url, init) => {
+    sent = { url, init, body: JSON.parse(init.body) };
+    return Response.json({ choices: [{ message: { content: 'Hot.' } }] });
+  };
+  await handleAnswer(req(good), { store: fakeStore(), env: { ...env, DEEPSEEK_API_KEY: 'ds-key' }, fetchImpl });
+  assert.equal(sent.url, 'https://api.deepseek.com/chat/completions');
+  assert.equal(sent.init.headers.Authorization, 'Bearer ds-key');
+  assert.equal(sent.body.model, 'deepseek-flash');
+  assert.deepEqual(sent.body.thinking, { type: 'disabled' });
 });
 test('not covered comes back as answer null', async () => {
   const res = await handleAnswer(req(good), { store: fakeStore(), env, fetchImpl: reply(NO_ANSWER) });
