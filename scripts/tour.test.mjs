@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildTour, caption, CHECK_WAIT } from '../src/tour.js';
+import { buildTour, caption } from '../src/tour.js';
 import { LOOPS } from '../src/content/earth/learn.js';
 import { EARTH } from '../src/content/earth/index.js';
 import { LEVELS } from '../src/content/levels.js';
@@ -13,7 +13,7 @@ for (const { id, label } of LEVELS) {
     assert.equal(steps.at(-1).id, null);
     assert.deepEqual(steps.slice(1, -1).map((s) => s.id), parts.map((p) => p.id));
     for (const s of steps) {
-      assert.ok(s.dur >= 6 && s.dur <= 16 + (s.check ? CHECK_WAIT : 0), `${s.title}: ${s.dur}`);
+      assert.ok(s.dur >= 6 && s.dur <= 16, `${s.title}: ${s.dur}`);
       assert.ok(s.text.length > 0, `${s.title} has no caption`);
       assert.ok(!s.text.includes('DRAFT'), `${s.title} shows draft text`);
     }
@@ -25,11 +25,8 @@ test('a draft part is captioned with its cited values, not its draft text', () =
   assert.equal(caption(part), 'Depth: 35 km · Density: 3.3 g cm^-3^');
 });
 
-test('a tour step with a check question waits for it before explaining', () => {
-  const checks = Object.fromEntries(Object.entries(LOOPS.alevel).map(([id, l]) => [id, l.check]));
-  const crust = buildTour(EARTH.alevel.parts, 'Normal', checks).find((s) => s.id === 'crust');
-  assert.equal(crust.check, LOOPS.alevel.crust.check);
-  assert.ok(crust.dur > CHECK_WAIT + 5);
+test('the tour asks no questions', () => {
+  for (const { id, label } of LEVELS) assert.ok(buildTour(EARTH[id].parts, label).every((s) => !s.check));
 });
 
 test('every learning-loop item has a valid answer, an explanation and a source', async () => {

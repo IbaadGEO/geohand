@@ -284,11 +284,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Move this part aside
 - Learn about this part again (last time ${done.score} of ${done.total})
 - Learn about this part: about 2 minutes
-- s last question, so the tour never asks the drill-in
 - ${tour.i + 1} of ${tour.steps.length}
-- ${lead}${s.check.explain} (${s.check.where})
-- ⏸ Paused: ${left} s left to answer. Press Resume when you are ready.
-- ⏱ ${left} s left to answer. Press Pause if you need more time.
 - ${VIEWS[i].label} data could not be loaded
 - See it in ${VIEWS[i].label}
 - The camera requires HTTPS or http://localhost.
@@ -336,10 +332,9 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 ### src/tour.js
 
 - ${n.label}: ${n.value}
-- ${check.explain} ${check.where}
 - Inside the Earth
 - ${levelLabel} tour: ${parts.length} parts, starting at the surface and moving towards the centre.
-- Back at the full Earth model. Select another layer to explore or restart the tour.
+- Back at the full Earth model. Select a layer to explore it, or test yourself with Learn about this part.
 
 ### src/ui/learnLoop.js
 

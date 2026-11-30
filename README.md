@@ -20,7 +20,7 @@ GeoHand is a personal project combining my interests in geoscience, programming 
 
 We cannot directly observe most of the Earth's interior. Much of what we know comes from seismic waves and other indirect measurements, which can be difficult to interpret from a static diagram. GeoHand allows users to rotate and separate the Earth's layers, select individual regions and examine their composition, physical behaviour and supporting evidence. Scientific explanations include citations to the relevant papers, pages or tables.
 
-The project began as an Earth's Interior model in my [HoloHand fork](https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D), based on Tuba Khan's original gesture-control project. I developed it further into a standalone educational application with different learning levels, guided activities, a seismic-wave mission and supporting references.
+The project began as an Earth's Interior model in my [HoloHand fork](https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D), based on Tuba Khan's original gesture-control project. I developed it further into a standalone educational application with different learning levels, guided activities, an earthquake waves activity and supporting references.
 
 This is an independent learning project, not a commissioned scientific study. Future models will be informed by feedback and testing with learners.
 
@@ -90,7 +90,7 @@ The **Earthquake** view (Intermediate and Advanced) calculates P- and S-wave pat
 - **Learn a layer:** A short activity begins with a question, introduces the selected structure, shows the relevant evidence and ends with a short quiz.
 - **Guided lesson:** Work from the surface towards the centre, with activities including a comparison of oceanic and continental crust.
 - **Earthquake waves:** Identify where S waves stop, locate the core–mantle boundary and use the wave paths to explain the observations.
-- **Automatic tour:** Follow the Earth's layers without needing hand tracking or mouse input. Tour questions show a clock counting down 20 seconds to answer; Pause stops it.
+- **Automatic tour:** Follow the Earth's layers without needing hand tracking or mouse input. The tour plays on its own screen with no questions, so there is one thing to watch; Stop tour brings the panel back.
 - **A suggested order:** The panel numbers the tour (1), the lesson (2) and the earthquake waves activity (3), so first-time users know where to start. A “More below” cue shows when the panel has more to scroll to, and the hand and mouse controls are listed under Controls.
 - **Help and feedback:** Replay a step, return to an earlier activity, ask a question or report a problem.
 

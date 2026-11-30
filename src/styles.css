@@ -304,8 +304,8 @@ details.controls[open] > * + * { margin-top: 14px; }
 .tour-check { flex-direction: row; flex-wrap: wrap; margin: -2px 0 10px; }
 .tour-check button { flex: 1 1 140px; }
 #intro .tour-bar { margin-top: 2px; }
-#tour-clock { position: relative; margin: 0 0 8px; padding: 5px 0 7px; border-bottom: 1px solid var(--line); color: var(--soft); font-size: 12.5px; font-family: var(--serif); font-style: italic; }
-#tour-clock::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 2px; width: var(--left, 100%); background: var(--signal); }
+/* the tour plays alone: Stop tour brings everything back */
+body.touring :is(#panel, #toolbar, #stuck, #stuck-menu, #viewbar, #part-card, #reset-earth) { display: none !important; }
 body:has(#tour:not([hidden])) #toast { bottom: 190px; }
 body:has(#intro:not([hidden])) #toast, body:has(#mission:not([hidden])) #toast { bottom: 200px; }
 

@@ -14,20 +14,14 @@ export function caption(part) {
 
 /** Seconds to read a caption comfortably. */
 export const readS = (text) => Math.min(MAX_S, Math.max(MIN_S, 2.5 + words(text) / READ_WPS));
-export const CHECK_WAIT = 20; // seconds a tour question waits for an answer before showing it; a clock counts down and pauses with the tour
 
-/** parts: content parts in surface-down order; checks: part id -> check question (learn.js).
- *  Returns [{ id (null = whole Earth), title, text, dur, check? }]. A step with a check asks first, then explains. */
-export function buildTour(parts, levelLabel, checks = {}) {
+/** parts: content parts in surface-down order. Returns [{ id (null = whole Earth), title, text, dur }].
+ *  No questions: the tour is for watching, and each part's questions are in "Learn about this part". */
+export function buildTour(parts, levelLabel) {
   const step = (id, title, text) => ({ id, title, text, dur: readS(text) });
-  const withCheck = (p) => {
-    const s = step(p.id, p.title, caption(p));
-    const check = checks[p.id];
-    return check ? { ...s, check, dur: CHECK_WAIT + readS(`${check.explain} ${check.where}`) } : s;
-  };
   return [
     step(null, "Inside the Earth", `${levelLabel} tour: ${parts.length} parts, starting at the surface and moving towards the centre.`),
-    ...parts.map(withCheck),
-    step(null, "Inside the Earth", 'Back at the full Earth model. Select another layer to explore or restart the tour.'),
+    ...parts.map((p) => step(p.id, p.title, caption(p))),
+    step(null, "Inside the Earth", 'Back at the full Earth model. Select a layer to explore it, or test yourself with Learn about this part.'),
   ];
 }

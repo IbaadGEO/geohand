@@ -9,7 +9,7 @@ import { GEOMETRY, KM } from './models/earth.js';
 import { HandTracker } from './handTracking.js';
 import { GestureEngine, HAND_CONNECTIONS } from './gestureEngine.js';
 import { Hold, HOLD_S } from './hold.js';
-import { buildTour, CHECK_WAIT, readS } from './tour.js';
+import { buildTour, readS } from './tour.js';
 import { showOrderActivity } from './ui/orderActivity.js';
 import { loopFor, LOOPS } from './content/earth/learn.js';
 import { runLoop, loadProgress } from './ui/learnLoop.js';
@@ -658,9 +658,9 @@ function startTour() {
   scene.autoSpin = true;
   $('b-spin').classList.add('on');
   closeLearn();
-  const checks = Object.fromEntries(Object.entries(LOOPS[level] || {}).filter(([, l]) => !l.recall).map(([id, l]) => [id, l.tests.at(-1)])); // the drill-in's last question, so the tour never asks the drill-in's opener; multiple choice only
-  tour = { steps: buildTour(layerOrder(), LEVELS.find((l) => l.id === level).label, checks), i: 0, t: 0, paused: false };
+  tour = { steps: buildTour(layerOrder(), LEVELS.find((l) => l.id === level).label), i: 0, t: 0, paused: false };
   tourBar.hidden = false;
+  document.body.classList.add('touring'); // nothing else on screen while the tour plays
   pauseTour(false);
   showTourStep();
 }
@@ -668,35 +668,10 @@ function showTourStep() {
   const s = tour.steps[tour.i];
   highlight(s.id ? scene.parts.findIndex((p) => p.id === s.id) : -1);
   $('tour-title').textContent = s.title;
-  tour.revealed = !s.check;
-  renderRich($('tour-text'), s.check ? s.check.q : s.text);
-  const opts = $('tour-check');
-  opts.replaceChildren();
-  opts.hidden = !s.check;
-  s.check?.options.forEach((o, k) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    renderRich(b, o);
-    b.onclick = () => revealCheck(k);
-    opts.append(b);
-  });
+  renderRich($('tour-text'), s.text);
   $('tour-count').textContent = `${tour.i + 1} of ${tour.steps.length}`;
   $('tour-back').disabled = tour.i === 0;
   tour.t = 0;
-}
-/** Show a tour question's answer: the learner's pick (k), or none when the wait runs out. */
-function revealCheck(k = -1) {
-  const s = tour?.steps[tour.i];
-  if (!s?.check || tour.revealed) return;
-  tour.revealed = true;
-  tour.t = Math.max(tour.t, CHECK_WAIT);
-  [...$('tour-check').children].forEach((b, i) => {
-    b.disabled = true;
-    b.classList.toggle('right', i === s.check.answer);
-    b.classList.toggle('wrong', i === k && k !== s.check.answer);
-  });
-  const lead = k < 0 ? '' : k === s.check.answer ? 'Correct. ' : 'Not quite. ';
-  renderRich($('tour-text'), `${lead}${s.check.explain} (${s.check.where})`);
 }
 function tourMove(d) {
   if (!tour) return;
@@ -707,6 +682,7 @@ function tourMove(d) {
 function stopTour() {
   tour = null;
   tourBar.hidden = true;
+  document.body.classList.remove('touring');
 }
 function pauseTour(paused) {
   if (!tour) return;
@@ -718,14 +694,6 @@ function tourTick(dt) {
   if (!tour) return;
   if (!tour.paused && scene.pending < 0) tour.t += dt;
   const s = tour.steps[tour.i];
-  if (s.check && !tour.revealed && tour.t >= CHECK_WAIT) revealCheck();
-  const clock = $('tour-clock'), asking = s.check && !tour.revealed;
-  clock.hidden = !asking;
-  if (asking) {
-    const left = Math.ceil(CHECK_WAIT - tour.t);
-    clock.style.setProperty('--left', `${(100 * (CHECK_WAIT - tour.t)) / CHECK_WAIT}%`);
-    clock.textContent = tour.paused ? `⏸ Paused: ${left} s left to answer. Press Resume when you are ready.` : `⏱ ${left} s left to answer. Press Pause if you need more time.`;
-  }
   $('tour-progress').style.width = `${Math.min(100, (100 * tour.t) / s.dur)}%`;
   if (tour.t >= s.dur) tourMove(1);
 }
