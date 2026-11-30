@@ -44,3 +44,28 @@ export function mapPart(fromId, fromLevel, toLevel, content = EARTH) {
   for (let id = parentOf(fromId); id; id = parentOf(id)) if (has(id)) return id;
   return to.find((p) => p.parent === fromId)?.id ?? null;
 }
+
+export const PLAIN = ['starter', 'alevel']; // Beginner and Normal: no citations, science words explained beside the text
+
+/** What a learner sees change when moving between levels, as short sentences. views: VIEWS (propertyView.js). */
+export function levelChanges(from, to, views, content = EARTH) {
+  const up = LEVEL_IDS.indexOf(to) > LEVEL_IDS.indexOf(from);
+  const parts = (lv) => content[lv].parts;
+  const missing = (a, b) => parts(a).filter((p) => !parts(b).some((q) => q.id === p.id)).map((p) => p.title); // by id: a renamed part is not new
+  const shown = (lv) => views.filter((v) => !v.levels || v.levels.includes(lv)).map((v) => v.label);
+  const list = (xs, max = 4) => (xs.length > max + 1 ? `${xs.slice(0, max).join(', ')} and ${xs.length - max} more` : xs.join(', ').replace(/, ([^,]*)$/, ' and $1'));
+  const newParts = up ? missing(to, from) : [];
+  const splitParts = up ? missing(from, to) : []; // going down, the part count already says it is simpler
+  const newViews = shown(to).filter((v) => !shown(from).includes(v));
+  const goneViews = shown(from).filter((v) => !shown(to).includes(v));
+  return [
+    `${parts(to).length} parts instead of ${parts(from).length}.`,
+    newParts.length && `New parts include ${list(newParts)}.`,
+    splitParts.length && `${list(splitParts)} ${splitParts.length > 1 ? 'are' : 'is'} split into more detailed parts.`,
+    newViews.length && `New ways to colour the model include ${list(newViews)}.`,
+    goneViews.length && `${list(goneViews)} ${goneViews.length > 1 ? 'are' : 'is'} not shown at this level.`,
+    PLAIN.includes(from) && !PLAIN.includes(to) && 'Facts now show their sources and page numbers.',
+    !PLAIN.includes(from) && PLAIN.includes(to) && 'Sources are hidden, and science words are explained beside the text.',
+    up ? 'Explanations go deeper.' : 'Explanations are simpler.',
+  ].filter(Boolean);
+}

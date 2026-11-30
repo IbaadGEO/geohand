@@ -79,6 +79,8 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Pull it apart
 - Skip the intro
 - Close
+- What changed
+- Got it
 - This part
 - Put Earth back together
 - Explore inside the Earth with your hands or a mouse. The camera feed stays on your device and is never uploaded.
@@ -275,6 +277,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Sources: ${sources}
 - Step ${k + 1}, ${name}
 - You got ${right} of ${answered.length} quick checks right.
+- Now at ${label}
 - Start the lesson
 - Start the lesson here
 - ${n} step${n === 1 ? '' : 's'}

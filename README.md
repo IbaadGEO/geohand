@@ -50,7 +50,7 @@ The content is organised into four levels. Each adds detail to the model and exp
 
 **Not sure which level?**
 
-Users can choose a level directly or answer three short questions about the outer core, the depth of the core and inner-core rotation. The app suggests Beginner for 0 correct answers, Normal for 1, Intermediate for 2 and Advanced for 3. Each answer includes an explanation and source. The selected level can be changed at any time; the answers are not stored or sent.
+Users can choose a level directly or answer three short questions about the outer core, the depth of the core and inner-core rotation. The app suggests Beginner for 0 correct answers, Normal for 1, Intermediate for 2 and Advanced for 3. Each answer includes an explanation and source. The selected level can be changed at any time, and a short card then lists what changed: new parts, new views, and whether sources show. The answers are not stored or sent.
 
 </td>
 </tr>

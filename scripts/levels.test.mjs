@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadLevel, saveLevel, mapPart } from '../src/levels.js';
+import { loadLevel, saveLevel, mapPart, levelChanges } from '../src/levels.js';
+import { VIEWS } from '../src/ui/propertyView.js';
 
 const throwing = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
 const fakeStore = (init = {}) => {
@@ -27,3 +28,14 @@ test('same id kept', () => assert.equal(mapPart('cmb', 'alevel', 'postgrad'), 'c
 test('walks the parent chain', () => assert.equal(mapPart('d-double-prime', 'postgrad', 'alevel'), 'mantle'));
 test('boundary with no match gives null', () => assert.equal(mapPart('d410', 'undergrad', 'alevel'), null));
 test('nothing selected stays nothing', () => assert.equal(mapPart(null, 'alevel', 'postgrad'), null));
+
+test('a level jump lists what changes', () => {
+  const up = levelChanges('alevel', 'undergrad', VIEWS);
+  assert.equal(up[0], '16 parts instead of 8.');
+  assert.ok(up.some((t) => t.includes('Crust, Lithosphere and Mantle are split')));
+  assert.ok(up.includes('Facts now show their sources and page numbers.'));
+  const down = levelChanges('postgrad', 'starter', VIEWS);
+  assert.ok(!down.some((t) => t.startsWith('New parts'))); // going down adds nothing
+  assert.ok(down.includes('Explanations are simpler.'));
+  assert.ok(!levelChanges('undergrad', 'postgrad', VIEWS).some((t) => t.includes('Base of the plate'))); // renamed, not new
+});

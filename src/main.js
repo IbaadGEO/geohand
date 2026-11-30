@@ -24,7 +24,7 @@ import { SEMUCB, dvsAt } from './content/earth/semucb.js';
 import { LAB_AGES, labDepth } from './content/earth/lab.js';
 import { clamp } from './utils.js';
 import { LEVELS } from './content/levels.js';
-import { loadLevel, saveLevel, mapPart } from './levels.js';
+import { loadLevel, saveLevel, mapPart, levelChanges, PLAIN } from './levels.js';
 import { EARTH } from './content/earth/index.js';
 import { REFS } from './content/references.js';
 import { mountPanel, mountSearch, shortRef } from './ui/panel.js';
@@ -164,7 +164,7 @@ for (const host of [$('levels'), $('start-levels')]) {
   }
 }
 const markLevel = () => {
-  setPlain(level === 'starter' || level === 'alevel'); // Beginner and Normal: no citations or source lines
+  setPlain(PLAIN.includes(level));
   levelButtons.forEach((b) => b.classList.toggle('on', b.dataset.level === level));
   $('level-who').textContent = `${LEVELS.find((l) => l.id === level).who} ${EARTH[level].parts.length} parts.`;
 };
@@ -384,6 +384,7 @@ function setLevel(id) {
   closeLearn();
   const selId = scene.sel >= 0 ? scene.parts[scene.sel]?.id : null;
   pendingSel = mapPart(selId, level, id);
+  const from = level;
   level = id;
   if (mode === 'lesson') setMode('explore'); // the old level's lesson no longer applies
   saveLevel(id);
@@ -393,8 +394,16 @@ function setLevel(id) {
   partTargets = []; // pointing targets are per part index; the new level has other parts
   markLevel();
   syncViews();
-  toast(LEVELS.find((l) => l.id === id).label);
+  const label = LEVELS.find((l) => l.id === id).label;
+  if (!$('start').classList.contains('gone')) return toast(label); // still choosing on the start screen
+  // so the jump is obvious: what this level adds or takes away
+  $('level-news-title').textContent = `Now at ${label}`;
+  $('level-news-list').replaceChildren(...levelChanges(from, id, VIEWS).map((t) => richEl('li', '', t)));
+  $('level-news').hidden = false;
+  openPanel(false); // on phones the menu would cover the card and the new model
 }
+const hideLevelNews = () => ($('level-news').hidden = true);
+$('level-news-ok').onclick = hideLevelNews;
 
 // ------------------------------------------------------------------ learning loop for a layer
 const learnHost = $('learn');
@@ -650,6 +659,7 @@ let tour = null; // { steps, i, t, paused }
 const tourBar = $('tour');
 
 function startTour() {
+  hideLevelNews();
   if (intro) endIntro();
   endMission();
   setWalkthrough(false);
@@ -1331,6 +1341,7 @@ const INTRO_TEXT = {
 };
 let introShown = '', introFlash = new Map(), lastRot = null;
 function startIntro(force) {
+  hideLevelNews();
   try { if (!force && localStorage.getItem(INTRO_KEY) === '1') return; } catch { /* storage blocked: show it */ }
   intro = createIntro();
   introShown = '';
@@ -1461,6 +1472,7 @@ const missionSelect = (i) => {
   missionView = false;
 };
 function startMission() {
+  hideLevelNews();
   stopTour();
   closeLearn();
   if (intro) endIntro();
