@@ -1,5 +1,5 @@
-// POST /api/answer: answers a visitor's question from GeoHand's own notes for their level, using DeepSeek
-// (directly with DEEPSEEK_API_KEY, else through Vercel AI Gateway).
+// POST /api/answer: answers a visitor's question from GeoHand's own notes for their level, through Vercel AI Gateway
+// (Gemini 2.5 Flash, which the free tier covers) or DeepSeek directly when DEEPSEEK_API_KEY is set.
 // Nothing is stored. The IP is used only, hashed, for the rate limit, and a site-wide daily cap bounds the spend.
 import { readSubmission } from './_lib/validate.js';
 import { rateKey, checkRate } from './_lib/rateLimit.js';
@@ -9,7 +9,7 @@ const MAX_BYTES = 4096;
 // Both speak the OpenAI chat format. AI_MODEL overrides the model, so it can change without new code.
 const PROVIDERS = {
   deepseek: { url: 'https://api.deepseek.com/chat/completions', model: 'deepseek-flash', extra: { thinking: { type: 'disabled' } } },
-  gateway: { url: 'https://ai-gateway.vercel.sh/v1/chat/completions', model: 'deepseek/deepseek-v4.1-flash', extra: { reasoning_effort: 'low' } },
+  gateway: { url: 'https://ai-gateway.vercel.sh/v1/chat/completions', model: 'google/gemini-2.5-flash', extra: { reasoning_effort: 'low' } },
 };
 const LIMITS = { prefix: 'ai', perHour: 15, perDay: 40 }; // per visitor, kept apart from the question inbox's budget
 const DAILY_MAX = 40; // answers per UTC day for the whole site, so AI Gateway's free $5 a month lasts the month; AI_DAILY_MAX overrides
