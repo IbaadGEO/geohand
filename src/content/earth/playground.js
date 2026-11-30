@@ -3,11 +3,13 @@
 // A band covers values below its `below` edge (an edge belongs to the band above); the last band is open (Infinity).
 // The band holding today's value has title null, so no card shows at today's value. `effect: 'freeze'` marks the band where the liquid core freezes.
 // kind 'change': a change from today in K (today at 0). kind 'stops': named steps (`stops`, from min upwards), used where no source gives a threshold in kelvin.
-// `drives` names what the scene animates.
+// `drives` names what the scene animates: the shock, the core's flow, mantle convection, the Earth's spin or the crust's thickness.
 export const EARTHQUAKE = 'earthquake'; // pseudo part id, always offered first
+export const WHOLE_EARTH = 'whole-earth'; // pseudo part id for the whole planet, offered second
 
 const USGS_SIZE = 'USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity';
 const USGS_DEPTH = 'USGS, Determining the Depth of an Earthquake';
+const CRUST51 = 'Mooney et al. (1998), CRUST 5.1, Plate 1 caption, p. 733';
 const today = (below) => ({ below, title: null });
 
 export const CONTROLS = {
@@ -102,6 +104,54 @@ export const CONTROLS = {
       },
     ],
   },
+  'day-length': {
+    label: 'Length of a day', parts: [WHOLE_EARTH], kind: 'absolute', drives: 'spin', unit: 'hours',
+    min: 18, max: 30, step: 0.5,
+    real: {
+      value: 24, text: 'Today the Earth turns once every 24 hours, and the day is very slowly getting longer.',
+      where: 'Stephenson et al. (2016), Abstract', refs: ['stephenson2016'],
+    },
+    bands: [
+      {
+        below: 23, title: 'Like 620 million years ago',
+        text: 'About 620 million years ago a day lasted about 21.9 hours, so a year held about 400 days. We know this from layers of sand and mud laid down by the tides in South Australia.',
+        example: 'Tidal layers in South Australia', where: 'Williams (2000), Abstract and Conclusions', refs: ['williams2000'],
+      },
+      today(25),
+      {
+        below: Infinity, title: 'Where the Earth is heading',
+        text: 'The Earth is slowing down. Over the past 2,700 years the day has grown longer by about 1.8 thousandths of a second each century on average, so longer days lie far in the future.',
+        example: 'Eclipse records since 720 BC', where: 'Stephenson et al. (2016), Abstract', refs: ['stephenson2016'],
+      },
+    ],
+  },
+  'crust-thickness': {
+    label: 'Continental crust thickness', parts: ['crust', 'continental-crust'], kind: 'absolute', drives: 'thickness', unit: 'km',
+    min: 15, max: 75, step: 5,
+    note: 'The change is drawn larger than life so you can see it.',
+    real: {
+      value: 40, text: 'Today continental crust is about 40 km thick on average.',
+      where: CRUST51, refs: ['mooney1998'],
+    },
+    bands: [
+      {
+        below: 30, title: 'Stretched thin',
+        text: 'Where a continent is pulled apart its crust thins. Stretched crust averages about 30 km, and in places it is only about 20 km thick.',
+        example: 'Stretched continental crust', where: `Christensen & Mooney (1995), p. 9761; ${CRUST51}`, refs: ['christensen1995', 'mooney1998'],
+      },
+      today(45),
+      {
+        below: 60, title: 'Mountain belt',
+        text: 'Under mountain belts the crust is thicker than average, about 46 km.',
+        example: 'Mountain belts', where: 'Christensen & Mooney (1995), p. 9761', refs: ['christensen1995'],
+      },
+      {
+        below: Infinity, title: 'Like Tibet',
+        text: 'Under the Tibetan Plateau the crust reaches about 70 km, and seismic surveys there have measured 72 km. No crust in the CRUST 5.1 model is thicker.',
+        example: 'The Tibetan Plateau', where: `${CRUST51}; Christensen & Mooney (1995), p. 9764`, refs: ['mooney1998', 'christensen1995'],
+      },
+    ],
+  },
 };
 
 /** Band for a slider value: the first whose edge is above it, or null when the control has no bands. */
@@ -115,6 +165,8 @@ const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 export function rateFor(control, value) {
   if (control.drives === 'flow') return bandFor(control, value)?.effect === 'freeze' ? 0 : clamp(1 + value * 0.35, 0, 3);
   if (control.drives === 'convect') return clamp(1 + value / 300, 0.1, 3);
+  if (control.drives === 'spin') return control.real.value / value; // turns faster when the day is shorter
+  if (control.drives === 'thickness') return value / control.real.value;
   return 1;
 }
 /** How much warmer (up to 1) or cooler (down to -1) than today a control makes its part look. */

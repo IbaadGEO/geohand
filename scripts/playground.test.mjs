@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CONTROLS, bandFor, controlsFor, EARTHQUAKE } from '../src/content/earth/playground.js';
+import { CONTROLS, bandFor, controlsFor, EARTHQUAKE, WHOLE_EARTH } from '../src/content/earth/playground.js';
 import { REFS } from '../src/content/references.js';
 
 test('every control is well formed', () => {
@@ -27,13 +27,15 @@ test('bandFor picks exactly one band, edges belong to the band above', () => {
 test('controls are offered by part, earthquake first', () => {
   assert.deepEqual(controlsFor(EARTHQUAKE), ['quake-magnitude', 'quake-depth']);
   assert.deepEqual(controlsFor('outer-core'), ['outer-core-temp']);
-  assert.deepEqual(controlsFor('crust'), []);
+  assert.deepEqual(controlsFor('crust'), ['crust-thickness']);
+  assert.deepEqual(controlsFor(WHOLE_EARTH), ['day-length']);
+  assert.deepEqual(controlsFor('inner-core'), []);
 });
 test('every control has kind, drives, label and a real-value sentence', () => {
   for (const [id, c] of Object.entries(CONTROLS)) {
     assert.ok(['absolute', 'change', 'stops'].includes(c.kind), id);
     if (c.kind === 'stops') assert.equal(c.stops.length, c.max - c.min + 1, `${id} needs one name per step`);
-    assert.ok(['shock-magnitude', 'shock-depth', 'flow', 'convect'].includes(c.drives), id);
+    assert.ok(['shock-magnitude', 'shock-depth', 'flow', 'convect', 'spin', 'thickness'].includes(c.drives), id);
     assert.ok(c.label && !/[:;]|mission/i.test(c.label), `${id} label`);
     if (c.real) assert.ok(c.real.text, id);
   }
@@ -88,4 +90,15 @@ test('the model reacts: frozen core stops, hotter moves faster, bigger quakes lo
   assert.ok(a.rippleKm < b.rippleKm && b.rippleKm < c.rippleKm);
   assert.ok(a.glow < b.glow && b.glow < c.glow);
   assert.ok(a.rings <= b.rings && b.rings <= c.rings);
+});
+
+test('a shorter day spins the model faster, a thicker crust draws thicker', async () => {
+  const { rateFor } = await import('../src/content/earth/playground.js');
+  const day = CONTROLS['day-length'], crust = CONTROLS['crust-thickness'];
+  assert.equal(rateFor(day, 24), 1);
+  assert.ok(rateFor(day, 21.5) > 1 && rateFor(day, 30) < 1);
+  assert.equal(rateFor(crust, 40), 1);
+  assert.equal(rateFor(crust, 70), 70 / 40);
+  assert.equal(bandFor(day, 21.5).title, 'Like 620 million years ago');
+  assert.equal(bandFor(crust, 70).title, 'Like Tibet');
 });

@@ -18,7 +18,7 @@ import { faceColors, mountViewSwitch, VIEWS } from './ui/propertyView.js';
 import { buildQuake } from './ui/quakeView.js';
 import { buildShock } from './ui/shockView.js';
 import { mountPlayground, startValues } from './ui/playground.js';
-import { CONTROLS, rateFor, heatFor, EARTHQUAKE } from './content/earth/playground.js';
+import { CONTROLS, rateFor, heatFor, EARTHQUAKE, WHOLE_EARTH } from './content/earth/playground.js';
 import { buildDataMap, scale } from './ui/dataMap.js';
 import { CRUST1, thicknessAt } from './content/earth/crust1.js';
 import { tempAt } from './content/earth/temperature.js';
@@ -1645,20 +1645,28 @@ function fireQuake(values) {
 }
 function playChange(values, id) {
   const core = CONTROLS['outer-core-temp'], mantle = CONTROLS['mantle-temp'];
-  const play = { ...PLAY_TODAY, flowRate: rateFor(core, values['outer-core-temp']), convectRate: rateFor(mantle, values['mantle-temp']) };
+  const crust = CONTROLS['crust-thickness'];
+  const play = {
+    ...PLAY_TODAY,
+    flowRate: rateFor(core, values['outer-core-temp']), convectRate: rateFor(mantle, values['mantle-temp']), spinRate: rateFor(CONTROLS['day-length'], values['day-length']),
+    // the crust is a thin shell even as drawn, so its change is drawn 5 times larger (the panel says so)
+    thickPart: partIndices(crust.parts)[0] ?? -1, thick: Math.max(0.2, 1 + 5 * (rateFor(crust, values['crust-thickness']) - 1)),
+  };
   const tinted = id === 'mantle-temp' || id === 'outer-core-temp' ? id : scene.play.heatId; // the last temperature moved sets the colour
   if (tinted) Object.assign(play, { heatId: tinted, heatParts: partIndices(CONTROLS[tinted].parts), heat: heatFor(CONTROLS[tinted], values[tinted]) });
   scene.play = play;
   if (id === null || id?.startsWith('quake-')) fireQuake(values);
 }
 function playPart(id) {
-  // an earthquake is seen on the closed Earth; a layer is opened out and picked so its motion shows
-  const i = id === EARTHQUAKE ? -1 : scene.parts.findIndex((p) => p.id === id);
+  // an earthquake and the whole Earth are seen on the closed Earth; a layer is opened out and picked so its motion shows
+  const quakeOn = id === EARTHQUAKE;
+  const i = quakeOn || id === WHOLE_EARTH ? -1 : scene.parts.findIndex((p) => p.id === id);
   scene.setSel(i);
   scene.explodeTarget = i < 0 ? 0 : 0.65;
-  scene.scaleTarget = i < 0 ? 1.5 : 1; // closer in for an earthquake, so the shock is easy to see
-  shock.show(i < 0);
-  if (i < 0) fireQuake(playground ? playground.values() : startValues());
+  scene.scaleTarget = quakeOn ? 1.5 : 1; // closer in for an earthquake, so the shock is easy to see
+  if (id === WHOLE_EARTH) scene.autoSpin = true; // the day-length slider shows as the spin
+  shock.show(quakeOn);
+  if (quakeOn) fireQuake(playground ? playground.values() : startValues());
 }
 function startPlayground() {
   if (playground) return;

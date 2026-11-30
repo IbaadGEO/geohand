@@ -26,7 +26,7 @@ uniform float uSel;
 uniform float uFlash;
 uniform float uIsolate;
 uniform vec2 uPull;
-uniform float uFlowT; uniform float uConvectT; uniform vec4 uFlow; uniform vec4 uHeatParts; uniform float uHeat; // Earth playground (main.js)
+uniform float uFlowT; uniform float uConvectT; uniform vec4 uFlow; uniform vec4 uHeatParts; uniform float uHeat; uniform float uThickPart; uniform float uThick; // Earth playground (main.js)
 varying vec3 vColor;
 varying float vA;
 vec3 rotY(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z); }
@@ -51,6 +51,8 @@ void main() {
   float m = uMotion > 0.5 ? aMotion : 1.0;
   if (m > 1.5 && m < 2.5) q = rotY(q, 0.05 * sin(uTime * 0.35 + aSeed * 6.283)); // creep: slow drift back and forth
   else if (m > 3.5 && m < 4.5) q = rotY(q, uFlowT * (0.32 + 0.22 * sin(q.y * 7.0 + aSeed * 2.0))); // liquid: flowing swirl (its own clock, so the playground can speed it up or stop it)
+  // playground: a thicker or thinner crust keeps its base and moves its top, so the change shows from outside
+  if (abs(aPart - uThickPart) < 0.5) { float r = length(q); q *= (aShell.x + (r - aShell.x) * uThick) / max(r, 1e-4); }
   vec3 zone = m > 2.5 && m < 3.5 ? convectZone(q) : vec3(0.0);
   float edge = 1.0;
   if (zone.x != 0.0 && zone.z - zone.y > 0.01) {
@@ -164,7 +166,7 @@ void main() {
 }`;
 
 /** Today's Earth for the playground: flow and convection at their usual pace, no tint. */
-export const PLAY_TODAY = Object.freeze({ flowRate: 1, convectRate: 1, heatParts: [], heat: 0 });
+export const PLAY_TODAY = Object.freeze({ flowRate: 1, convectRate: 1, spinRate: 1, heatParts: [], heat: 0, thickPart: -1, thick: 1 });
 const FLASH_S = 0.6; // one pulse; three in a row (one with reduced motion), under 2 a second
 /** Brightness 0..1 of a picked part, e seconds after it was picked. */
 export function flashAt(e, reduced = false) {
@@ -226,6 +228,7 @@ export class HoloScene {
       // Earth playground: liquid flow and convection run on their own clocks so a rate change never jumps the pattern
       uFlowT: { value: 0 }, uConvectT: { value: 0 },
       uHeatParts: { value: new THREE.Vector4(-1, -1, -1, -1) }, uHeat: { value: 0 }, // up to 4 part indices tinted warmer (+) or cooler (-)
+      uThickPart: { value: -1 }, uThick: { value: 1 }, // one part drawn thicker (>1) or thinner (<1)
     };
     this.material = new THREE.ShaderMaterial({
       vertexShader: VERT,
@@ -599,7 +602,7 @@ export class HoloScene {
       const k = Math.exp(-2.6 * dt);
       this.vel.x *= k;
       this.vel.y *= k;
-      if (this.autoSpin && this.idle > 2.0 && Math.hypot(this.vel.x, this.vel.y) < 0.05) this.rot.y += 0.14 * dt;
+      if (this.autoSpin && this.idle > 2.0 && Math.hypot(this.vel.x, this.vel.y) < 0.05) this.rot.y += 0.14 * this.play.spinRate * dt;
     }
 
     this.uniforms.uPull.value.lerp(this.pullTarget, 1 - Math.exp(-12 * dt));
@@ -610,6 +613,8 @@ export class HoloScene {
     u.uFlowT.value += dt * play.flowRate;
     u.uConvectT.value += dt * play.convectRate;
     u.uHeat.value = play.heat;
+    u.uThickPart.value = play.thickPart;
+    u.uThick.value = play.thick;
     u.uHeatParts.value.set(...[...play.heatParts, -1, -1, -1, -1].slice(0, 4));
     this.group.rotation.set(this.rot.x, this.rot.y, this.rot.z, 'YXZ');
     this.group.scale.setScalar(this.fit * this.scale);

@@ -1,5 +1,5 @@
 // The Earth playground panel: pick a part, move its sliders, read what could happen. DOM only; main.js moves the model.
-import { CONTROLS, bandFor, controlsFor, EARTHQUAKE } from '../content/earth/playground.js';
+import { CONTROLS, bandFor, controlsFor, EARTHQUAKE, WHOLE_EARTH } from '../content/earth/playground.js';
 import { richEl, renderRich, plainOn } from './richText.js';
 
 const el = richEl;
@@ -20,7 +20,7 @@ export const snap = (c, raw) => +(c.min + Math.round((raw - c.min) / c.step) * c
 export const startValues = () => Object.fromEntries(Object.entries(CONTROLS).map(([id, c]) => [id, c.real?.value ?? START[id] ?? c.min]));
 
 /**
- * Playground panel in `host`. parts: [{ id, title }] (the level's parts that have controls; Earthquake is added first).
+ * Playground panel in `host`. parts: [{ id, title }] (the level's parts that have controls; Earthquake and The whole Earth come first).
  * onChange(values, id) runs on every slider move with every control's value; onPart(id) when the chosen part changes;
  * onClose leaves the playground.
  */
@@ -96,7 +96,7 @@ export function mountPlayground(host, { parts, onChange, onClose, onPart = () =>
   }
 
   function setParts(list) {
-    const all = [{ id: EARTHQUAKE, title: 'Earthquake' }, ...list.filter((p) => controlsFor(p.id).length)];
+    const all = [{ id: EARTHQUAKE, title: 'Earthquake' }, { id: WHOLE_EARTH, title: 'The whole Earth' }, ...list.filter((p) => controlsFor(p.id).length)];
     picker.replaceChildren(...all.map((p) => Object.assign(el('option', '', p.title), { value: p.id })));
     if (!all.some((p) => p.id === partId)) partId = EARTHQUAKE; // that part is not at this level
     picker.value = partId;
