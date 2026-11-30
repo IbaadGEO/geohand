@@ -11,7 +11,7 @@ export const GUIDE_STEPS = [
     text: ['Every mouse and keyboard shortcut is listed here.', 'Every hand shape and what it does. Keep your hand still until the ring fills.'] },
   { target: '#views', title: 'Change the colours', text: 'Colour the cut-away by what it is made of, how dense it is and more.' },
   { target: '#toolbar', title: 'View buttons',
-    text: ['Show every label, reset the model or go full screen.', 'Turn the camera and hand lines on or off, show every label or reset the model.'] },
+    text: ['Show every label, reset the model, replay this guide or go full screen.', 'Turn the camera and hand lines on or off, show every label, reset or replay this guide.'] },
   { target: '#stuck', title: 'Stuck?', text: 'Go back a step, ask a question or replay this guide.' },
   { target: 'earth', title: 'Want to try it yourself?',
     text: ['Drag the Earth to turn it. Press Try it and we will start together.', 'Open your hand and move it to turn the Earth. Press Try it and we will start together.'] },
@@ -86,7 +86,13 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
   visible(false);
   const q = (s) => box.querySelector(s);
 
-  let at = -1, dir = 1, raf = 0, focused = -1, steps = GUIDE_STEPS;
+  let at = -1, dir = 1, raf = 0, focused = -1, steps = GUIDE_STEPS, lit = null;
+  // the control being explained flashes, so it stands out even before the arrow is read
+  const flash = (el) => {
+    lit?.classList.remove('guide-flash');
+    lit = el || null;
+    lit?.classList.add('guide-flash');
+  };
   const rectOf = (step) => {
     if (step.target === 'earth') return earthRect();
     const el = document.querySelector(step.target);
@@ -105,6 +111,7 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
     if (!rectOf(step)) return show(k + dir); // not on screen in this mode, so skip it
     const text = Array.isArray(step.text) ? step.text[hands() ? 1 : 0] : step.text;
     ring.classList.toggle('round', step.target === 'earth');
+    flash(el);
     q('.guide-no').textContent = k + 1;
     q('b').textContent = step.title;
     q('p').textContent = text;
@@ -143,6 +150,7 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
     at = -1;
     focused = -1;
     visible(false);
+    flash(null);
     if (phone()) openPanel(false);
     try { localStorage.setItem(SEEN_KEY, '1'); } catch { /* not remembered */ }
     if (was >= 0) done();

@@ -1248,6 +1248,10 @@ const guide = mountGuide({
   },
   done: () => startIntro(),
 });
+$('t-guide').onclick = () => {
+  if (tour) stopTour();
+  guide.start(true);
+};
 $('intro-pull').onclick = () => (scene.explodeTarget = 1);
 function introTick(t) {
   if (!intro) return;
