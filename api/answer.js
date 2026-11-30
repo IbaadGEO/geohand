@@ -20,7 +20,8 @@ const nope = (status) => json(status, { ok: false });
 
 export async function handleAnswer(request, { store, env, fetchImpl = fetch, now = Date.now() }) {
   try {
-    const key = env.DEEPSEEK_API_KEY || env.AI_GATEWAY_API_KEY || env.VERCEL_OIDC_TOKEN;
+    // on Vercel the OIDC token arrives as a request header; VERCEL_OIDC_TOKEN is only set locally (vercel env pull)
+    const key = env.DEEPSEEK_API_KEY || env.AI_GATEWAY_API_KEY || request.headers.get('x-vercel-oidc-token') || env.VERCEL_OIDC_TOKEN;
     if (!key) return nope(503);
     const provider = PROVIDERS[env.DEEPSEEK_API_KEY ? 'deepseek' : 'gateway'];
     const r = await readSubmission(request, env, MAX_BYTES);

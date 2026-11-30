@@ -60,6 +60,13 @@ test('a DeepSeek key calls DeepSeek directly, with thinking off', async () => {
   assert.equal(sent.body.model, 'deepseek-flash');
   assert.deepEqual(sent.body.thinking, { type: 'disabled' });
 });
+test('with no key set, the Vercel OIDC header signs in to AI Gateway', async () => {
+  let auth;
+  const fetchImpl = async (url, init) => { auth = init.headers.Authorization; return Response.json({ choices: [{ message: { content: 'Hot.' } }] }); };
+  const res = await handleAnswer(req(good, { 'x-vercel-oidc-token': 'oidc' }), { store: fakeStore(), env: { ...env, AI_GATEWAY_API_KEY: '' }, fetchImpl });
+  assert.equal(res.status, 200);
+  assert.equal(auth, 'Bearer oidc');
+});
 test('not covered comes back as answer null', async () => {
   const res = await handleAnswer(req(good), { store: fakeStore(), env, fetchImpl: reply(NO_ANSWER) });
   assert.deepEqual(await res.json(), { ok: true, answer: null });
