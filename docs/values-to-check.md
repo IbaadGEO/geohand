@@ -223,3 +223,7 @@ Note: Anzellini et al.'s 6,230 K is the melting point of pure iron; Hirose et al
 ## Not used
 
 These could not be obtained, so they were removed from the app and nothing cites them: Grand 2002 (#14), Garnero & McNamara 2008 (#18), and the three textbooks (Lowrie & Fichtner, Turcotte & Schubert, Stacey & Davis).
+
+## Findings for written answers
+
+`src/content/earth/findings.js` holds a few plain findings per reference, read by the written answers only. They were drafted from each paper's abstract. Those with `where: null` (PREM, Rudnick & Gao, McDonough & Sun, Garnero et al., Yang & Song) were drafted without the paper and need a page locator. Check each against the paper before relying on it. Papers cited only at Intermediate and Advanced have no findings yet.

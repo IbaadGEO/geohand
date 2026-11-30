@@ -19,7 +19,7 @@ export const GUIDE_STEPS = [
 ];
 
 /** One-off tip, shown the first time a part's card opens. */
-export const CARD_TIP = { target: '#pc-ask input', title: 'Ask your own question', text: 'Type what you want to know and the closest answers we have show up here.', button: 'Got it' };
+export const CARD_TIP = { target: '#pc-ask input', title: 'Ask your own question', text: 'Type what you want to know and press Enter for a written answer. Related answers show as you type.', button: 'Got it' };
 
 const GAP = 52; // space between the control and the bubble, where the arrow runs
 const EDGE = 8; // closest the bubble comes to the screen edge

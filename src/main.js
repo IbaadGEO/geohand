@@ -570,8 +570,8 @@ const cardAsk = mountSearch($('pc-ask'), {
   onAsk: (q) => openAsk(cardAsk.askHost, q, () => ({ level, model: 'earth', part: scene.parts[scene.sel]?.id || 'general' })),
   answer: (q) => getAnswer({ question: q, level, model: 'earth', part: scene.parts[scene.sel]?.id || 'general' }),
 });
-cardAsk.input.placeholder = 'Or type your own question';
-cardAsk.input.setAttribute('aria-label', 'Type your own question');
+cardAsk.input.placeholder = 'Or ask your own question';
+cardAsk.input.setAttribute('aria-label', 'Ask your own question');
 cardAsk.input.addEventListener('focus', () => guide.active && guide.end()); // they found it: the tip can go
 $('pc-learn').onclick = () => $('part-learn').click();
 $('pc-walk').onclick = () => $('part-study').click();
@@ -1088,7 +1088,6 @@ mountStuck($('stuck'), $('stuck-menu'), {
   idle: [['Reset the model', resetAll], ['Earthquake waves', () => startMission()], ['Watch the tour', startTour], ['Show me around', () => guide.start(true)], ['Replay the intro', () => { resetAll(); startIntro(true); }]],
   ask() {
     const bank = document.querySelector('.question-bank');
-    bank.open = true;
     bank.scrollIntoView({ block: 'nearest' });
     bank.querySelector('input, textarea')?.focus();
   },

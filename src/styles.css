@@ -126,19 +126,18 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 
 /* layer chooser, question bank and lesson */
 .learning-tools { display: grid; gap: 7px; }
-.learning-tools select, .learning-tools button, .question-bank summary, #lesson-play, #lesson-finish, #lesson-restart, #lesson-recap button, #lesson-activity button, .learn-activity button {
+.learning-tools select, .learning-tools button, #lesson-play, #lesson-finish, #lesson-restart, #lesson-recap button, #lesson-activity button, .learn-activity button {
   font: inherit; color: var(--text); background: var(--raise); border: 1px solid var(--line); border-radius: 2px; padding: 7px 9px; text-align: left;
 }
 .learning-tools select { appearance: none; padding-right: 28px; background: var(--raise) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a8a092' stroke-width='1.4'/%3E%3C/svg%3E") right 10px center / 10px no-repeat; }
 .learning-tools select option { background: #1d1915; }
 /* actions on the picked part read as ruled rows, like the part card */
-.learning-tools > button, .question-bank summary { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 9px 0; font-weight: 600; }
-.learning-tools > button:hover, .question-bank summary:hover { color: var(--accent); }
+.learning-tools > button, .qb-head { display: block; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 9px 0; font-weight: 600; }
+.learning-tools > button:hover { color: var(--accent); }
 .learning-tools .learn-start { color: var(--accent); }
-.question-bank summary { cursor: pointer; list-style: none; }
-.question-bank summary::-webkit-details-marker { display: none; }
-.question-bank summary::after, details.controls > summary::after { content: ' +'; color: var(--muted); }
-.question-bank[open] summary::after, details.controls[open] > summary::after { content: ' −'; }
+details.controls > summary::after { content: ' +'; color: var(--muted); }
+details.controls[open] > summary::after { content: ' −'; }
+.qb-hint { color: var(--muted); font-size: 11px; margin: 4px 0 0; }
 #question-bank .where { color: var(--muted); font-size: 10.5px; }
 #lesson-box { margin-top: 12px; padding: 10px 0 0 12px; border-left: 2px solid var(--accent); font-size: 13px; line-height: 1.5; }
 .lesson-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }

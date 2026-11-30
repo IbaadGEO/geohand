@@ -140,15 +140,20 @@ export function mountPanel(root) {
 export function mountSearch(slot, { find, levelLabel, currentLevel, onAsk, answer }) {
   const input = el('input', 'search-in');
   input.type = 'search';
-  input.placeholder = 'Search the questions…';
-  input.setAttribute('aria-label', 'Search the questions');
+  input.placeholder = 'Ask anything about the Earth';
+  input.setAttribute('aria-label', 'Ask a question');
   input.maxLength = 500;
   const list = el('div', 'search-out');
   const askHost = el('div', 'ask-host'); // separate from the results, so more typing in search keeps a half-written question
+  const hint = el('p', 'qb-hint', answer ? 'Press Enter for a written answer. Related answers show as you type.' : '');
   slot.append(input, list, askHost);
+  if (answer) list.append(hint);
+  // Enter asks for a written answer, the way people expect a question box to work
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') list.querySelector('.ai-answer button:not(:disabled)')?.click(); });
 
   input.addEventListener('input', () => {
     const query = input.value;
+    if (!query.trim()) return list.replaceChildren(...(answer ? [hint] : []));
     const hits = find(query);
     const rows = hits.map((h) => {
       const d = el('details', 'q');
@@ -172,7 +177,7 @@ export function mountSearch(slot, { find, levelLabel, currentLevel, onAsk, answe
     if (answer && q.length >= 5) {
       // a written answer from GeoHand's notes, on request (each one costs a model call)
       const box = el('div', 'ai-answer');
-      const get = el('button', 'ask-btn', hits.length ? 'Not quite it? Get an answer' : 'Get an answer');
+      const get = el('button', 'ask-btn', 'Get a written answer');
       get.type = 'button';
       get.onclick = async () => {
         get.disabled = true;
@@ -185,7 +190,8 @@ export function mountSearch(slot, { find, levelLabel, currentLevel, onAsk, answe
         box.replaceChildren(...out);
       };
       box.append(get);
-      rows.push(box);
+      // first, so loosely matching answers never push it out of sight
+      rows.unshift(box, ...(hits.length ? [el('p', 'qb-hint', 'Related answers')] : []));
     }
     list.replaceChildren(...rows);
   });

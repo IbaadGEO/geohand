@@ -178,7 +178,7 @@ Hand tracking runs in the browser. **Camera frames are processed on the device a
 | **Third-party requests** | The app, MediaPipe files, model and font are served from the same site. `default-src 'self'` prevents loading resources from other origins |
 | **Device permissions** | Permissions-Policy blocks microphone, location, screen capture and other device access |
 | **Questions and reports** | Questions contain the submitted text, learning level and selected part. Reports may also include control mode, view, browser version and screen size. Neither includes camera footage or screenshots |
-| **Written answers** | **Get an answer** sends the question, learning level and selected part, with GeoHand's own notes for that level, to an AI model through Vercel AI Gateway (currently Google's Gemini 2.5 Flash). GeoHand does not store the question or the answer. Each visitor can ask 15 an hour and 40 a day, and the site has a daily total |
+| **Written answers** | **Get a written answer** sends the question, learning level and selected part, with GeoHand's own notes for that level, to an AI model through Vercel AI Gateway (currently Google's Gemini 2.5 Flash). GeoHand does not store the question or the answer. Each visitor can ask 15 an hour and 40 a day, and the site has a daily total |
 | **IP handling** | IP addresses are not stored. A daily-changing hash is used for limits of 5 messages per hour and 20 per day |
 | **Submission checks** | The endpoint checks the requesting site and individual fields, limits message size and rejects bot-trap submissions |
 

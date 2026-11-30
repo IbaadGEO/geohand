@@ -278,8 +278,8 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Start the lesson
 - Start the lesson here
 - ${n} step${n === 1 ? '' : 's'}
-- Or type your own question
-- Type your own question
+- Or ask your own question
+- Ask your own question
 - Put all parts back
 - Move this part aside
 - Learn about this part again (last time ${done.score} of ${done.total})
@@ -406,15 +406,16 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Simplified: ${part.simplification}
 - Common questions (${part.questions.length})
 - Words used here
-- Search the questions…
-- Search the questions
+- Ask anything about the Earth
+- Ask a question
+- Press Enter for a written answer. Related answers show as you type.
 - Send this question
 - No answer is available yet.
-- Not quite it? Get an answer
-- Get an answer
+- Get a written answer
 - Finding an answer…
 - Written by AI from GeoHand’s notes for this level. It can be wrong. Your question is not kept.
 - Our notes do not cover that yet.
+- Related answers
 
 ### src/ui/ask.js
 

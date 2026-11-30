@@ -2,6 +2,10 @@
 import { EARTH } from '../../src/content/earth/index.js';
 import { LOOPS } from '../../src/content/earth/learn.js';
 import { GLOSSARY } from '../../src/content/earth/glossary.js';
+import { FINDINGS } from '../../src/content/earth/findings.js';
+
+/** The references a level's parts cite, in first-cited order. */
+const refsAt = (parts) => [...new Set(parts.flatMap((p) => [...(p.numbers || []), ...(p.questions || [])].flatMap((x) => x.refs || [])))];
 
 export const NO_ANSWER = 'NO_ANSWER';
 const MAX_CHARS = 900; // a clipped reply still renders; the prompt asks for far less
@@ -29,6 +33,8 @@ export function notesFor(level, part) {
       !p.draft && p.simplification && `How GeoHand's 3D model draws it: ${p.simplification}`,
     ].filter(Boolean).join('\n')),
     `## Words\n${GLOSSARY.map((g) => `- ${g.term}: ${g.text}`).join('\n')}`,
+    // the papers behind this level's notes, so answers can go a little deeper than the notes themselves
+    `## What the research found\n${refsAt(parts).flatMap((r) => (FINDINGS[r] || []).map((x) => `- ${x.text}`)).join('\n')}`,
   ].join('\n\n');
 }
 
