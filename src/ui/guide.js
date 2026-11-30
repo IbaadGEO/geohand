@@ -59,7 +59,6 @@ export function arrowPath(side, b, t) {
   return `M${r(s[0])} ${r(s[1])} Q${r(qx)} ${r(qy)} ${r(e[0])} ${r(e[1])}`;
 }
 
-const SEEN_KEY = 'geohand.guideSeen';
 const TIP = 'geohand.tip.'; // + tip name, once seen
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -91,7 +90,7 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
   visible(false);
   const q = (s) => box.querySelector(s);
 
-  let at = -1, dir = 1, raf = 0, focused = -1, steps = GUIDE_STEPS, lit = null, seenKey = SEEN_KEY, onEnd = done;
+  let at = -1, dir = 1, raf = 0, focused = -1, steps = GUIDE_STEPS, lit = null, seenKey = null, onEnd = done; // seenKey: set only for a one-off tip
   // the control being explained flashes, so it stands out even before the arrow is read
   const flash = (el) => {
     lit?.classList.remove('guide-flash');
@@ -135,7 +134,7 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
   function layout() {
     raf = requestAnimationFrame(layout);
     const t = rectOf(steps[at]);
-    if (!t) return seenKey === SEEN_KEY ? undefined : end(); // a tip's control went away (the card closed): drop the tip
+    if (!t) return seenKey ? end() : undefined; // a tip's control went away (the card closed): drop the tip
     // a resize or rotation can scroll the control out of the panel's view: bring it back
     const el = steps[at].target === 'earth' ? null : document.querySelector(steps[at].target);
     const view = el?.closest('#panel')?.getBoundingClientRect() || { top: 0, bottom: innerHeight };
@@ -159,7 +158,7 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
     visible(false);
     flash(null);
     if (phone()) openPanel(false);
-    try { localStorage.setItem(seenKey, '1'); } catch { /* not remembered */ }
+    try { if (seenKey) localStorage.setItem(seenKey, '1'); } catch { /* not remembered */ }
     if (was >= 0) onEnd();
   }
 
@@ -186,13 +185,10 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
     get active() {
       return at >= 0;
     },
-    /** Starts from the first step, unless it was finished or skipped before and force is not set. */
-    start(force) {
-      let seen = false;
-      try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch { /* storage blocked: show it */ }
-      if (seen && !force) return done();
-      try { if (force) for (const k of Object.keys(localStorage)) if (k.startsWith(TIP)) localStorage.removeItem(k); } catch { /* storage blocked */ } // replaying shows the tips again too
-      [seenKey, onEnd] = [SEEN_KEY, done];
+    /** Starts from the first step, every visit. replay (the ? button, Stuck?) also brings back the one-off tips. */
+    start(replay) {
+      try { if (replay) for (const k of Object.keys(localStorage)) if (k.startsWith(TIP)) localStorage.removeItem(k); } catch { /* storage blocked */ }
+      [seenKey, onEnd] = [null, done];
       // only the controls this level and input show, so the count has no gaps (each measured with the panel as its step will have it)
       steps = GUIDE_STEPS.filter((st) => {
         if (phone()) openPanel(!!st.panel);
