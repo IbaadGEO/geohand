@@ -23,6 +23,7 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Play this lesson for me
 - See it
 - Finish and start exploring
+- Start the lesson again
 - Earthquake waves
 - How we know the outer core is liquid
 - Choose a layer or boundary

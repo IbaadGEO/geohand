@@ -30,7 +30,7 @@ import { mountPanel, mountSearch, shortRef } from './ui/panel.js';
 import { searchBank } from './ui/search.js';
 import { openAsk, browserName } from './ui/ask.js';
 import { mountPlacement } from './ui/placement.js';
-import { renderRich, setPlain, plainOn } from './ui/richText.js';
+import { renderRich, richEl, setPlain, plainOn } from './ui/richText.js';
 import { MISSION, MISSION_STEPS, predictionNote } from './content/earth/mission.js';
 import { createIntro, labelsOpen } from './ui/intro.js';
 import { mountGuide, CARD_TIP } from './ui/guide.js';
@@ -175,6 +175,7 @@ $('btn-place').onclick = () => {
 
 // ------------------------------------------------------------------ lessons
 let lesson = new Lesson(LESSONS[level]);
+const LESSON_KEY = 'geohand.lesson.'; // + level: the step to carry on from
 let viewTarget = null; // eased camera angle for the current lesson step
 let walkthroughPlaying = false;
 let walkthroughTimer;
@@ -224,6 +225,9 @@ function enterStep() {
   $('lesson-src').textContent = sources && !plainOn() ? `Sources: ${sources}` : '';
   fillSee($('lesson-see'), s.focus);
   if (walkthroughPlaying || s.activity) $('lesson-see').hidden = true;
+  showLessonCheck(!walkthroughPlaying && !s.activity && lessonCheck(s.focus));
+  try { localStorage.setItem(LESSON_KEY + level, lesson.i); } catch { /* not remembered */ }
+  $('lesson-restart').hidden = lesson.i === 0;
   $('lesson-back').disabled = lesson.i === 0;
   $('lesson-next').disabled = lesson.i === lesson.steps.length - 1;
   $('lesson-finish').hidden = lesson.i !== lesson.steps.length - 1;
@@ -238,9 +242,46 @@ function enterStep() {
     }, s.activity ? 16000 : 12000);
   }
 }
+// the first multiple choice drill-in question that is not the tour's (the tour asks the last one)
+const lessonCheck = (id) => {
+  const l = LOOPS[level]?.[id];
+  return l && [...l.tests.slice(0, -1), l.check, l.tests.at(-1)].find((t) => t?.options);
+};
+/** A quick question under the step's text: pick an answer, see why. */
+function showLessonCheck(it) {
+  const box = $('lesson-q');
+  box.hidden = !it;
+  box.replaceChildren();
+  if (!it) return;
+  const opts = richEl('div', 'tour-check');
+  const fb = richEl('p', 'learn-feedback');
+  fb.setAttribute('aria-live', 'polite');
+  it.options.forEach((o, k) => {
+    const b = opts.appendChild(richEl('button', '', o));
+    b.type = 'button';
+    b.onclick = () => {
+      [...opts.children].forEach((x, i) => {
+        x.disabled = true;
+        x.classList.toggle('right', i === it.answer);
+        x.classList.toggle('wrong', i === k && k !== it.answer);
+      });
+      fb.replaceChildren(richEl('b', k === it.answer ? 'ok' : 'no', k === it.answer ? 'Correct. ' : 'Not quite. '), richEl('span', '', it.explain));
+    };
+  });
+  box.append(richEl('b', 'lesson-q-head', 'Quick check'), richEl('p', 'learn-q', it.q), opts, fb);
+}
 const lessonMove = (forward) => (forward ? lesson.next() : lesson.back()) && enterStep();
 $('mode-explore').onclick = () => setMode('explore');
-$('mode-lesson').onclick = () => setMode('lesson');
+$('mode-lesson').onclick = () => {
+  let k = 0;
+  try { k = Number(localStorage.getItem(LESSON_KEY + level)) || 0; } catch { /* start at the top */ }
+  if (mode !== 'lesson') lesson.i = Math.min(k, lesson.steps.length - 1); // carry on where this level's lesson was left
+  setMode('lesson');
+};
+$('lesson-restart').onclick = () => {
+  lesson.i = 0;
+  enterStep();
+};
 $('lesson-back').onclick = () => lessonMove(false);
 $('lesson-next').onclick = () => lessonMove(true);
 $('lesson-play').onclick = () => {
@@ -253,6 +294,7 @@ $('lesson-play').onclick = () => {
 $('lesson-finish').onclick = () => {
   setMode('explore');
   lesson.jumpToPart('crust');
+  try { localStorage.removeItem(LESSON_KEY + level); } catch { /* nothing kept */ }
 };
 layerPicker.onchange = () => {
   const picked = layerPicker.value;
