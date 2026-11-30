@@ -73,7 +73,8 @@ function toast(msg, ms = 1600) {
 }
 
 // ------------------------------------------------------------------ scene + UI
-let level = loadLevel() || 'starter';
+const savedLevel = loadLevel(); // null on a first visit
+let level = savedLevel || 'starter';
 let mode = 'explore'; // or 'lesson'
 let pendingSel = null; // part id to select once a level rebuild finishes
 let scene, quake;
@@ -394,14 +395,18 @@ function setLevel(id) {
   partTargets = []; // pointing targets are per part index; the new level has other parts
   markLevel();
   syncViews();
-  const label = LEVELS.find((l) => l.id === id).label;
-  if (!$('start').classList.contains('gone')) return toast(label); // still choosing on the start screen
-  // so the jump is obvious: what this level adds or takes away
-  $('level-news-title').textContent = `Now at ${label}`;
-  $('level-news-list').replaceChildren(...levelChanges(from, id, VIEWS).map((t) => richEl('li', '', t)));
+  if (!$('start').classList.contains('gone')) return toast(LEVELS.find((l) => l.id === id).label); // still choosing: the card shows on entering
+  showLevelNews(from, id);
+}
+/** So the jump is obvious: what level `to` adds or takes away compared with `from`. */
+function showLevelNews(from, to) {
+  $('level-news-title').textContent = `Now at ${LEVELS.find((l) => l.id === to).label}`;
+  $('level-news-list').replaceChildren(...levelChanges(from, to, VIEWS).map((t) => richEl('li', '', t)));
   $('level-news').hidden = false;
   openPanel(false); // on phones the menu would cover the card and the new model
 }
+/** A returning visitor who picked another level on the start screen sees what changed once they are in. */
+const levelNewsOnEntry = () => savedLevel && savedLevel !== level && showLevelNews(savedLevel, level);
 const hideLevelNews = () => ($('level-news').hidden = true);
 $('level-news-ok').onclick = hideLevelNews;
 
@@ -874,6 +879,7 @@ function setTracking(text, cls) {
 $('btn-cam').onclick = () => {
   startCamera();
   guide.start();
+  levelNewsOnEntry();
 };
 $('btn-tour').onclick = () => {
   $('start').classList.add('gone');
@@ -887,6 +893,7 @@ $('btn-mouse').onclick = () => {
   enterMouseMode('');
   $('mode-explore').focus();
   guide.start();
+  levelNewsOnEntry();
 };
 
 /** raw camera landmark -> viewport 0..1 (mirrored, matches object-fit: cover) */

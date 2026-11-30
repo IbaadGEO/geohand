@@ -277,7 +277,6 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Sources: ${sources}
 - Step ${k + 1}, ${name}
 - You got ${right} of ${answered.length} quick checks right.
-- Now at ${label}
 - Start the lesson
 - Start the lesson here
 - ${n} step${n === 1 ? '' : 's'}
