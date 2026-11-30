@@ -1,5 +1,5 @@
 // Info panel for the selected part or boundary. Top level is DOM-free so formatRef can be tested in node.
-import { renderRich, plainOn } from './richText.js';
+import { plainOn, richEl } from './richText.js';
 import { stateOf } from '../content/earth/states.js';
 import { termsIn } from '../content/earth/glossary.js';
 
@@ -19,12 +19,7 @@ export function shortRef(r) {
   return `${who} ${r.year}`;
 }
 
-const el = (tag, cls, text) => {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) renderRich(n, text);
-  return n;
-};
+const el = richEl;
 
 /**
  * Info panel in `root`. show(part, refs, color) renders a content part (or null for the empty state).

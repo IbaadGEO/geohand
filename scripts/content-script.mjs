@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
-// Run with `npm run script`; writes docs/content-script.md.
+// Run with `npm run script`; writes docs/content-script.md. With --check (run by npm test) it fails if that file is out of date.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'docs', 'content-script.md');
 const imp = (p) => import(pathToFileURL(path.join(root, p)).href);
@@ -117,5 +117,14 @@ for (const [lvl, model] of Object.entries(EARTH)) {
 w('## References', '');
 for (const [id, r] of Object.entries(REFS)) w(`- **${id}**: ${r.authors} (${r.year}). ${r.title}. *${r.container}*${r.volume ? `, ${r.volume}` : ''}${r.issue ? `(${r.issue})` : ''}${r.pages ? `, ${r.pages}` : ''}. ${r.doi ? `https://doi.org/${r.doi}` : r.url || ""}`);
 w('');
-fs.writeFileSync(out, L.join('\n'), 'utf8');
-console.log(`${L.length} lines, ${fs.statSync(out).size} bytes`);
+const doc = L.join('\n');
+if (process.argv.includes('--check')) {
+  if (fs.readFileSync(out, 'utf8').replace(/\r\n/g, '\n') !== doc) {
+    console.error('docs/content-script.md is out of date: run npm run script');
+    process.exit(1);
+  }
+  console.log('docs/content-script.md: up to date');
+} else {
+  fs.writeFileSync(out, doc, 'utf8');
+  console.log(`${L.length} lines, ${fs.statSync(out).size} bytes`);
+}

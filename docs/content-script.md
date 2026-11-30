@@ -65,6 +65,7 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Hand skeleton
 - Show all labels
 - Reset the model (R, or double-click)
+- Show me around again
 - Fullscreen
 - Stuck?
 - Help when you’re stuck
@@ -297,6 +298,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Reset the model
 - Earthquake waves
 - Watch the tour
+- Show me around
 - Replay the intro
 - Open both hands to pull apart, or make two fists to zoom
 - Both hands open · pull apart to open

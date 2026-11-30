@@ -1,5 +1,6 @@
 // First-run intro: one control at a time, each step waiting until the person has done it.
-export const INTRO_STEPS = ['turn', 'pull', 'point'];
+import { clamp } from '../utils.js';
+const INTRO_STEPS = ['turn', 'pull', 'point'];
 const TURN_RAD = 0.6; // how far they turn the Earth themselves before moving on
 const OPEN = 0.85; // how far open counts as pulled apart
 const LINGER_S = 1.5; // labels stay on screen this long once it is open
@@ -36,4 +37,4 @@ export function createIntro() {
 }
 
 /** While the Earth opens, how many of n labels (surface first) are showing: part k shows once explode reaches 0.8 * (k + 1) / n. */
-export const labelsOpen = (n, explode) => Math.max(0, Math.min(n, Math.floor((explode / 0.8) * n + 1e-9)));
+export const labelsOpen = (n, explode) => clamp(Math.floor((explode / 0.8) * n + 1e-9), 0, n);

@@ -18,7 +18,7 @@ let plain = false;
 export const setPlain = (on) => { plain = on; };
 export const plainOn = () => plain;
 const CITE = /\s*\((?=[^()]*(?:\b(?:1[89]|20)\d\d[a-z]?\b(?!\s*(?:K|km|°|m\b))|\bet al\b|\bpp?\. ?\d|\bPREM\b|\bTable [IVX\d]))[^()]*\)/g;
-export const stripCites = (text) => String(text).replace(CITE, '');
+const stripCites = (text) => String(text).replace(CITE, '');
 
 /** The only path from content or visitor text to the DOM: text nodes and <i>/<sup>/<sub> set via textContent. */
 export function renderRich(el, text) {
@@ -30,4 +30,12 @@ export function renderRich(el, text) {
       return n;
     }),
   );
+}
+
+/** A new element with an optional class and rich text. */
+export function richEl(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) renderRich(n, text);
+  return n;
 }

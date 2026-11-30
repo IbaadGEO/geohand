@@ -1,7 +1,7 @@
 // The drill-in for one layer: question -> where it is -> why it happens -> your turn -> the evidence -> tests -> recap.
 // Each stage keeps a picture of the model, so the Stuck? menu can go back, replay a stage or jump to one.
 // Progress is a per-viewer convenience kept in this browser only.
-import { renderRich, plainOn } from './richText.js';
+import { renderRich, plainOn, richEl } from './richText.js';
 import { showCrustActivity } from './crustActivity.js';
 
 const KEY = 'geohand-progress';
@@ -22,13 +22,7 @@ function saveProgress(level, id, result) {
   }
 }
 
-const el = (parent, tag, cls, text) => {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) renderRich(n, text);
-  parent.append(n);
-  return n;
-};
+const el = (parent, ...a) => parent.appendChild(richEl(...a));
 
 /** Stage names for a loop, in order (shown in the Stuck? menu). */
 export const stageNames = (loop) => ['First guess', 'Where it is', 'How it works', 'Your turn', 'Evidence', ...loop.tests.map((_, k) => `Test ${k + 1}`)];

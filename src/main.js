@@ -98,7 +98,7 @@ try {
       colorAt: (d, km, lon, c, v) => {
         const x = dvsAt(d, km, lon);
         if (x == null) return false;
-        const t = Math.max(-1, Math.min(1, x / v.max)); // diverging: lo (slow) through mid to hi (fast)
+        const t = clamp(x / v.max, -1, 1); // diverging: lo (slow) through mid to hi (fast)
         return !!c.set(v.mid).lerp(c.clone().set(t < 0 ? v.lo : v.hi), Math.abs(t));
       } },
   };

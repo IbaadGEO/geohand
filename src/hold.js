@@ -1,7 +1,7 @@
 // The one-hand command is a shape held still: it fires once the shape has been held for its full time.
 // Moving the hand or changing shape restarts it, and a fired shape must be released before it fires again.
 export const HOLD_S = { PEACE: 0.5 };
-export const STILL = 0.22; // max smoothed palm speed while holding, in viewport widths per second
+const STILL = 0.22; // max smoothed palm speed while holding, in viewport widths per second
 const GRACE = 0.12; // a shape misread for less than this (s) doesn't restart the hold
 
 export class Hold {

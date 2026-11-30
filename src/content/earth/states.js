@@ -21,7 +21,7 @@ const BY_ID = {
 };
 
 /** Name of a part's state ('plate', 'creep', ...), or null. */
-export const stateKey = (id, kind) => BY_ID[id] || (kind === 'boundary' ? 'boundary' : null);
+const stateKey = (id, kind) => BY_ID[id] || (kind === 'boundary' ? 'boundary' : null);
 
 /** State of a part (by id and kind), or null if none is assigned. */
 export function stateOf(id, kind) {

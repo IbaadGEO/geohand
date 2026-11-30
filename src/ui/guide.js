@@ -1,6 +1,7 @@
 // Arrow walkthrough shown after the person picks mouse or hands: one numbered arrow at a time points at a real control and says what it does.
 // target: a CSS selector, or 'earth' for the model itself. panel: the control lives in the side panel, which phones must open first.
 // text: [mouse, hands] when the two differ.
+import { clamp } from '../utils.js';
 export const GUIDE_STEPS = [
   { target: '#levels', panel: true, title: 'Pick your level', text: 'Change how deep the explanations go. You can switch at any time.' },
   { target: '#tour-play', panel: true, title: 'Watch the tour', text: 'A short guided tour of the Earth. It plays by itself.' },
@@ -22,8 +23,8 @@ const EDGE = 8; // closest the bubble comes to the screen edge
 
 /** Where the bubble goes: beside the target if there is room (right, left, below, above), else in the larger free band. Rects are {left, top, width, height}. */
 export function placeBubble(t, b, vw, vh) {
-  const clampX = (x) => Math.min(Math.max(x, EDGE), vw - b.width - EDGE);
-  const clampY = (y) => Math.min(Math.max(y, EDGE), vh - b.height - EDGE);
+  const clampX = (x) => clamp(x, EDGE, vw - b.width - EDGE);
+  const clampY = (y) => clamp(y, EDGE, vh - b.height - EDGE);
   const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
   const sides = [
     ['right', t.left + t.width + GAP, clampY(cy - b.height / 2), t.left + t.width + GAP + b.width <= vw - EDGE],
@@ -41,7 +42,7 @@ export function placeBubble(t, b, vw, vh) {
 /** A gently curved arrow from the bubble's facing edge to the control's edge, as an SVG path. */
 export function arrowPath(side, b, t) {
   const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
-  const along = (v, lo, hi) => Math.min(Math.max(v, lo + 18), hi - 18);
+  const along = (v, lo, hi) => clamp(v, lo + 18, hi - 18);
   let s, e;
   if (side === 'right') [s, e] = [[b.left, along(cy, b.top, b.top + b.height)], [t.left + t.width + 6, cy]];
   else if (side === 'left') [s, e] = [[b.left + b.width, along(cy, b.top, b.top + b.height)], [t.left - 6, cy]];
