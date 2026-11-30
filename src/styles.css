@@ -354,6 +354,27 @@ body:has(#start:not(.gone)) #stuck { display: none; }
 #start .credit { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); }
 #start .credit a { color: inherit; }
 
+/* ------------------------------------------------ arrow walkthrough (ui/guide.js) */
+#guide { position: fixed; left: 0; top: 0; z-index: 52; width: min(300px, calc(100vw - 16px)); padding: 14px 15px 12px; font-size: 13.5px; line-height: 1.45;
+  background: var(--strata) top / 100% 3px no-repeat, var(--sheet); border: 1px solid var(--line); border-top: 0; border-radius: 2px; transition: transform 0.25s ease-out; }
+.guide-head { display: flex; align-items: baseline; gap: 9px; }
+.guide-no { font: italic 500 30px/0.9 var(--serif); color: var(--accent); }
+.guide-head b { flex: 1; font: 560 18px/1.15 var(--serif); }
+.guide-count { font: 11px var(--mono); color: var(--muted); white-space: nowrap; }
+#guide p { margin: 7px 0 11px; color: var(--soft); }
+.guide-btns { display: flex; gap: 6px; }
+.guide-btns button { min-height: 36px; padding: 6px 14px; border-radius: var(--pill); border: 1px solid var(--rule); background: transparent; font-size: 13px; }
+.guide-btns .primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.guide-btns button:disabled { opacity: 0.35; cursor: default; }
+.guide-skip { margin-left: auto; border-color: transparent !important; color: var(--muted); }
+/* the control being explained stays lit, everything else dims a little */
+#guide-ring { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; border: 2px solid var(--accent); border-radius: 8px; box-shadow: 0 0 0 9999px rgba(8, 6, 4, 0.42); transition: transform 0.25s ease-out, width 0.25s, height 0.25s; }
+#guide-ring.round { border-radius: 50%; }
+body:has(#guide:not([hidden])) #panel-more { display: none !important; } /* it would sit over the control being pointed at */
+#guide-arrow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 51; pointer-events: none; overflow: visible; }
+#guide-arrow .guide-line { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
+#guide-arrow marker path { fill: var(--accent); }
+
 /* without a camera, hand-only controls and hints stay out of the way */
 body:not(.hands) .gest:not(.mouse-help), body:not(.hands) #t-feed, body:not(.hands) #t-skel, body:not(.hands) .only-hands, body.hands .only-mouse { display: none; }
 

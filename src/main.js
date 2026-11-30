@@ -33,6 +33,7 @@ import { mountPlacement } from './ui/placement.js';
 import { renderRich, setPlain, plainOn } from './ui/richText.js';
 import { MISSION, MISSION_STEPS, predictionNote } from './content/earth/mission.js';
 import { createIntro, labelsOpen } from './ui/intro.js';
+import { mountGuide } from './ui/guide.js';
 import { Lesson } from './lesson.js';
 import { LESSONS } from './content/earth/lessons.js';
 import { showCrustActivity } from './ui/crustActivity.js';
@@ -754,7 +755,7 @@ function setTracking(text, cls) {
 
 $('btn-cam').onclick = () => {
   startCamera();
-  startIntro();
+  guide.start();
 };
 $('btn-tour').onclick = () => {
   $('start').classList.add('gone');
@@ -767,7 +768,7 @@ $('btn-mouse').onclick = () => {
   $('start').inert = true;
   enterMouseMode('');
   $('mode-explore').focus();
-  startIntro();
+  guide.start();
 };
 
 /** raw camera landmark -> viewport 0..1 (mirrored, matches object-fit: cover) */
@@ -944,7 +945,7 @@ mountStuck($('stuck'), $('stuck-menu'), {
     if (tour) return { names: tour.steps.map((s) => s.title), at: tour.i, back: () => tourMove(-1), replay: showTourStep, jump: (k) => { tour.i = k; showTourStep(); } };
     return null;
   },
-  idle: [['Reset the model', resetAll], ['Earthquake waves', () => startMission()], ['Watch the tour', startTour], ['Replay the intro', () => { resetAll(); startIntro(true); }]],
+  idle: [['Reset the model', resetAll], ['Earthquake waves', () => startMission()], ['Watch the tour', startTour], ['Show me around', () => guide.start(true)], ['Replay the intro', () => { resetAll(); startIntro(true); }]],
   ask() {
     const bank = document.querySelector('.question-bank');
     bank.open = true;
@@ -1236,6 +1237,17 @@ function endIntro() {
   try { localStorage.setItem(INTRO_KEY, '1'); } catch { /* not remembered */ }
 }
 $('intro-skip').onclick = endIntro;
+// after picking mouse or hands: arrows to each control first, then the hands-on intro
+const guide = mountGuide({
+  hands: () => camOn && trackingState !== 'Mouse only',
+  phone: () => matchMedia('(max-width: 600px)').matches,
+  openPanel,
+  earthRect: () => {
+    const c = scene.centerScreen(), r = Math.min(W, H) * 0.22;
+    return { left: c.x - r, top: c.y - r, width: 2 * r, height: 2 * r };
+  },
+  done: () => startIntro(),
+});
 $('intro-pull').onclick = () => (scene.explodeTarget = 1);
 function introTick(t) {
   if (!intro) return;
