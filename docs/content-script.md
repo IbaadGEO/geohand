@@ -22,7 +22,6 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Next
 - Lesson steps
 - Play this lesson for me
-- Read aloud
 - See it
 - Finish and start exploring
 - Start the lesson again

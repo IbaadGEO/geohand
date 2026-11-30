@@ -177,15 +177,11 @@ $('btn-place').onclick = () => {
 // ------------------------------------------------------------------ lessons
 let lesson = new Lesson(LESSONS[level]);
 const LESSON_KEY = 'geohand.lesson.'; // + level: { i: step to carry on from, answers: { step: answered right } }
-const VOICE_KEY = 'geohand.voice';
 let lessonAnswers = {};
 let viewTarget = null; // eased camera angle for the current lesson step
 let walkthroughPlaying = false;
 let walkthroughTimer;
 let walkthroughComplete = false;
-const speech = globalThis.speechSynthesis;
-let voiceOn = false;
-try { voiceOn = !!speech && localStorage.getItem(VOICE_KEY) === '1'; } catch { /* off */ }
 
 function loadLesson() {
   try {
@@ -202,7 +198,6 @@ function saveLesson() {
 function setWalkthrough(playing) {
   walkthroughPlaying = playing;
   clearTimeout(walkthroughTimer);
-  if (!playing) speech?.cancel();
   $('lesson-play').textContent = playing ? 'Pause the lesson' : 'Play this lesson for me';
   $('lesson-play').setAttribute('aria-pressed', String(playing));
 }
@@ -210,7 +205,6 @@ function setWalkthrough(playing) {
 function setMode(m, keepIsolation = false) {
   if (m === 'lesson') endMission();
   if (m === 'lesson' && mode !== 'lesson') lessonAnswers = loadLesson().answers || {};
-  if (m !== 'lesson') speech?.cancel();
   mode = m;
   $('mode-explore').classList.toggle('on', m === 'explore');
   $('mode-lesson').classList.toggle('on', m === 'lesson');
@@ -266,26 +260,16 @@ function enterStep() {
   $('lesson-next').disabled = lesson.i === lesson.steps.length - 1;
   $('lesson-finish').hidden = lesson.i !== lesson.steps.length - 1;
   clearTimeout(walkthroughTimer);
-  speech?.cancel();
-  // playing: move on once the step is read aloud, or after the time it takes to read it
-  const advance = (ms) => {
-    clearTimeout(walkthroughTimer);
+  // playing: move on after the time it takes to read the step
+  if (walkthroughPlaying) {
     walkthroughTimer = setTimeout(() => {
       if (lesson.next()) enterStep();
       else {
         walkthroughComplete = true;
         setWalkthrough(false);
       }
-    }, ms);
-  };
-  const readMs = (s.activity ? 16 : readS(s.text)) * 1000;
-  if (voiceOn && speech) {
-    const u = new SpeechSynthesisUtterance($('lesson-text').textContent);
-    u.lang = 'en-GB';
-    u.onend = () => walkthroughPlaying && lesson.step === s && advance(1200);
-    speech.speak(u);
-    if (walkthroughPlaying) advance(readMs * 2); // in case the voice never reports that it finished
-  } else if (walkthroughPlaying) advance(readMs);
+    }, (s.activity ? 16 : readS(s.text)) * 1000);
+  }
 }
 const lowerTitle = (t) => (/^.[a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t); // keeps LAB, PREM
 
@@ -367,17 +351,6 @@ $('lesson-restart').onclick = () => {
   lesson.i = 0;
   lessonAnswers = {};
   enterStep();
-};
-const setVoice = (on) => {
-  voiceOn = on;
-  $('lesson-voice').setAttribute('aria-pressed', String(on));
-  try { localStorage.setItem(VOICE_KEY, on ? '1' : '0'); } catch { /* not remembered */ }
-};
-$('lesson-voice').hidden = !speech;
-setVoice(voiceOn);
-$('lesson-voice').onclick = () => {
-  setVoice(!voiceOn);
-  if (mode === 'lesson') voiceOn ? enterStep() : speech.cancel();
 };
 $('lesson-back').onclick = () => lessonMove(false);
 $('lesson-next').onclick = () => lessonMove(true);
