@@ -3,7 +3,7 @@ import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import './styles.css';
-import { HoloScene } from './scene.js';
+import { HoloScene, PLAY_TODAY } from './scene.js';
 import { MODELS } from './models/index.js';
 import { GEOMETRY, KM } from './models/earth.js';
 import { HandTracker } from './handTracking.js';
@@ -16,6 +16,9 @@ import { runLoop, loadProgress } from './ui/learnLoop.js';
 import { stateOf } from './content/earth/states.js';
 import { faceColors, mountViewSwitch, VIEWS } from './ui/propertyView.js';
 import { buildQuake } from './ui/quakeView.js';
+import { buildShock } from './ui/shockView.js';
+import { mountPlayground, startValues } from './ui/playground.js';
+import { CONTROLS, rateFor, heatFor, EARTHQUAKE } from './content/earth/playground.js';
 import { buildDataMap, scale } from './ui/dataMap.js';
 import { CRUST1, thicknessAt } from './content/earth/crust1.js';
 import { tempAt } from './content/earth/temperature.js';
@@ -77,13 +80,17 @@ const savedLevel = loadLevel(); // null on a first visit
 let level = savedLevel || 'starter';
 let mode = 'explore'; // or 'lesson'
 let pendingSel = null; // part id to select once a level rebuild finishes
-let scene, quake;
+let scene, quake, shock;
+let playground = null; // the open Earth playground's controls, or null (declared early: startIntro can run at load)
+let quakeTimer = 0;
 const overlays = {}; // data views drawn as dots, by view id
 try {
   scene = new HoloScene($('scene'), MODELS, level, (p) => stateOf(p.id, p.kind)?.motion || 0, faceColors);
   scene.uniforms.uFlow.value.set(KM(220), KM(660), KM(1000), KM(2891));
   quake = buildQuake(scene.uniforms);
   scene.group.add(quake.object);
+  shock = buildShock();
+  scene.group.add(shock.object);
   const GREY = '#5b6270';
   const SOURCES = {
     crust1: { kind: 'globe', n: 24000, file: CRUST1.file, bytes: CRUST1.cells,
@@ -205,6 +212,7 @@ function setWalkthrough(playing) {
 }
 
 function setMode(m, keepIsolation = false) {
+  if (m === 'lesson') endPlayground();
   if (m === 'lesson') endMission();
   if (m === 'lesson' && mode !== 'lesson') lessonAnswers = loadLesson().answers || {};
   mode = m;
@@ -395,6 +403,10 @@ function setLevel(id) {
   partTargets = []; // pointing targets are per part index; the new level has other parts
   markLevel();
   syncViews();
+  if (playground) {
+    scene.play = { ...scene.play, heatId: null, heatParts: [], heat: 0 }; // the tint named the old level's parts
+    playground.setParts(playgroundParts());
+  }
   if (!$('start').classList.contains('gone')) return toast(LEVELS.find((l) => l.id === id).label); // still choosing: the card shows on entering
   showLevelNews(from, id);
 }
@@ -664,6 +676,7 @@ let tour = null; // { steps, i, t, paused }
 const tourBar = $('tour');
 
 function startTour() {
+  endPlayground();
   hideLevelNews();
   if (intro) endIntro();
   endMission();
@@ -741,6 +754,7 @@ $('b-spin').onclick = () => {
 };
 /** Back to the original model from any state: whole Earth, assembled, starting view and zoom, nothing highlighted. */
 function resetAll() {
+  endPlayground();
   endMission();
   stopTour();
   closeLearn();
@@ -1348,6 +1362,7 @@ const INTRO_TEXT = {
 };
 let introShown = '', introFlash = new Map(), lastRot = null;
 function startIntro(force) {
+  endPlayground();
   hideLevelNews();
   try { if (!force && localStorage.getItem(INTRO_KEY) === '1') return; } catch { /* storage blocked: show it */ }
   intro = createIntro();
@@ -1463,6 +1478,7 @@ function frame(now) {
   // with hands, a large reset target appears whenever the model is not in its starting state
   $('reset-earth').hidden = !camOn || Boolean(tour) || Boolean(mission) || (scene.explodeTarget < 0.05 && Math.abs(scene.scaleTarget - 1) < 0.05 && scene.isolatedPart < 0);
   quake.tick(dt, scene.uniforms.uMotion.value === 0);
+  shock.tick(dt, scene.uniforms.uMotion.value === 0, scene.group.rotation);
   scene.update(dt, t);
   drawOverlay();
   requestAnimationFrame(frame);
@@ -1479,6 +1495,7 @@ const missionSelect = (i) => {
   missionView = false;
 };
 function startMission() {
+  endPlayground();
   hideLevelNews();
   stopTour();
   closeLearn();
@@ -1590,6 +1607,64 @@ $('mission-close').onclick = () => {
   resetAll();
 };
 $('mission-play').onclick = () => startMission();
+
+// ------------------------------------------------------------------ Earth playground: change the Earth and see what could happen
+// The sliders and cards live in ui/playground.js; here they move the model. Leaving puts today's Earth back exactly.
+const playgroundParts = () => EARTH[level].parts.map((p) => ({ id: p.id, title: p.title }));
+const partIndices = (ids) => ids.map((id) => scene.parts.findIndex((p) => p.id === id)).filter((i) => i >= 0);
+function fireQuake(values) {
+  clearTimeout(quakeTimer);
+  quakeTimer = setTimeout(() => shock.fire(values['quake-magnitude'], values['quake-depth']), 300); // dragging fires once it settles
+}
+function playChange(values, id) {
+  const core = CONTROLS['outer-core-temp'], mantle = CONTROLS['mantle-temp'];
+  const play = { ...PLAY_TODAY, flowRate: rateFor(core, values['outer-core-temp']), convectRate: rateFor(mantle, values['mantle-temp']) };
+  const tinted = id === 'mantle-temp' || id === 'outer-core-temp' ? id : scene.play.heatId; // the last temperature moved sets the colour
+  if (tinted) Object.assign(play, { heatId: tinted, heatParts: partIndices(CONTROLS[tinted].parts), heat: heatFor(CONTROLS[tinted], values[tinted]) });
+  scene.play = play;
+  if (id === null || id?.startsWith('quake-')) fireQuake(values);
+}
+function playPart(id) {
+  // an earthquake is seen on the closed Earth; a layer is opened out and picked so its motion shows
+  const i = id === EARTHQUAKE ? -1 : scene.parts.findIndex((p) => p.id === id);
+  scene.setSel(i);
+  scene.explodeTarget = i < 0 ? 0 : 0.65;
+  scene.scaleTarget = i < 0 ? 1.5 : 1; // closer in for an earthquake, so the shock is easy to see
+  shock.show(i < 0);
+  if (i < 0) fireQuake(playground ? playground.values() : startValues());
+}
+function startPlayground() {
+  if (playground) return;
+  if (guide.active) guide.end();
+  hideLevelNews();
+  stopTour();
+  endMission();
+  closeLearn();
+  if (intro) endIntro();
+  if (mode === 'lesson') setMode('explore');
+  restoreParts();
+  views.select(0);
+  showPart(-1);
+  openPanel(false);
+  document.body.classList.add('playing');
+  $('playground').hidden = false;
+  playground = mountPlayground($('playground'), { parts: playgroundParts(), onChange: playChange, onPart: playPart, onClose: endPlayground });
+  $('playground').querySelector('select')?.focus();
+}
+function endPlayground() {
+  if (!playground) return;
+  playground = null;
+  clearTimeout(quakeTimer);
+  scene.play = { ...PLAY_TODAY };
+  shock.show(false);
+  scene.setSel(-1);
+  scene.explodeTarget = 0;
+  scene.scaleTarget = 1;
+  document.body.classList.remove('playing');
+  $('playground').hidden = true;
+  $('playground-play').focus();
+}
+$('playground-play').onclick = startPlayground;
 
 // ?debug in the URL adds a guided gesture test with a results table
 // dev builds only: the production build leaves the test out

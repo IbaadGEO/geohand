@@ -15,7 +15,7 @@ export function formatRef(r) {
 /** Short in-text citation: "Deuss 2014", "Song & Richards 1996", "Garnero et al. 2016". */
 export function shortRef(r) {
   const names = [...r.authors.matchAll(/([^,&]+), (?:[A-Z]\.[\s-]?)+/g)].map((m) => m[1].trim());
-  const who = names.length > 2 ? `${names[0]} et al.` : names.join(' & ');
+  const who = !names.length ? r.authors : names.length > 2 ? `${names[0]} et al.` : names.join(' & '); // an organisation has no personal names
   return `${who} ${r.year}`;
 }
 

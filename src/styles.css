@@ -37,7 +37,7 @@ body.feed #video { display: block; }
 
 /* ------------------------------------------------ shared pieces */
 /* floating sheets carry a thin band of Earth's layers along their top edge */
-#start .card, #part-card, #tour, #intro, #mission, #level-news, #legend, #stuck-menu {
+#start .card, #part-card, #tour, #intro, #mission, #level-news, #playground, #legend, #stuck-menu {
   background: var(--strata) top / 100% 3px no-repeat, var(--sheet);
   border: 1px solid var(--line); border-top: 0; border-radius: 2px;
 }
@@ -84,9 +84,34 @@ body.feed #video { display: block; }
 .order-hint { margin: -2px 0 -6px; color: var(--muted); font-size: 12px; font-family: var(--serif); font-style: italic; }
 /* the 1-2-3 route: big serif numerals hanging in the left margin, no boxes */
 .step-no { float: left; width: 26px; margin: -3px 6px 0 0; font: italic 500 26px/1 var(--serif); color: var(--accent); }
-#tour-play, #mission-play { display: block; width: 100%; padding: 2px 0 0; border: 0; background: none; text-align: left; font: 560 16px/1.2 var(--serif); color: var(--text); }
-#tour-play span, #mission-play span, .step-head span { display: block; margin-left: 32px; margin-top: 3px; font: 400 12px/1.4 var(--font); color: var(--muted); }
-#tour-play:hover, #mission-play:hover { color: var(--accent); }
+#tour-play, #mission-play, #playground-play { display: block; width: 100%; padding: 2px 0 0; border: 0; background: none; text-align: left; font: 560 16px/1.2 var(--serif); color: var(--text); }
+#tour-play span, #mission-play span, #playground-play span, .step-head span { display: block; margin-left: 32px; margin-top: 3px; font: 400 12px/1.4 var(--font); color: var(--muted); }
+#tour-play:hover, #mission-play:hover, #playground-play:hover { color: var(--accent); }
+
+/* ------------------------------------------------ Earth playground */
+#playground { position: fixed; left: 16px; top: 16px; width: 300px; max-height: calc(100vh - 32px); overflow-y: auto; z-index: 21; padding: 16px 16px 14px 18px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.45; }
+body.playing :is(#panel, #part-card, #viewbar, #stuck, #stuck-menu, #reset-earth, #level-news, #t-guide) { display: none !important; }
+.pg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pg-head b { font: 560 19px/1.2 var(--serif); color: var(--text); }
+.pg-hypo { background: rgba(232, 115, 95, 0.16); color: var(--wrong); font-weight: 600; }
+.pg-intro, .pg-real { margin: 0; color: var(--muted); font-size: 12px; }
+.pg-pick { width: 100%; }
+.pg-controls { display: flex; flex-direction: column; gap: 14px; }
+.pg-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pg-val { color: var(--accent); font-variant-numeric: tabular-nums; }
+.pg-ctl input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; margin: 4px 0 0; background: transparent; cursor: pointer; }
+.pg-ctl input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line); }
+.pg-ctl input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); }
+.pg-ctl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: var(--accent); border: 2px solid var(--sheet); }
+.pg-ctl input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--sheet); }
+.pg-ctl input[type=range]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pg-ticks { position: relative; height: 8px; margin: 0 8px 4px; }
+.pg-ticks i { position: absolute; top: 0; width: 1px; height: 6px; background: var(--muted); }
+.pg-ticks i.today { width: 3px; margin-left: -1px; height: 8px; background: var(--right); }
+.pg-card { margin-top: 8px; padding: 9px 10px; border-left: 2px solid var(--accent); background: var(--raise); }
+.pg-card b { display: block; color: var(--text); }
+.pg-card p { margin: 4px 0 6px; color: var(--soft); }
+.pg-card .where { margin: 6px 0 0; }
 .step-head { font-size: 16px; line-height: 1.2; margin: 0 0 10px; color: var(--text); }
 .mode { padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
@@ -427,6 +452,8 @@ body:not(.hands) .gest:not(.mouse-help), body:not(.hands) #t-feed, body:not(.han
   .learning-tools select, .search-in, .ask-form textarea { font-size: 16px; } /* iOS zooms into smaller inputs */
   .levels button, .tour-btns button, .lesson-head button, .btns button { min-height: 40px; }
   body:has(#tour:not([hidden])) #panel, body:has(#intro:not([hidden])) #panel, body:has(#mission:not([hidden])) #panel, body:has(#level-news:not([hidden])) #panel { display: none; }
+  #playground { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 52dvh; }
+  .pg-ctl input[type=range] { height: 40px; }
   #tour, #intro, #mission, #level-news { left: 8px; right: 8px; bottom: 8px; width: auto; transform: none; }
   #part-card { transform: none !important; left: 8px; right: 8px; top: auto; bottom: 84px; width: auto; }
   body:has(#panel.open) #part-card, body:has(#panel.open) #stuck { display: none; }

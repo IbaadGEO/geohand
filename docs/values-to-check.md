@@ -227,3 +227,16 @@ These could not be obtained, so they were removed from the app and nothing cites
 ## Findings for written answers
 
 `src/content/earth/findings.js` holds a few plain findings per reference, read by the written answers only. They were drafted from each paper's abstract. Those with `where: null` (PREM, Rudnick & Gao, McDonough & Sun, Garnero et al., Yang & Song) were drafted without the paper and need a page locator. Check each against the paper before relying on it. Papers cited only at Intermediate and Advanced have no findings yet.
+
+## Earth playground
+
+`src/content/earth/playground.js` holds the playground's "what could happen" cards. Each was written from the source as read on 2026-11-30 (abstracts for the papers, the page text for USGS). The new references have no `checked` date yet.
+
+- [ ] USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity: a 5.3 is "moderate" and a 6.3 "strong"; each whole magnitude step is about 32 times more energy; shaking depends mostly on distance from the fault; all earthquakes of the past ~110 years sum to about Mw 9.95; Northridge (M6.7) shook more than the deeper Nisqually (M6.8)
+- [ ] USGS event page: Chile 1960 is M9.5, the largest instrumentally recorded earthquake
+- [ ] USGS, Determining the Depth of an Earthquake: shallow 0–70 km, intermediate 70–300 km, deep 300–700 km
+- [ ] USGS FAQ, At what depth do earthquakes occur: cold sinking slabs break down to about 700 km, e.g. beneath Japan and Tonga; the "most intermediate earthquakes happen inside sinking plates" wording is a reading of this page and needs checking
+- [ ] Acuña et al. (1999), Abstract, p. 790: Mars's internal dynamo stopped about 4 billion years ago; crustal magnetisation remains in the ancient highlands
+- [ ] Anzellini et al. (2013), Abstract, p. 464: the inner-core boundary temperature is close to iron's melting point there (used for "cooler grows the inner core, hotter melts it back")
+- [ ] Herzberg et al. (2010), Abstract, p. 79: mantle potential temperature 1,350 °C today, up to about 1,500–1,600 °C at 2.5–3.0 Ga; komatiite parent magmas were hotter still, consistent with hot plumes
+- Left out for lack of a source: a temperature in kelvin at which the whole outer core would freeze (the slider uses named steps instead); a "plates stop if the mantle cools" card; any link between Mars losing its field and losing its atmosphere

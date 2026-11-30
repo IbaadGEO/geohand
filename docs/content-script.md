@@ -11,7 +11,7 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Layers · Waves · Evidence
 - Menu
 - Level
-- New here? Do 1, 2 and 3 in order.
+- New here? Do 1, 2 and 3 in order, then play.
 - Watch the tour
 - A short guided tour of the Earth
 - Lesson
@@ -27,6 +27,8 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Start the lesson again
 - Earthquake waves
 - How we know the outer core is liquid
+- Earth playground
+- Change the Earth and see what could happen
 - Choose a layer or boundary
 - Move this part aside
 - Learn about this part
@@ -3522,3 +3524,9 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - **seton2020**: Seton, M., Müller, R. D., Zahirovic, S., Williams, S., Wright, N. M., Cannon, J., Whittaker, J. M., Matthews, K. J., & McGirr, R. (2020). A global data set of present-day oceanic crustal age and seafloor spreading parameters. *Geochemistry, Geophysics, Geosystems*, 21(10), e2020GC009214. https://doi.org/10.1029/2020GC009214
 - **french2014**: French, S. W., & Romanowicz, B. A. (2014). Whole-mantle radially anisotropic shear velocity structure from spectral-element waveform tomography. *Geophysical Journal International*, 199(3), 1303–1327. https://doi.org/10.1093/gji/ggu334
 - **crust12013**: Laske, G., Masters, G., Ma, Z., & Pasyanos, M. (2013). Update on CRUST1.0: A 1-degree global model of Earth’s crust. *Geophysical Research Abstracts*, 15, EGU2013-2658. https://igppweb.ucsd.edu/~gabi/crust1.html
+- **acuna1999**: Acuña, M. H., Connerney, J. E. P., Ness, N. F., Lin, R. P., Mitchell, D., Carlson, C. W., McFadden, J., Anderson, K. A., Rème, H., Mazelle, C., Vignes, D., Wasilewski, P., & Cloutier, P. (1999). Global distribution of crustal magnetization discovered by the Mars Global Surveyor MAG/ER experiment. *Science*, 284(5415), 790–793. https://doi.org/10.1126/science.284.5415.790
+- **herzberg2010**: Herzberg, C., Condie, K., & Korenaga, J. (2010). Thermal history of the Earth and its petrological expression. *Earth and Planetary Science Letters*, 292(1–2), 79–88. https://doi.org/10.1016/j.epsl.2010.01.022
+- **usgsMagnitude**: United States Geological Survey (n.d.). Earthquake magnitude, energy release, and shaking intensity. *USGS Earthquake Hazards Program*. https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity
+- **usgsChile1960**: United States Geological Survey (n.d.). M 9.5 – 1960 Great Chilean Earthquake (Valdivia Earthquake). *USGS Earthquake Hazards Program*. https://earthquake.usgs.gov/earthquakes/eventpage/official19600522191120_30/executive
+- **usgsDepth**: United States Geological Survey (n.d.). Determining the depth of an earthquake. *USGS Earthquake Hazards Program*. https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake
+- **usgsDepthFaq**: United States Geological Survey (n.d.). At what depth do earthquakes occur? What is the significance of the depth?. *USGS FAQs*. https://www.usgs.gov/faqs/what-depth-do-earthquakes-occur-what-significance-depth

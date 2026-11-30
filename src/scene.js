@@ -25,6 +25,7 @@ uniform float uSel;
 uniform float uFlash;
 uniform float uIsolate;
 uniform vec2 uPull;
+uniform float uFlowT; uniform float uFrozen; uniform vec4 uHeatParts; uniform float uHeat; // Earth playground (main.js)
 varying vec3 vColor;
 varying float vA;
 vec3 rotY(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z); }
@@ -33,10 +34,11 @@ void main() {
   vec3 q = position;
   float m = uMotion > 0.5 ? aMotion : 1.0;
   if (m > 1.5 && m < 2.5) q = rotY(q, 0.05 * sin(uTime * 0.35 + aSeed * 6.283)); // creep: slow drift back and forth
-  else if (m > 3.5 && m < 4.5) q = rotY(q, uTime * (0.32 + 0.22 * sin(q.y * 7.0 + aSeed * 2.0))); // liquid: flowing swirl
+  else if (m > 3.5 && m < 4.5) q = rotY(q, uFlowT * (0.32 + 0.22 * sin(q.y * 7.0 + aSeed * 2.0))); // liquid: flowing swirl (its own clock, so the playground can speed it up or stop it)
   vec3 p = q + aDir * uExplode;
   // a faint shimmer on layers without a still-solid state; solids stay still
-  if (m < 0.5 || m > 1.5) p += 0.006 * vec3(sin(uTime * 1.3 + aSeed * 40.0), cos(uTime * 1.1 + aSeed * 31.0), sin(uTime * 0.9 + aSeed * 23.0));
+  bool frozen = uFrozen > 0.5 && m > 3.5 && m < 4.5; // a playground core cooled until it froze sits still like a solid
+  if ((m < 0.5 || m > 1.5) && !frozen) p += 0.006 * vec3(sin(uTime * 1.3 + aSeed * 40.0), cos(uTime * 1.1 + aSeed * 31.0), sin(uTime * 0.9 + aSeed * 23.0));
   p += aRand * uScatter * 4.0;
   // a newly picked part pulses: it pops a little way out of the Earth (not with reduced motion), swells and turns almost white
   float flash = abs(aPart - uSel) < 0.5 ? uFlash : 0.0;
@@ -49,6 +51,7 @@ void main() {
   // boundaries glow steadily a little brighter than the layers
   float glow = m > 4.5 ? 1.0 : 0.85;
   vColor = mix(aColor * glow, vec3(1.0), min(1.0, 0.45 * boost + 0.85 * flash));
+  if (any(lessThan(abs(uHeatParts - aPart), vec4(0.5)))) vColor = mix(vColor, uHeat > 0.0 ? vec3(1.0, 0.42, 0.12) : vec3(0.42, 0.68, 1.0), min(0.75, abs(uHeat) * 0.75));
   float visiblePart = uIsolate < 0.0 || abs(aPart - uIsolate) < 0.5 ? 1.0 : 0.0;
   // with a layer highlighted, the others fade back so it reads clearly
   float dim = uSel >= 0.0 && sel < 0.5 ? 0.3 * (1.0 - 0.8 * uFlash) : 1.0; // the rest all but vanishes at each pulse
@@ -81,7 +84,7 @@ varying vec3 vC;
 varying float vTop;
 varying vec2 vXZ;
 uniform vec4 uFlow; // radii of the mantle top, 660 km, 1,000 km and the core-mantle boundary
-uniform float uTime; uniform float uMotion; uniform float uConvect;
+uniform float uTime; uniform float uMotion; uniform float uConvect; uniform float uConvectT; uniform vec4 uHeatParts; uniform float uHeat;
 const float TAU = 6.2831853;
 float gap(float a, float b) { return abs(mod(a - b + 3.14159265, TAU) - 3.14159265); }
 float wave(float s) { return 0.7 + 0.5 * pow(0.5 + 0.5 * cos(TAU * s * 3.0), 2.0); }
@@ -107,7 +110,7 @@ void main() {
   if (uConvect > 0.5 && uProp < 0.5) {
     // mantle, schematic: cold slabs sinking (Fukao & Obayashi 2013) and hot plumes rising (French & Romanowicz 2015).
     // Brightness travels down the slabs and up the plumes; speeds are not to scale.
-    float r = length(vXZ), lon = atan(vXZ.y, vXZ.x), ft = uTime * uMotion * 0.05;
+    float r = length(vXZ), lon = atan(vXZ.y, vXZ.x), ft = uConvectT * uMotion * 0.05;
     vec2 k, sl = slab(lon, r, 0.4, uFlow.y);                        // stagnant above the 660
     k = slab(lon, r, 3.3, uFlow.y); if (k.x > sl.x) sl = k;          // stagnant above the 660
     k = slab(lon, r, 1.9, uFlow.z); if (k.x > sl.x) sl = k;          // trapped at 660-1,000 km
@@ -119,6 +122,7 @@ void main() {
     c = mix(c, vec3(1.0, 0.9, 0.55) * wave(pl.y - ft), pl.x);
     a = mix(a, 0.95, max(sl.x, pl.x));
   }
+  if (any(lessThan(abs(uHeatParts - uPart), vec4(0.5)))) c = mix(c, uHeat > 0.0 ? vec3(1.0, 0.42, 0.12) : vec3(0.42, 0.68, 1.0), min(0.75, abs(uHeat) * 0.75));
   if (abs(uPart - uSel) < 0.5) c = mix(c, vec3(1.0), 0.75 * uFlash);
   gl_FragColor = vec4(c, a * (1.0 - uScatter) * dim);
 }`;
@@ -133,6 +137,8 @@ void main() {
   gl_FragColor = vec4(vColor, a * vA);
 }`;
 
+/** Today's Earth for the playground: flow and convection at their usual pace, no tint. */
+export const PLAY_TODAY = Object.freeze({ flowRate: 1, convectRate: 1, heatParts: [], heat: 0 });
 const FLASH_S = 0.6; // one pulse; three in a row (one with reduced motion), under 2 a second
 /** Brightness 0..1 of a picked part, e seconds after it was picked. */
 export function flashAt(e, reduced = false) {
@@ -191,6 +197,9 @@ export class HoloScene {
       uMotion: { value: matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 1 },
       uFlow: { value: new THREE.Vector4() }, // set by the model (main.js)
       uProp: { value: 0 }, // 0 layers, 1..4 the property views (ui/propertyView.js)
+      // Earth playground: liquid flow and convection run on their own clocks so a rate change never jumps the pattern
+      uFlowT: { value: 0 }, uConvectT: { value: 0 }, uFrozen: { value: 0 },
+      uHeatParts: { value: new THREE.Vector4(-1, -1, -1, -1) }, uHeat: { value: 0 }, // up to 4 part indices tinted warmer (+) or cooler (-)
     };
     this.material = new THREE.ShaderMaterial({
       vertexShader: VERT,
@@ -203,6 +212,7 @@ export class HoloScene {
     });
 
     // live state
+    this.play = { ...PLAY_TODAY }; // the Earth playground's changes; today's Earth by default
     this.explode = 0;
     this.explodeTarget = 0;
     this.intensity = 1;
@@ -359,7 +369,7 @@ export class HoloScene {
     const mat = new THREE.ShaderMaterial({
       vertexShader: FACE_VERT,
       fragmentShader: FACE_FRAG,
-      uniforms: { uExplode: u.uExplode, uProp: u.uProp, uPull: u.uPull, uScatter: u.uScatter, uIsolate: u.uIsolate, uSel: u.uSel, uFlash: u.uFlash, uDir: { value: new THREE.Vector3(...inst.dir) }, uPart: { value: pi }, uPropOnly: { value: propOnly ? 1 : 0 }, uTime: u.uTime, uMotion: u.uMotion, uFlow: u.uFlow, uConvect: { value: this.motionOf(p) === 3 ? 1 : 0 } },
+      uniforms: { uExplode: u.uExplode, uProp: u.uProp, uPull: u.uPull, uScatter: u.uScatter, uIsolate: u.uIsolate, uSel: u.uSel, uFlash: u.uFlash, uDir: { value: new THREE.Vector3(...inst.dir) }, uPart: { value: pi }, uPropOnly: { value: propOnly ? 1 : 0 }, uTime: u.uTime, uMotion: u.uMotion, uFlow: u.uFlow, uConvectT: u.uConvectT, uHeatParts: u.uHeatParts, uHeat: u.uHeat, uConvect: { value: this.motionOf(p) === 3 ? 1 : 0 } },
       transparent: true,
       side: THREE.DoubleSide,
       depthWrite: true,
@@ -562,6 +572,12 @@ export class HoloScene {
 
     this.uniforms.uExplode.value = this.explode * this.intensity;
     this.uniforms.uTime.value = t;
+    const u = this.uniforms, play = this.play;
+    u.uFlowT.value += dt * play.flowRate;
+    u.uConvectT.value += dt * play.convectRate;
+    u.uFrozen.value = play.flowRate === 0 ? 1 : 0;
+    u.uHeat.value = play.heat;
+    u.uHeatParts.value.set(...[...play.heatParts, -1, -1, -1, -1].slice(0, 4));
     this.group.rotation.set(this.rot.x, this.rot.y, this.rot.z, 'YXZ');
     this.group.scale.setScalar(this.fit * this.scale);
     this.group.position.x = this.shift;

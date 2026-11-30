@@ -90,6 +90,7 @@ The **Earthquake** view (Intermediate and Advanced) calculates P- and S-wave pat
 - **Learn a layer:** A short activity begins with a question, introduces the selected structure, shows the relevant evidence and ends with a short quiz.
 - **Guided lesson:** Work from the surface towards the centre, with activities including a comparison of oceanic and continental crust.
 - **Earthquake waves:** Identify where S waves stop, locate the core–mantle boundary and use the wave paths to explain the observations.
+- **Earth playground:** Change the Earth and see what could happen. Set an earthquake's magnitude and depth and watch the shock rise to the surface, cool the outer core until it freezes, or heat the mantle. Every "what could happen" card is marked hypothetical and tied to a real example or a stated relationship with its source, such as Mars losing its magnetic field or the hotter mantle of the early Earth. Outcomes without a source are left out.
 - **Automatic tour:** Follow the Earth's layers without needing hand tracking or mouse input. The tour plays on its own screen with no questions, so there is one thing to watch; Stop tour brings the panel back.
 - **A suggested order:** The panel numbers the tour (1), the lesson (2) and the earthquake waves activity (3), so first-time users know where to start. A “More below” cue shows when the panel has more to scroll to, and the hand and mouse controls are listed under Controls.
 - **Help and feedback:** Replay a step, return to an earlier activity, ask a question or report a problem.
@@ -229,6 +230,7 @@ Copyright © 2026 Ibaad Sidik. **All rights reserved.** GeoHand's original code,
 The list below is generated from the application's source list using `npm run updates`. Scientific claims within the application include the relevant page or table references.
 
 <!-- references:start -->
+- Acuña, M.H., Connerney, J.E.P., Ness, N.F., Lin, R.P., Mitchell, D., Carlson, C.W., McFadden, J., Anderson, K.A., Rème, H., Mazelle, C., Vignes, D., Wasilewski, P. and Cloutier, P. (1999) 'Global distribution of crustal magnetization discovered by the Mars Global Surveyor MAG/ER experiment', *Science*, 284(5415), pp. 790–793. Available at: https://doi.org/10.1126/science.284.5415.790
 - Anzellini, S., Dewaele, A., Mezouar, M., Loubeyre, P. and Morard, G. (2013) 'Melting of iron at Earth's inner core boundary based on fast X-ray diffraction', *Science*, 340(6131), pp. 464–466. Available at: https://doi.org/10.1126/science.1233514
 - Christensen, N.I. and Mooney, W.D. (1995) 'Seismic velocity structure and composition of the continental crust: A global view', *Journal of Geophysical Research: Solid Earth*, 100(B6), pp. 9761–9788. Available at: https://doi.org/10.1029/95jb00259
 - Davies, J.H. and Davies, D.R. (2010) 'Earth's surface heat flux', *Solid Earth*, 1(1), pp. 5–24. Available at: https://doi.org/10.5194/se-1-5-2010
@@ -240,6 +242,7 @@ The list below is generated from the application's source list using `npm run up
 - Frost, D.J. (2008) 'The upper mantle and transition zone', *Elements*, 4(3), pp. 171–176. Available at: https://doi.org/10.2113/gselements.4.3.171
 - Fukao, Y. and Obayashi, M. (2013) 'Subducted slabs stagnant above, penetrating through, and trapped below the 660 km discontinuity', *Journal of Geophysical Research: Solid Earth*, 118(11), pp. 5920–5938. Available at: https://doi.org/10.1002/2013jb010466
 - Garnero, E.J., McNamara, A.K. and Shim, S.-H. (2016) 'Continent-sized anomalous zones with low seismic velocity at the base of Earth's mantle', *Nature Geoscience*, 9(7), pp. 481–489. Available at: https://doi.org/10.1038/ngeo2733
+- Herzberg, C., Condie, K. and Korenaga, J. (2010) 'Thermal history of the Earth and its petrological expression', *Earth and Planetary Science Letters*, 292(1–2), pp. 79–88. Available at: https://doi.org/10.1016/j.epsl.2010.01.022
 - Hirose, K., Labrosse, S. and Hernlund, J. (2013) 'Composition and state of the core', *Annual Review of Earth and Planetary Sciences*, 41, pp. 657–691. Available at: https://doi.org/10.1146/annurev-earth-050212-124007
 - Ishii, M. and Dziewoński, A.M. (2002) 'The innermost inner core of the earth: Evidence for a change in anisotropic behavior at the radius of about 300 km', *Proceedings of the National Academy of Sciences*, 99(22), pp. 14026–14030. Available at: https://doi.org/10.1073/pnas.172508499
 - Katsura, T. (2022) 'A revised adiabatic temperature profile for the mantle', *Journal of Geophysical Research: Solid Earth*, 127(2), e2021JB023562. Available at: https://doi.org/10.1029/2021JB023562
@@ -253,6 +256,10 @@ The list below is generated from the application's source list using `npm run up
 - Rudnick, R.L. and Gao, S. (2003) 'Composition of the continental crust', *Treatise on Geochemistry*, 3, pp. 1–64. Available at: https://doi.org/10.1016/b0-08-043751-6/03016-4
 - Seton, M., Müller, R.D., Zahirovic, S., Williams, S., Wright, N.M., Cannon, J., Whittaker, J.M., Matthews, K.J. and McGirr, R. (2020) 'A global data set of present-day oceanic crustal age and seafloor spreading parameters', *Geochemistry, Geophysics, Geosystems*, 21(10), e2020GC009214. Available at: https://doi.org/10.1029/2020GC009214
 - Song, X. and Richards, P.G. (1996) 'Seismological evidence for differential rotation of the Earth's inner core', *Nature*, 382(6588), pp. 221–224. Available at: https://doi.org/10.1038/382221a0
+- United States Geological Survey (n.d.) 'At what depth do earthquakes occur? What is the significance of the depth?', *USGS FAQs*. Available at: https://www.usgs.gov/faqs/what-depth-do-earthquakes-occur-what-significance-depth
+- United States Geological Survey (n.d.) 'Determining the depth of an earthquake', *USGS Earthquake Hazards Program*. Available at: https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake
+- United States Geological Survey (n.d.) 'Earthquake magnitude, energy release, and shaking intensity', *USGS Earthquake Hazards Program*. Available at: https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity
+- United States Geological Survey (n.d.) 'M 9.5 – 1960 Great Chilean Earthquake (Valdivia Earthquake)', *USGS Earthquake Hazards Program*. Available at: https://earthquake.usgs.gov/earthquakes/eventpage/official19600522191120_30/executive
 - White, R.S., McKenzie, D. and O'Nions, R.K. (1992) 'Oceanic crustal thickness from seismic measurements and rare earth element inversions', *Journal of Geophysical Research: Solid Earth*, 97(B13), pp. 19683–19715. Available at: https://doi.org/10.1029/92jb01749
 - Yang, Y. and Song, X. (2023) 'Multidecadal variation of the Earth's inner-core rotation', *Nature Geoscience*, 16(2), pp. 182–187. Available at: https://doi.org/10.1038/s41561-022-01112-z
 <!-- references:end -->
