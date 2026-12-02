@@ -47,12 +47,47 @@ vec3 convectZone(vec3 q) {
   }
   return vec3(0.0);
 }
+// Plates: a dot's patch is the nearest of seven fixed plate centres. Returns (patch index, angle to the patch edge in rad).
+const vec3 PC0 = vec3(0.0, 1.0, 0.0), PC1 = vec3(0.0, -1.0, 0.0), PC2 = vec3(0.94, 0.33, 0.0), PC3 = vec3(-0.47, 0.33, 0.82), PC4 = vec3(-0.47, 0.33, -0.82), PC5 = vec3(0.47, -0.33, 0.82), PC6 = vec3(0.47, -0.33, -0.82);
+vec3 plateC(int i) { return i == 0 ? PC0 : i == 1 ? PC1 : i == 2 ? PC2 : i == 3 ? PC3 : i == 4 ? PC4 : i == 5 ? PC5 : PC6; }
+vec2 plateOf(vec3 n) {
+  float best = -2.0, next = -2.0, idx = 0.0;
+  for (int i = 0; i < 7; i++) {
+    float d = dot(n, normalize(plateC(i)));
+    if (d > best) { next = best; best = d; idx = float(i); } else if (d > next) next = d;
+  }
+  return vec2(idx, 0.5 * (acos(clamp(next, -1.0, 1.0)) - acos(clamp(best, -1.0, 1.0))));
+}
+// rotate v about the unit axis k by angle a (Rodrigues)
+vec3 rotAxis(vec3 v, vec3 k, float a) { float c = cos(a), s = sin(a); return v * c + cross(k, v) * s + k * dot(k, v) * (1.0 - c); }
 void main() {
   // motion shows physical state (src/content/earth/states.js); speeds are schematic, not to scale
   vec3 q = position;
   float m = uMotion > 0.5 ? aMotion : 1.0;
   if (m > 1.5 && m < 2.5) q = rotY(q, 0.05 * sin(uTime * 0.35 + aSeed * 6.283)); // creep: slow drift back and forth
   else if (m > 3.5 && m < 4.5) q = rotY(q, uFlowT * (0.32 + 0.22 * sin(q.y * 7.0 + aSeed * 2.0))); // liquid: flowing swirl (its own clock, so the playground can speed it up or stop it)
+  // growing solid: dots stay put; they twinkle, and a bright band at the edge creeps outward and fades (liquid freezing on)
+  float lit = 1.0, band = 0.0;
+  if (m > 5.5 && m < 6.5) {
+    float f = fract(uTime * 0.1), rb = aShell.y * (0.75 + 0.25 * f);
+    band = (1.0 - f) * smoothstep(0.07 * aShell.y, 0.0, abs(length(q) - rb));
+    lit = 0.6 + 0.25 * sin(uTime * 2.3 + aSeed * 60.0) + 1.6 * band;
+  }
+  // plates: each patch turns to and fro about its own centre at its own rate, so neighbours drift and grind; the cracks show dark
+  if (m > 6.5 && m < 7.5) {
+    vec2 pl = plateOf(normalize(position));
+    q = rotAxis(q, normalize(plateC(int(pl.x))), 0.3 * sin(uTime * (0.25 + 0.09 * pl.x) + pl.x * 1.7));
+    vec2 now = plateOf(normalize(q)); // a dot that has slid over its neighbour's patch dims too, so the cracks stay sharp
+    lit = (0.55 + 0.13 * mod(pl.x * 3.0, 5.0)) * (now.x == pl.x ? mix(0.1, 1.0, smoothstep(0.02, 0.05, now.y)) : 0.1); // each patch its own shade, so the mosaic shows without colour
+  }
+  // skin: a thin shell pushed out by a smooth pattern, high bright continents and low dim ocean floor, drifting very slowly
+  if (m > 7.5 && m < 8.5) {
+    vec3 n = rotY(normalize(q), uTime * 0.03);
+    float h = sin(dot(n, vec3(2.3, 1.1, 1.7)) * 1.6) + 0.7 * sin(dot(n, vec3(-1.4, 2.6, 0.9)) * 2.1 + 1.0);
+    float land = smoothstep(0.35, 0.75, h);
+    q *= 1.0 + land * (0.035 + 0.015 * sin(uTime * 0.4));
+    lit = mix(0.45, 1.25, land);
+  }
   // playground: a thicker or thinner crust keeps its base and moves its top, so the change shows from outside
   if (abs(aPart - uThickPart) < 0.5) { float r = length(q); q *= (aShell.x + (r - aShell.x) * uThick) / max(r, 1e-4); }
   vec3 zone = m > 2.5 && m < 3.5 ? convectZone(q) : vec3(0.0);
@@ -76,10 +111,10 @@ void main() {
   float hi = abs(aPart - uHi) < 0.5 ? 1.0 : 0.0;
   float sel = abs(aPart - uSel) < 0.5 ? 1.0 : 0.0;
   float boost = max(hi, sel);
-  gl_PointSize = uSize * uPR * (0.8 + 0.5 * fract(aSeed * 7.13)) * (1.0 + 0.7 * boost + 1.3 * flash) * (zone.x != 0.0 ? 1.4 : 1.0) * (${CAM_Z.toFixed(1)} / -mv.z);
+  gl_PointSize = uSize * uPR * (0.8 + 0.5 * fract(aSeed * 7.13)) * (1.0 + 0.7 * boost + 1.3 * flash) * (zone.x != 0.0 ? 1.4 : 1.0) * (1.0 + 1.5 * band) * (${CAM_Z.toFixed(1)} / -mv.z);
   // boundaries glow a little brighter than the layers, with a bright band sweeping round them like a seismic wave crossing
   float sweep = pow(0.5 + 0.5 * cos(atan(q.z, q.x) - uTime * 0.6), 12.0);
-  float glow = m > 4.5 ? 1.0 + 0.6 * sweep : 0.85;
+  float glow = (m > 4.5 && m < 5.5 ? 1.0 + 0.6 * sweep : 0.85) * lit;
   vec3 base = zone.x < 0.0 ? mix(aColor, vec3(0.42, 0.66, 1.0), 0.85) : zone.x > 0.0 ? mix(aColor, vec3(1.0, 0.9, 0.55), 0.85) : aColor; // slabs blue, plumes pale, as on the cut face
   vColor = mix(base * glow, vec3(1.0), min(1.0, 0.45 * boost + 0.85 * flash));
   if (any(lessThan(abs(uHeatParts - aPart), vec4(0.5)))) vColor = mix(vColor, uHeat > 0.0 ? vec3(1.0, 0.42, 0.12) : vec3(0.42, 0.68, 1.0), min(0.75, abs(uHeat) * 0.75));

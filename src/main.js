@@ -10,7 +10,7 @@ import { buildTour } from './tour.js';
 import { showOrderActivity } from './ui/orderActivity.js';
 import { loopFor, LOOPS } from './content/earth/learn.js';
 import { runLoop, loadProgress } from './ui/learnLoop.js';
-import { stateOf } from './content/earth/states.js';
+import { motionOf } from './content/earth/states.js';
 import { faceColors, mountViewSwitch, VIEWS } from './ui/propertyView.js';
 import { buildQuake } from './ui/quakeView.js';
 import { buildShock } from './ui/shockView.js';
@@ -88,7 +88,7 @@ let playground = null; // the open Earth playground's controls, or null (declare
 let quakeTimer = 0;
 const overlays = {}; // data views drawn as dots, by view id
 try {
-  scene = new HoloScene($('scene'), MODELS, level, (p) => stateOf(p.id, p.kind)?.motion || 0, faceColors);
+  scene = new HoloScene($('scene'), MODELS, level, (p) => motionOf(p.id, p.kind), faceColors);
   scene.uniforms.uFlow.value.set(KM(220), KM(660), KM(1000), KM(2891));
   eyepiece = mountEyepiece(scene);
   quake = buildQuake(scene.uniforms);
