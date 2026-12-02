@@ -527,6 +527,10 @@ export class HoloScene {
   clearPartXf() {
     this.xfTarget.forEach((_, i) => this.setPartXf(i, {}));
   }
+  /** Jumps part i (or every part) straight to its target transform, for reduced motion. */
+  snapPartXf(i) {
+    for (const k of i == null ? this.xf.keys() : [i]) this.xf[k] = { ...this.xfTarget[k] };
+  }
   get partXfActive() {
     return this.xfTarget.some((t) => t.x || t.y || t.z || t.s !== 1);
   }

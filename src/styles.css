@@ -300,6 +300,35 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .learn-feedback .no { color: var(--wrong); font-weight: 700; }
 .learn-feedback .where { color: var(--muted); font-size: 10.5px; }
 .learn-row { display: flex; gap: 6px; margin-top: 4px; }
+.learn-next { display: block; margin-top: 8px; min-height: 36px; padding: 8px 18px; border: 0; border-radius: 0; clip-path: var(--cut); background: var(--tint); color: #fff; font: 700 13px var(--font); }
+.learn-next:not(:disabled):hover { background: var(--tint-hi); }
+.learn-next:disabled { opacity: 0.5; cursor: default; }
+.learn-sub { color: var(--muted); font-size: 11.5px; }
+
+/* match, build and memory: cards and part buttons in the panel, pins and the centre slot over the Earth */
+.match-cards, .match-parts, .build-parts { display: flex; flex-wrap: wrap; gap: 5px; }
+.build-parts { flex-direction: column; }
+.match-card, .match-parts button, .build-parts button { text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: 0; background: var(--n1); color: var(--soft); font-size: 12.5px; line-height: 1.35; transition: border-color 0.15s; }
+.match-card { flex: 1 1 100%; clip-path: var(--cut); touch-action: none; cursor: grab; }
+.match-card:not(:disabled):hover, .match-parts button:not(:disabled):hover, .build-parts button:not(:disabled):hover { border-color: var(--blue); }
+.match-card[aria-pressed="true"] { border-color: var(--blue); background: rgba(74, 134, 232, 0.16); color: var(--text); }
+.match-parts button.right { border-color: var(--right); background: rgba(79, 176, 122, 0.16); }
+.match-parts button.wrong { border-color: var(--wrong); background: rgba(226, 86, 60, 0.16); }
+.match-parts button:disabled, .build-parts button:disabled { cursor: default; }
+.build-parts button:disabled { opacity: 0.5; }
+.learn-pins { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.learn-pins span { position: absolute; left: 0; top: 0; translate: -50% -50%; min-width: 24px; height: 24px; padding: 0 7px; display: grid; place-items: center; border: 1px solid var(--blue); background: var(--n0); color: var(--text); font: 700 12.5px var(--font); white-space: nowrap; }
+.learn-pins span.right { border-color: var(--right); }
+.learn-pins span.wrong { border-color: var(--wrong); }
+.build-slot { position: fixed; z-index: 4; padding: 0; border-radius: 50%; border: 2px dashed var(--n8); background: rgba(74, 134, 232, 0.06); transition: border-color 0.15s; }
+.build-slot:hover { border-color: var(--blue); }
+.memory-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.memory-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.memory-n { min-width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--blue); font-weight: 700; font-size: 12.5px; }
+.memory-list select { flex: 1; min-width: 0; padding: 7px 8px; border: 1px solid var(--line); border-radius: 0; background: var(--n1); color: var(--text); font: 12.5px var(--font); }
+.memory-list li.right select { border-color: var(--right); }
+.memory-list li.wrong select { border-color: var(--wrong); }
+.memory-fix { flex-basis: 100%; padding-left: 32px; color: var(--muted); font-size: 12px; }
 .learn .primary, .learn .ghost { padding: 7px 16px; }
 .learn-score { font-weight: 700; color: var(--text); }
 .learn-evidence { margin: 8px 0 10px 16px; font-size: 12.5px; display: flex; flex-direction: column; gap: 4px; }
@@ -528,6 +557,10 @@ body:not(.hands) .gest:not(.mouse-help), body:not(.hands) #t-feed, body:not(.han
   .levels button, .tour-btns button, .lesson-head button, .btns button { min-height: 40px; }
   body:has(#tour:not([hidden])) #panel, body:has(#intro:not([hidden])) #panel, body:has(#mission:not([hidden])) #panel, body:has(#level-news:not([hidden])) #panel { display: none; }
   #playground { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 52dvh; }
+  .match-cards { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; } /* one swipeable row keeps the sheet short */
+  .match-card { flex: 0 0 78%; scroll-snap-align: start; font-size: 12px; touch-action: pan-x; } /* swipe sideways to scroll, drag up onto the Earth */
+  .match-parts button, .build-parts button, .learn-next { min-height: 40px; }
+  .memory-list select { font-size: 16px; } /* iOS zooms into smaller inputs */
   .pg-ctl input[type=range] { height: 40px; }
   #tour, #intro, #mission, #level-news { left: 8px; right: 8px; bottom: 8px; width: auto; transform: none; }
   #part-card { transform: none !important; left: 8px; right: 8px; top: auto; bottom: 84px; width: auto; }
