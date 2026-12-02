@@ -144,9 +144,12 @@
   <section id="intro" aria-label="Getting started" aria-live="polite" hidden>
     <div class="tour-head"><b id="intro-title"></b><span id="intro-count"></span></div>
     <p id="intro-text"></p>
+    <p id="intro-see" hidden></p>
     <div class="tour-bar" id="intro-progress"><i id="intro-bar"></i></div>
     <div class="tour-btns">
       <button type="button" id="intro-pull" hidden>Pull it apart</button>
+      <button type="button" id="intro-learn" hidden>Start learning</button>
+      <button type="button" id="intro-explore" hidden>Explore freely</button>
       <button type="button" id="intro-skip">Skip the intro</button>
     </div>
   </section>
@@ -189,6 +192,7 @@
       <button type="button" id="btn-place" class="link">Not sure which level? Take a 3-question quiz</button>
       <div id="place" hidden></div>
       <div class="start-ways"><button id="btn-cam" class="primary">Use your hands<small>needs a camera</small></button><button id="btn-mouse" class="ghost">Use the mouse</button></div>
+      <label id="practice-skip" class="start-check" hidden><input type="checkbox" id="practice-skip-box"><span>Skip the hand practice<small>You have done it before. Untick it to practise every hand move again.</small></span></label>
       <button id="btn-tour" class="ghost">Watch the tour<small>a short guided tour</small></button>
       <small>Click a layer to select it, or drag it out. Drag the background to turn the Earth. Scroll to zoom. Press R to reset.</small>
       <p class="credit">Made by Ibaad Sidik. Hand tracking built on <a href="https://github.com/tubakhxn/HoloHand-Gesture-Agent-3D" target="_blank" rel="noopener">HoloHand</a>.</p>

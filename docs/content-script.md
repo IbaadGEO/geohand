@@ -79,6 +79,8 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Stop tour
 - Getting started
 - Pull it apart
+- Start learning
+- Explore freely
 - Skip the intro
 - Close
 - What changed
@@ -91,6 +93,8 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Use your hands
 - needs a camera
 - Use the mouse
+- Skip the hand practice
+- You have done it before. Untick it to practise every hand move again.
 - a short guided tour
 - Click a layer to select it, or drag it out. Drag the background to turn the Earth. Scroll to zoom. Press R to reset.
 - Made by Ibaad Sidik. Hand tracking built on
@@ -327,6 +331,15 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Press Pull it apart, or the space bar. Each layer is named as it comes away.
 - Point at any part and hold still until the ring fills.
 - Click any part to see what it is about.
+- Skip the intro
+- Skip the practice
+- ${practice.progress * 100}%
+- Starting hand tracking…
+- ${practice.index + 1} of ${PRACTICE.length}
+- ✓ ${s.title}
+- ${s.icon} ${s.title}
+- You know every move
+- Explore the Earth freely, or start learning. Every move is listed under Controls in the side panel.
 - ${intro.turned * 100}%
 - ${intro.index + 1} of 3
 - Lift your hand higher. It is too low for the camera.
@@ -438,6 +451,35 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Your question
 - Your question is sent with the level and the part you have selected. Camera data is never sent, and no IP address is stored. Answered questions may appear anonymously in the README.
 - Sent with your report: the level, mouse or hands, the view, what was running, your browser and screen size. No camera images, screenshots or IP address.
+
+### src/ui/handPractice.js
+
+- Show your hand
+- Hold one hand up in front of the camera with your fingers open.
+- GeoHand can see your hand.
+- Turn the Earth
+- Keep your hand open and move it slowly. The Earth turns with it.
+- You turned the Earth.
+- Make a peace sign and hold it still until the ring fills.
+- That picked the next layer. Use it to step through layers and lessons.
+- Open the Earth
+- Raise both open hands close together, then pull them apart.
+- The Earth is open, so you can see every layer.
+- Point one finger at any layer and hold still until the ring fills.
+- You picked a part. Pointing and holding also presses buttons.
+- Make two fists and move them apart to zoom in, or together to zoom out.
+- You zoomed in on the Earth.
+- Put it back together
+- Point at the Put Earth back together button and hold.
+- The Earth is back together.
+- an open hand
+- a peace sign
+- a pointing finger
+- two open hands
+- No hand in view yet
+- GeoHand sees ${SHAPES[key]}
+- GeoHand sees two hands
+- GeoHand sees your hand
 
 ## Beginner
 

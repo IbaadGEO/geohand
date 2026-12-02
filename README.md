@@ -2,232 +2,262 @@
 
 # GeoHand
 
-**An interactive 3D model for exploring Earth's interior using hand gestures, seismic evidence and guided lessons.**
+**Explore the inside of the Earth in 3D with your hands, a mouse or touch, and learn how we know what is down there.**
 
 Developed by **[Ibaad Sidik](https://github.com/IbaadGEO)**. Hand tracking is based on **[HoloHand](https://github.com/tubakhxn/HoloHand-Gesture-Agent-3D)** by Tuba Khan.
 
-[![Live demo](https://img.shields.io/badge/live_demo-geohand--theta.vercel.app-1971c2?style=flat-square)](https://geohand-theta.vercel.app) [![Privacy: camera stays on your device](https://img.shields.io/badge/privacy-camera_stays_on_device-2f9e44?style=flat-square)](#camera-privacy-and-security) ![Tests: 202 passing](https://img.shields.io/badge/tests-202_passing-2f9e44?style=flat-square) [![Sources: 26, Harvard](https://img.shields.io/badge/sources-26_peer--reviewed,_Harvard-2f9e44?style=flat-square)](#references) ![Three.js 0.170](https://img.shields.io/badge/Three.js-0.170-049ef4?style=flat-square) ![MediaPipe 0.10.14](https://img.shields.io/badge/MediaPipe-0.10.14-0097a7?style=flat-square) ![Vite 5.4](https://img.shields.io/badge/Vite-5.4-646cff?style=flat-square) [![Licence: all rights reserved](https://img.shields.io/badge/licence-all_rights_reserved-868e96?style=flat-square)](LICENSE)
+[![Live demo](https://img.shields.io/badge/live_demo-geohand--theta.vercel.app-1971c2?style=flat-square)](https://geohand-theta.vercel.app) [![Privacy: camera stays on your device](https://img.shields.io/badge/privacy-camera_stays_on_device-2f9e44?style=flat-square)](#camera-privacy-and-security) ![Tests: 297 passing](https://img.shields.io/badge/tests-297_passing-2f9e44?style=flat-square) [![Sources: 34, Harvard](https://img.shields.io/badge/sources-34,_Harvard-2f9e44?style=flat-square)](#references) ![Three.js 0.170](https://img.shields.io/badge/Three.js-0.170-049ef4?style=flat-square) ![MediaPipe 0.10.14](https://img.shields.io/badge/MediaPipe-0.10.14-0097a7?style=flat-square) ![Vite 8](https://img.shields.io/badge/Vite-8-646cff?style=flat-square) [![Licence: all rights reserved](https://img.shields.io/badge/licence-all_rights_reserved-868e96?style=flat-square)](LICENSE)
 
 <a href="https://geohand-theta.vercel.app"><img src="docs/media/hero.webp" width="820" alt="The Earth opened into separate layers, with the core–mantle boundary selected and the Earthquake view showing P- and S-wave paths"></a>
 
-<sub>Demonstration of the 3D model, layer selection and Earthquake view. Recorded using mouse controls in Chromium. The same interactions can be carried out using a webcam and hand gestures. <a href="https://geohand-theta.vercel.app">Try GeoHand here</a> in Chrome, Edge or Firefox on a computer, or on a phone.</sub>
+<sub><a href="https://geohand-theta.vercel.app">Open GeoHand</a> in Chrome, Edge or Firefox on a computer, or on a phone. Nothing to install.</sub>
 
 </div>
 
-## About the project
+## Contents
 
-GeoHand is a personal project combining my interests in geoscience, programming and interactive learning. I developed it to explore how a 3D application could make the structure of the Earth easier to understand, particularly the relationship between what we model and the scientific evidence behind it.
+- [What GeoHand is](#what-geohand-is)
+- [Start in a minute](#start-in-a-minute)
+- [Learning with your hands](#learning-with-your-hands)
+- [Controls](#controls)
+- [Levels](#levels)
+- [What you can do](#what-you-can-do)
+- [Scientific basis and limitations](#scientific-basis-and-limitations)
+- [How it works](#how-it-works)
+- [Testing](#testing)
+- [Camera privacy and security](#camera-privacy-and-security)
+- [Run it locally](#run-it-locally)
+- [Credits](#credits) · [Licence](#licence) · [References](#references) · [Live updates](#live-updates)
 
-We cannot directly observe most of the Earth's interior. Much of what we know comes from seismic waves and other indirect measurements, which can be difficult to interpret from a static diagram. GeoHand allows users to rotate and separate the Earth's layers, select individual regions and examine their composition, physical behaviour and supporting evidence. Scientific explanations include citations to the relevant papers, pages or tables.
+## What GeoHand is
 
-The project began as an Earth's Interior model in my [HoloHand fork](https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D), based on Tuba Khan's original gesture-control project. I developed it further into a standalone educational application with different learning levels, guided activities, an earthquake waves activity and supporting references.
+Nobody has seen the inside of the Earth. Almost everything we know about it comes from earthquake waves and other indirect measurements, and a flat textbook diagram hides how that evidence fits together.
 
-This is an independent learning project, not a commissioned scientific study. Future models will be informed by feedback and testing with learners.
+GeoHand is a 3D Earth you can turn, pull apart and look inside. Pick any layer or boundary to see how deep it is, what it is made of, how it behaves and what evidence tells us so. At the higher levels every claim links to the paper, page or table it comes from.
 
-**Live application:** https://geohand-theta.vercel.app
+It started as an Earth's Interior model in my [HoloHand fork](https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D), built on Tuba Khan's gesture-control project, and grew into a standalone learning app with four levels, guided lessons, an earthquake waves activity and a list of sources. It is an independent learning project, not a commissioned study. Feedback from learners shapes what comes next.
 
-## Explore and learn
+## Start in a minute
 
-### Choose a level
+1. Open **[geohand-theta.vercel.app](https://geohand-theta.vercel.app)**.
+2. Pick a level, or take the three-question quiz if you are not sure.
+3. Choose how to control it.
+   - **Use your hands** turns on the camera. GeoHand then teaches you every hand move, one at a time (see below).
+   - **Use the mouse** (or **Use touch** on a phone) skips the camera completely.
+   - **Watch the tour** plays a short guided tour on its own.
+4. A short walkthrough points at each control and says what it does. Then try it yourself.
 
-<img src="docs/media/levels.webp" width="820" alt="Switching from Normal to Intermediate to Advanced: the opened Earth gains layers and boundaries, the view bar gains views, and a part only that level has is picked each time: the outer core, the mantle transition zone, then post-perovskite">
+The camera is optional. Every lesson and activity works with a mouse, keyboard or touch.
 
-<sub>Normal, then Intermediate, then Advanced. Each level adds layers, boundaries and views; the part picked each time (outer core, mantle transition zone, post-perovskite) appears from that level on.</sub>
+## Learning with your hands
 
-The content is organised into four levels. Each adds detail to the model and explanations, rather than requiring users to start with the most technical material.
+<img src="docs/media/hands.webp" width="820" alt="Hand tracking in use: two open hands pull the Earth apart, pointing picks the Moho and the core–mantle boundary, two fists zoom in, and pointing at Put Earth back together closes it, with the hand skeletons drawn over the model">
 
-| Level | Focus | Parts | Questions |
-|---|---|---:|---:|
-| **Beginner** | For someone new to the topic: the five main parts, with simple questions | 5 | 9 |
-| **Normal** | The main layers and boundaries, explained in accessible language | 8 | 53 |
-| **Intermediate** | Additional structures, measurements and supporting evidence | 16 | 98 |
-| **Advanced** | More detailed seismic models, interpretations and unresolved questions | 21 | 125 |
+<sub>Recorded with a webcam in Chrome, with the camera background turned off so only the tracked hand points show.</sub>
+
+### The hand practice
+
+The first time you choose **Use your hands**, GeoHand walks you through every hand move before you start learning. Each move gets its own card, and the card only moves on once GeoHand has seen you do it correctly.
+
+| Step | Move | GeoHand checks that |
+|---:|---|---|
+| 1 | Show your hand | a hand stays in view |
+| 2 | Open hand, move it | you turned the Earth with an open hand |
+| 3 | Peace sign, hold still | the ring filled and the next layer was picked |
+| 4 | Two open hands, pull apart | both hands were seen and the Earth opened |
+| 5 | Point at a layer and hold | a part was picked by pointing |
+| 6 | Two fists, apart or together | the zoom changed |
+| 7 | Point at **Put Earth back together** | the model was reset |
+
+While you practise, a line under each card says what the camera sees right now, such as "GeoHand sees a peace sign". It turns green when your hand is in the shape the move needs, so you know straight away whether it is being read correctly. When a move works the card turns green and says what that move is for. After the last move you choose **Start learning** or **Explore freely**.
+
+### Skipping it next time
+
+Once you have finished or skipped the practice, the start screen shows a **Skip the hand practice** box under the camera button. It is ticked for you, so reloading the page takes you straight in. Untick it to practise again, and GeoHand remembers your choice. You can also replay it any time from **Stuck?**, then **Replay the intro**.
+
+### Tips for good tracking
+
+- Keep your hand well inside the camera view. A hand near the bottom edge (for example, still on the mouse) is easy to lose, and GeoHand will ask you to lift it.
+- Hold shapes still. Commands only fire once the ring fills, so ordinary movement does not set them off.
+- The **Controls** section in the side panel lists every move, and the matching row lights up while you make it.
+
+## Controls
+
+| Action | Mouse and keyboard | Touch | Hands |
+|---|---|---|---|
+| Turn the Earth | Drag the background | Drag | Open hand and move |
+| Open the Earth | **Pull it apart**, or space bar | **Pull it apart** | Pull two open hands apart, or point at the Earth and hold |
+| Close it and reset | Press R, or double-click | The reset button, top right | Point at **Put Earth back together** |
+| Pick a layer or press a button | Click | Tap | Point and hold until the ring fills |
+| Zoom | Scroll | Not yet on touch | Move two fists apart or together |
+| Next layer, or next lesson step | Arrow keys | **Next** in the lesson | Hold a peace sign still |
+
+## Levels
+
+<img src="docs/media/levels.webp" width="820" alt="Switching from Normal to Intermediate to Advanced: the opened Earth gains layers and boundaries and the view bar gains views">
+
+Four levels, each adding detail instead of starting everyone at the most technical material. You can switch at any time, and a short card then lists what changed.
+
+| Level | For | Parts | Questions | Lesson |
+|---|---|---:|---:|---|
+| **Beginner** | Someone new to the topic | 5 | 9 | Hands-on tasks: guess, match, build the Earth, earthquake waves, explain, remember |
+| **Normal** | The main layers in plain language | 8 | 53 | The same tasks with more layers, plus finding where crust meets mantle |
+| **Intermediate** | More structures, measurements and sources | 16 | 98 | 8 stops from the surface down, plus the Earthquake waves activity |
+| **Advanced** | Detailed seismic models and open questions | 21 | 125 | 11 stops from the surface down, plus the Earthquake waves activity |
+
+Beginner and Normal keep the screen simple: one view, no citations, and terms such as PREM, pyrolite and S waves explained in everyday words. Intermediate and Advanced show the sources behind each claim.
 
 <table>
 <tr>
-<td width="330"><img src="docs/media/finder.webp" width="320" alt="The level finder answering three questions: which layer is liquid, how deep the core starts and whether the inner core turns with the planet, each followed by its explanation and source, ending with Suggested: Advanced"></td>
+<td width="330"><img src="docs/media/finder.webp" width="320" alt="The level finder asking three questions and suggesting a level"></td>
 <td>
 
-**Not sure which level?**
-
-Users can choose a level directly or answer three short questions about the outer core, the depth of the core and inner-core rotation. The app suggests Beginner for 0 correct answers, Normal for 1, Intermediate for 2 and Advanced for 3. Each answer includes an explanation and source. The selected level can be changed at any time, and a short card then lists what changed: new parts, new views, and whether sources show. The answers are not stored or sent.
+**Not sure which level?** Three short questions about the outer core, the depth of the core and inner-core rotation suggest a level: Beginner for no correct answers, then Normal, Intermediate and Advanced for one, two or three. Each answer comes with an explanation and a source. Answers are not stored or sent.
 
 </td>
 </tr>
 </table>
 
-### Explore the Earth's structure
+## What you can do
 
-<img src="docs/media/explore.webp" width="820" alt="The Earth pulled apart and turned, then the upper mantle, the 660 km discontinuity and the outer core picked in turn, each with its cited description and a card of next steps, before the outer core is moved aside on its own">
+### Take the Earth apart
 
-The model can be pulled apart to show individual layers and boundaries. Selecting a part opens a description of its depth, composition, physical properties and the evidence used to study it. From there, users can start a short lesson, continue the guided walkthrough or switch to a relevant visualisation.
+<img src="docs/media/explore.webp" width="820" alt="The Earth pulled apart and turned, then layers and boundaries picked in turn, each with its description">
 
-Technical terms such as PREM, pyrolite and S waves are explained in simpler language at Beginner and Normal level, while the higher levels retain more of the underlying scientific detail.
+Pull the Earth apart to see each layer and boundary. Pick one to read its depth, composition, behaviour and evidence, then study it with a short set of questions, or start the lesson from there.
 
-### Compare different representations
+### See it in different ways
 
-<img src="docs/media/views.webp" width="760" alt="The same cut-away Earth recoloured view by view while it turns: composition, behaviour, density, S-wave speed, temperature, crust thickness, lithosphere depth and SEMUCB-WM1 tomography, each with its cited key">
+<img src="docs/media/views.webp" width="760" alt="The same cut-away Earth recoloured view by view: composition, behaviour, density, S-wave speed, temperature, crust thickness, lithosphere depth and tomography">
 
-The same cross-section can be viewed by **composition**, **physical behaviour**, **density** and **S-wave speed**. These views use published Earth models to illustrate why geological and seismic boundaries do not always describe the same thing. Beginner and Normal show the Layers view only, without citations, to keep the screen simple; their guided activities still show the other views where they explain a point.
+At Intermediate and Advanced, the cut-away can be coloured by **composition**, **behaviour**, **density** and **S-wave speed**, which shows why chemical and physical boundaries are not always the same thing. Further views use published data:
 
-The **Earthquake** view (Intermediate and Advanced) calculates P- and S-wave paths from PREM wave speeds and illustrates the resulting shadow zones. The paths are computed in the browser rather than manually drawn. Intermediate and Advanced levels also include crustal thickness from **CRUST1.0**, mantle temperature from **Katsura (2022)** and lithosphere depth derived from seafloor age using **Seton et al. (2020)** and **Fischer et al. (2010)**. Advanced adds a tomography section from **SEMUCB-WM1** (French and Romanowicz, 2014; EarthScope EMC, doi:10.17611/dp/emc.2023.semucbwm1.1), displayed with the authors' permission.
+- **Earthquake**: P- and S-wave paths calculated in the browser from PREM wave speeds, with the shadow zones they leave.
+- **Crust thickness** from CRUST1.0.
+- **Temperature** from Katsura (2022) and Anzellini et al. (2013).
+- **Lithosphere depth** under the oceans, from seafloor age (Seton et al., 2020; Fischer et al., 2010).
+- **Tomography** (Advanced) from SEMUCB-WM1 (French and Romanowicz, 2014), shown with the authors' permission.
 
-<img src="docs/media/quake.webp" width="700" alt="The Earthquake view playing: P and S waves spread from an earthquake at the top, the P waves bend as they cross the liquid outer core, the S waves stop at its top, and the shadow zones appear on the far side">
+<img src="docs/media/quake.webp" width="700" alt="The Earthquake view: P waves bend through the liquid outer core, S waves stop at its top, and shadow zones appear">
 
-<sub>The Earthquake view at double speed. Every path is calculated in the browser from PREM wave speeds.</sub>
+### Lessons and activities
 
-### Guided lessons and activities
+<img src="docs/media/mission.webp" width="820" alt="The Earthquake waves activity: predicting where S waves stop, opening the Earth, finding the core–mantle boundary and explaining the result">
 
-<img src="docs/media/mission.webp" width="820" alt="The Earthquake waves activity: predicting that the outer core stops S waves, opening the Earth, finding the core–mantle boundary, watching the waves and explaining what they show">
-
-<table>
-<tr>
-<td width="50%"><img src="docs/media/drillin.webp" alt="Study this part for the outer core: a check question, where the layer sits, how it works, a task on the model, the evidence and a short test"><br><b>Learn a layer.</b> A check question, where it sits, how it works, a task on the model, the evidence and a short test.</td>
-<td width="50%"><img src="docs/media/lesson.webp" alt="The Normal lesson stepping from the crust down towards the core, the model turning and opening to each stop"><br><b>Guided lesson.</b> One stop at a time from the surface to the centre, with the model moving to each layer.</td>
-</tr>
-</table>
-
-- **Learn a layer:** A short activity begins with a question, introduces the selected structure, shows the relevant evidence and ends with a short quiz.
-- **Guided lesson:** Work from the surface towards the centre, with activities including a comparison of oceanic and continental crust.
-- **Earthquake waves:** Identify where S waves stop, locate the core–mantle boundary and use the wave paths to explain the observations.
-- **Earth playground:** Change the Earth and see what could happen. Set an earthquake's magnitude and depth and watch the shock rise to the surface, cool the outer core until it freezes, heat the mantle, shorten or lengthen the day, or thicken the continental crust. Every "what could happen" card is marked hypothetical and tied to a real example or a stated relationship with its source, such as Mars losing its magnetic field or the hotter mantle of the early Earth. Outcomes without a source are left out. The playground appears as its own section in the menu once you've finished the tour, a lesson, the earthquake waves or a part's questions, or looked at four parts yourself.
-- **Automatic tour:** Follow the Earth's layers without needing hand tracking or mouse input. The tour plays on its own screen with no questions, so there is one thing to watch; Stop tour brings the panel back.
-- **A suggested order:** The panel numbers the tour (1), the lesson (2) and the earthquake waves activity (3), so first-time users know where to start. A “More below” cue shows when the panel has more to scroll to, and the hand and mouse controls are listed under Controls.
-- **Help and feedback:** Replay a step, return to an earlier activity, ask a question or report a problem.
-
-## Using GeoHand
-
-1. Open **[geohand-theta.vercel.app](https://geohand-theta.vercel.app)** on a desktop, laptop or phone. On a phone the side panel folds into a bar with a **Menu** button.
-2. Select a learning level or use the three-question level finder.
-3. Choose **Use your hands** and allow camera access, or choose **Use the mouse**.
-4. Follow the introductory controls, or skip them and begin exploring. With hands, keep your hand well inside the camera view: a hand near the bottom edge (for example, still on the mouse) is easy to lose, and GeoHand will ask you to lift it.
-
-<img src="docs/media/hands.webp" width="820" alt="Hand tracking in use: two open hands pull the Earth apart, pointing picks the Moho and the core–mantle boundary, two fists zoom in, and pointing at Put Earth back together closes it, with the hand skeletons drawn over the model and the matching control lit in the side panel">
-
-<sub>Recorded with a webcam in Chrome, with the camera background turned off (camera button, top right) so only the tracked hand points show. Camera frames stay on the device and are not uploaded or stored.</sub>
-
-| Action | Mouse / keyboard | Hand tracking |
-|---|---|---|
-| Rotate the Earth | Drag the background | Open hand and move |
-| Separate the layers | **Pull it apart**, or space bar | Pull two open hands apart, or point at the Earth and hold |
-| Restore the Earth | Double-click, or press R | Point at **Put Earth back together** |
-| Select a layer or button | Click | Point and hold until the ring fills |
-| Zoom | Scroll | Move two fists apart or together |
-| Go to the next layer | Arrow keys | Hold a peace sign still |
-
-The camera is optional. All main learning activities can also be completed using the mouse and keyboard.
+- **Lesson.** At Beginner and Normal, a set of short tasks on the model itself: guess which layer is thickest, match names to layers, rebuild the Earth from the centre out, follow earthquake waves to find the liquid outer core, and recall the layers at the end. At Intermediate and Advanced, a guided walk from the surface to the centre with questions at each stop.
+- **Earthquake waves.** Predict where S waves stop, find the core–mantle boundary and use the wave paths to explain how we know the outer core is liquid.
+- **Study a part.** A check question, where the part sits, how it works, a task on the model, the evidence and a short test.
+- **Tour.** A hands-free guided tour of every layer. It plays on its own screen with nothing else to do.
+- **Earth playground.** Change the Earth and see what could happen: set an earthquake's size and depth, freeze the outer core, heat the mantle, change the length of the day or thicken the crust. Every outcome is marked hypothetical and tied to a real example or a sourced relationship. It unlocks once you have finished a tour, lesson or activity, or looked at four parts.
+- **Ask a question.** Type a question for a written answer. Related answers already in the app show as you type.
+- **Stuck?** Go back a step, jump to any step, replay the walkthrough or the intro, or report a problem.
 
 ## Scientific basis and limitations
 
-GeoHand draws on published geophysical models and research rather than treating the 3D representation as a direct observation of the Earth's interior.
+The 3D model is a representation built from published models and research, not a direct picture of the Earth's interior.
 
-- **PREM** (Dziewonski and Anderson, 1981) provides reference density and seismic-wave properties used across the model, including the calculated earthquake ray paths.
-- **ak135** (Kennett, Engdahl and Buland, 1995) provides reference depths for several boundaries used in the visualisation.
-- **CRUST1.0**, published heat-flow and temperature models, seafloor-age data and **SEMUCB-WM1** provide additional views at the higher learning levels.
-- **Individual scientific studies** support descriptions of mantle convection, subducting slabs, plumes, core composition and inner-core structure.
+- **PREM** (Dziewonski and Anderson, 1981) gives the density and wave speeds used across the model, including the calculated earthquake ray paths.
+- **ak135** (Kennett, Engdahl and Buland, 1995) gives reference depths for several boundaries.
+- **CRUST1.0**, temperature models, seafloor-age data and **SEMUCB-WM1** drive the extra views at the higher levels.
+- **Individual studies** support what the app says about mantle convection, slabs, plumes, core composition and the inner core.
 
-The model uses simplified geometry. Some near-surface layers are enlarged to make them visible, and selected boundary depths follow reference Earth models rather than local measurements. Slab and plume positions in schematic views are illustrative. The explanations distinguish these choices from published observations and interpretations, with sources given in the app.
+The geometry is simplified. Some thin near-surface layers are enlarged so they can be seen, boundary depths follow reference models rather than local measurements, and slab and plume positions in schematic views are illustrative. The app says which parts are simplifications, and gives sources for the rest.
 
-## How the application works
+## How it works
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/flow-dark.svg">
-  <img src="docs/media/flow-light.svg" width="820" alt="How GeoHand works: the webcam, processed locally, feeds MediaPipe (21 landmarks per hand), then gesture recognition (poses and hold time), then interaction controls (rotate, select, zoom), which drive the Three.js interactive Earth model. Scientific content, by level and with citations, also feeds the model.">
+  <img src="docs/media/flow-light.svg" width="820" alt="How GeoHand works: the webcam, processed locally, feeds MediaPipe (21 landmarks per hand), then gesture recognition (poses and hold time), then interaction controls, which drive the Three.js Earth model. Scientific content, by level and with citations, also feeds the model.">
 </picture>
 
-MediaPipe Hand Landmarker detects up to two hands, with 21 landmarks per hand. The gesture system identifies open hands, fists, pointing, peace signs and two-hand movements. A short hold is required before certain actions are triggered, reducing accidental selections during ordinary movement.
+- **Hand tracking.** MediaPipe Hand Landmarker finds up to two hands, 21 points each, in the browser. GeoHand turns those points into five shapes (open hand, fist, point, peace sign, none) and follows each hand by position, because MediaPipe's left and right labels flip between frames. Commands need a shape held still until a ring fills, so ordinary movement does nothing by accident.
+- **The model.** Three.js draws the Earth as point-cloud layers with custom shaders for each part's look and motion.
+- **The content.** Text, values, questions and references live in separate content files per level (`src/content/`), so they can be checked against their sources. Checks run with the tests and refuse unknown references or draft text.
+- **The answers.** A small serverless function (`api/`) takes questions and bug reports, and can write a short answer from GeoHand's own notes.
 
-Three.js renders the Earth as interactive point-cloud layers. Scientific text, values and references are maintained separately in content files, allowing the material to be checked against its sources. The application is built with Vite and runs in the browser.
+The app is plain JavaScript built with Vite, with no front-end framework.
 
-## Development and testing
+## Testing
 
-I tested both the scientific content and the way the application responds to gestures. The work included automated tests, repeated webcam sessions, independent content reviews and checks on the deployed site.
-
-| Test area | What was checked |
+| Area | What was checked |
 |---|---|
-| **202 automated checks** | 183 unit tests across 22 files covering content, models, seismic paths, learning flow, pointing, search and the question/report endpoint, plus 19 gesture self-tests using recorded hand data |
-| **Scientific references** | Content checks reject missing or unknown references, draft text and, for release, sources not yet checked against the original paper. Values and page references are recorded in [`docs/values-to-check.md`](docs/values-to-check.md) |
-| **13 webcam test runs** | Gesture accuracy, hand identification, fingertip pointing and unintended actions were examined from recorded runs |
-| **External reviews** | Independent review of figures and wording against 16 source PDFs, alongside first-time-user reviews with mouse and camera controls |
-| **Deployed application** | The question/report endpoint's validation, bot and rate-limit responses were tested, along with submission, storage and deletion of real test entries |
+| **297 automated checks** | 278 unit tests across 38 files (content, seismic ray paths, gestures, pointing, lessons and tasks, the hand practice, search, the question endpoint) and 19 gesture self-tests on recorded hand data |
+| **Sources** | Content checks reject missing or unknown references and draft text. For release they also reject sources not yet checked against the original paper. Values and pages are recorded in [`docs/values-to-check.md`](docs/values-to-check.md) |
+| **Webcam sessions** | Recorded runs used to tune gesture accuracy, hand identity, pointing and accidental actions |
+| **Reviews** | Independent checks of figures and wording against the source papers, and first-time-user reviews with mouse, touch and camera |
+| **Browser checks** | Walkthroughs at desktop, phone (402 px) and phone landscape sizes, with mouse and camera, checking arrows, clipped text and console errors |
+| **Live site** | The question endpoint's validation, bot traps and rate limits, plus storing and deleting real test entries |
 
-### Issues identified during testing
+### What testing changed
 
-Several problems only became apparent during live use. The changes below were made in response to those findings.
-
-| Issue | Change made |
+| Problem found | Change made |
 |---|---|
-| Swipe, point and pinch gestures were activated unintentionally | Replaced swipes with deliberate, held poses and a visible progress ring |
-| Left and right hand identities changed between frames | Tracked hands by position instead of relying on MediaPipe's changing labels |
-| Lowering both hands closed the Earth | Restricted the two-hand gesture to opening; closing uses a separate control |
-| Hands already far apart could open the Earth unintentionally | Measured movement from the hands' closest separation |
-| The Earth could reopen after being reset | Reset the stored starting separation whenever the model was closed |
-| A point used to open the model immediately selected a layer | Required the fingertip to leave the activation position before another selection |
-| The reset control was difficult to reach using the camera | Moved it to the top-right area |
-| Clicking interface controls also selected a model layer behind them | Prevented those clicks from reaching the 3D model |
-| The live question form was rejected under the site's referrer policy | Corrected the origin handling used by the form |
-| A font was blocked by the deployed Content-Security-Policy | Updated the policy to allow the locally embedded font |
-| An explanation described the outer core as PREM's only liquid layer | Corrected it after review because PREM also includes an ocean layer |
+| Swipe, point and pinch fired by accident | Replaced with held shapes and a visible progress ring |
+| Left and right hands swapped between frames | Hands are followed by position instead of MediaPipe's labels |
+| Lowering both hands closed the Earth | The two-hand pull only opens it. Closing has its own control |
+| Hands already apart opened the Earth at once | The pull is measured from the hands' closest point |
+| Pointing to open the Earth also picked a layer | The fingertip must move away before the next pick |
+| The reset control was hard to reach by hand | Moved it to the top right |
+| Clicking a button also picked the layer behind it | Clicks on the interface no longer reach the model |
+| New hand users did not know the moves | Added the hand practice, which checks each move before the next |
+| Returning users had to sit through the practice again | Added the remembered **Skip the hand practice** box |
+| A font was blocked by the site's security policy | The font is now bundled with the app |
+| The text called the outer core PREM's only liquid layer | Corrected: PREM also has an ocean layer |
 
 ## Camera privacy and security
 
-Hand tracking runs in the browser. **Camera frames are processed on the device and are not uploaded, recorded or saved by GeoHand.** Mouse controls are available for anyone who does not want to enable a camera.
+Hand tracking runs in your browser. **Camera frames are processed on your device and are never uploaded, recorded or saved.** Anyone who does not want to use a camera can use the mouse or touch.
 
-| Area | Implementation |
+| Area | How |
 |---|---|
-| **Camera processing** | Frames are passed to MediaPipe in the browser. The application's Content-Security-Policy uses `connect-src 'self'` to prevent connections to external servers |
-| **Third-party requests** | The app, MediaPipe files, model and font are served from the same site. `default-src 'self'` prevents loading resources from other origins |
-| **Device permissions** | Permissions-Policy blocks microphone, location, screen capture and other device access |
-| **Questions and reports** | Questions contain the submitted text, learning level and selected part. Reports may also include control mode, view, browser version and screen size. Neither includes camera footage or screenshots |
-| **Written answers** | **Get a written answer** sends the question, learning level and selected part, with GeoHand's own notes for that level, to an AI model through Vercel AI Gateway (currently Google's Gemini 2.5 Flash). GeoHand does not store the question or the answer. Each visitor can ask 15 an hour and 40 a day, and the site has a daily total |
-| **IP handling** | IP addresses are not stored. A daily-changing hash is used for limits of 5 messages per hour and 20 per day |
-| **Submission checks** | The endpoint checks the requesting site and individual fields, limits message size and rejects bot-trap submissions |
+| **Camera** | Frames go to MediaPipe in the browser only. The Content-Security-Policy (`connect-src 'self'`) blocks connections to other servers |
+| **Files** | The app, MediaPipe files, hand model and font are all served from the same site (`default-src 'self'`) |
+| **Device access** | The Permissions-Policy blocks the microphone, location, screen capture and other device access |
+| **Questions and reports** | A question sends its text, level and selected part. A report may also send the control mode, view, browser and screen size. Never camera footage or screenshots |
+| **Written answers** | **Get a written answer** sends the question, level, selected part and GeoHand's own notes to an AI model through Vercel AI Gateway (currently Google's Gemini 2.5 Flash). GeoHand does not store the question or the answer. Each visitor can ask 15 an hour and 40 a day |
+| **IP addresses** | Not stored. A hash that changes daily enforces limits of 5 messages an hour and 20 a day |
+| **Checks** | The endpoint checks the requesting site and each field, limits message size and rejects bot-trap submissions |
 
-You can inspect requests using your browser's developer tools (**F12**, then **Network**) while using the application.
+You can watch every request yourself in your browser's developer tools (**F12**, then **Network**).
 
-### Questions and bug reports
+## Run it locally
 
-<table>
-<tr>
-<td width="330"><img src="docs/media/report.webp" width="320" alt="Opening the Stuck? menu, choosing Report a problem, typing a description and sending it, with the thank-you message"></td>
-<td>
-
-The **Ask a question** option in the information panel and **Report a problem** in the help menu send submissions to a private inbox. Questions that receive a referenced answer can be added to the application and recorded under [Live updates](#live-updates).
-
-</td>
-</tr>
-</table>
-
-## Run locally
-
-You will need Node.js and npm. From the repository directory, run:
+You need Node.js and npm. From the repository folder:
 
 ```bash
 npm install
 npm run dev
 ```
 
-To run the automated tests:
+Run the tests:
 
 ```bash
 npm test
 ```
 
-Adding `?debug` to the local app address opens the guided gesture testing interface in developer builds. `npm run updates` regenerates the references and live-updates sections in this README from the application's content.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the app locally and opens it |
+| `npm test` | Gesture self-tests, content checks, README and script checks, then all unit tests |
+| `npm run build` | Builds the site for deployment |
+| `npm run updates` | Rewrites the References and Live updates sections of this README from the content |
+| `npm run script` | Writes every piece of on-screen text to [`docs/content-script.md`](docs/content-script.md) for editing |
+
+In a development build, adding `?debug` to the address opens a guided gesture test with a results table.
 
 ## Credits
 
-GeoHand's original hand-tracking and gesture-control work came from [HoloHand](https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D), my fork of Tuba Khan's [HoloHand-Gesture-Agent-3D](https://github.com/tubakhxn/HoloHand-Gesture-Agent-3D). The relevant code remains under its MIT licence, included in [`LICENSE-HoloHand`](LICENSE-HoloHand).
+GeoHand's original hand-tracking and gesture-control work came from [HoloHand](https://github.com/IbaadGEO/HoloHand-Gesture-Agent-3D), my fork of Tuba Khan's [HoloHand-Gesture-Agent-3D](https://github.com/tubakhxn/HoloHand-Gesture-Agent-3D). That code remains under its MIT licence, in [`LICENSE-HoloHand`](LICENSE-HoloHand).
 
-The application uses [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) for hand tracking, [three.js](https://threejs.org) for rendering and the [Manrope](https://github.com/sharanda/manrope), [Newsreader](https://github.com/productiontype/Newsreader) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) fonts under the SIL Open Font License 1.1. Visual references that informed parts of the application are acknowledged in [`docs/inspiration.md`](docs/inspiration.md).
+GeoHand uses [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) for hand tracking, [three.js](https://threejs.org) for rendering and the [Archivo](https://github.com/Omnibus-Type/Archivo) font under the SIL Open Font License 1.1. Visual references that informed parts of the app are listed in [`docs/inspiration.md`](docs/inspiration.md).
 
 ## Licence
 
-Copyright © 2026 Ibaad Sidik. **All rights reserved.** GeoHand's original code, content, questions, design and media may not be copied, reused or adapted without written permission. See [`LICENSE`](LICENSE). The live site is available for personal learning.
+Copyright © 2026 Ibaad Sidik. **All rights reserved.** GeoHand's original code, content, questions, design and media may not be copied, reused or adapted without written permission. See [`LICENSE`](LICENSE). The live site is free to use for personal learning.
 
 ## References
 
-The list below is generated from the application's source list using `npm run updates`. Scientific claims within the application include the relevant page or table references.
+Generated from the app's source list with `npm run updates`. Inside the app, each claim gives the page or table it comes from.
 
 <!-- references:start -->
 - Acuña, M.H., Connerney, J.E.P., Ness, N.F., Lin, R.P., Mitchell, D., Carlson, C.W., McFadden, J., Anderson, K.A., Rème, H., Mazelle, C., Vignes, D., Wasilewski, P. and Cloutier, P. (1999) 'Global distribution of crustal magnetization discovered by the Mars Global Surveyor MAG/ER experiment', *Science*, 284(5415), pp. 790–793. Available at: https://doi.org/10.1126/science.284.5415.790
@@ -276,9 +306,7 @@ The list below is generated from the application's source list using `npm run up
 - Google (2026) *MediaPipe Hand Landmarker*. Available at: https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker (Accessed: 23 November 2026).
 - Khan, T. (2026) *HoloHand-Gesture-Agent-3D*. Available at: https://github.com/tubakhxn/HoloHand-Gesture-Agent-3D (Accessed: 23 November 2026).
 - three.js authors (2024) *three.js*, release 170. Available at: https://threejs.org (Accessed: 23 November 2026).
-- Production Type (2020) *Newsreader*. Available at: https://github.com/productiontype/Newsreader (Accessed: 29 November 2026).
-- JetBrains (2020) *JetBrains Mono*. Available at: https://github.com/JetBrains/JetBrainsMono (Accessed: 27 November 2026).
-- The Manrope Project Authors (no date) *Manrope*. Available at: https://github.com/sharanda/manrope (Accessed: 23 November 2026).
+- The Archivo Project Authors (2020) *Archivo*. Available at: https://github.com/Omnibus-Type/Archivo (Accessed: 2 December 2026).
 
 ## Live updates
 

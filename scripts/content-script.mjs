@@ -68,7 +68,7 @@ w('');
 
 // 4. fixed prompts inside the interface code
 w('## 4. Fixed prompts in the interface code', '', 'Messages, buttons and prompts written directly in the code (one line each, as in the file).', '');
-for (const f of ['src/main.js', 'src/tour.js', 'src/ui/learnLoop.js', 'src/ui/stuck.js', 'src/ui/crustActivity.js', 'src/ui/panel.js', 'src/ui/ask.js'].filter((f) => fs.existsSync(path.join(root, f)))) {
+for (const f of ['src/main.js', 'src/tour.js', 'src/ui/learnLoop.js', 'src/ui/stuck.js', 'src/ui/crustActivity.js', 'src/ui/panel.js', 'src/ui/ask.js', 'src/ui/handPractice.js'].filter((f) => fs.existsSync(path.join(root, f)))) {
   const src = fs.readFileSync(path.join(root, f), 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*\*)/.test(l)).join('\n');
   const found = new Set();
   for (const m of src.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {

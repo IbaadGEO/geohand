@@ -423,11 +423,17 @@ details.controls[open] > * + * { margin-top: 14px; }
 .tour-btns button:hover:not(:disabled) { border-color: var(--text); }
 .tour-btns button:disabled { opacity: 0.4; cursor: default; }
 .tour-btns #tour-stop, #mission-close, #intro-skip { margin-left: auto; border-color: transparent; color: var(--muted); }
-#mission-next, #intro-pull { background: var(--tint); border-color: var(--tint); color: #fff; font-weight: 700; }
-#mission-next:hover, #intro-pull:hover { background: var(--tint-hi); }
+#mission-next, #intro-pull, #intro-learn { background: var(--tint); border-color: var(--tint); color: #fff; font-weight: 700; }
+#mission-next:hover, #intro-pull:hover, #intro-learn:hover { background: var(--tint-hi); }
 .tour-check { flex-direction: row; flex-wrap: wrap; margin: -2px 0 10px; }
 .tour-check button { flex: 1 1 140px; }
 #intro .tour-bar { margin-top: 2px; }
+/* hand practice: what the camera sees, green once the shape is right; a done move turns the title green */
+#intro-see { margin: -4px 0 10px; font-size: 12.5px; color: var(--muted); }
+#intro-see::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--n4); vertical-align: 1px; transition: background 0.15s; }
+#intro-see.match { color: var(--right); }
+#intro-see.match::before { background: var(--right); }
+#intro.ok #intro-title { color: var(--right); }
 /* the tour plays alone: Stop tour brings everything back */
 body.touring :is(#panel, #toolbar, #stuck, #stuck-menu, #viewbar, #part-card, #reset-earth) { display: none !important; }
 body:has(#lesson-box.tasks:not([hidden])) #viewbar { display: none; } /* tasks set their own view */
@@ -511,6 +517,9 @@ body:has(#start:not(.gone)) :is(#panel, #toolbar, #viewbar, #toast) { opacity: 0
 #start .place-next { padding: 8px; border: 1px solid var(--n0); border-radius: 2px; background: transparent; color: var(--n0); font-weight: 650; }
 #start .start-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 #start .start-ways small { display: block; margin-top: 2px; font-weight: 500; font-size: 11.5px; color: #fff; }
+#start .start-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--n0); border-radius: 2px; font-weight: 650; font-size: 14px; cursor: pointer; }
+#start .start-check input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--n0); }
+#start .start-check small { display: block; margin-top: 2px; font-weight: 400; font-size: 12px; color: var(--muted); }
 #start .ghost { border-color: var(--n0); color: var(--n0); font-weight: 650; }
 #start .ghost:hover { background: var(--n0); color: var(--n10); }
 #start #btn-tour { border: 0; border-radius: 0; padding: 14px 0 0; text-align: left; background: none; color: var(--text); font: 650 15px var(--font); font-stretch: 112%; }

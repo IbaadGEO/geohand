@@ -36,6 +36,7 @@ import { mountPlacement } from './ui/placement.js';
 import { renderRich, richEl, setPlain, plainOn } from './ui/richText.js';
 import { MISSION, MISSION_STEPS, predictionNote } from './content/earth/mission.js';
 import { createIntro, labelsOpen } from './ui/intro.js';
+import { createPractice, seenText, PRACTICE } from './ui/handPractice.js';
 import { mountGuide, CARD_TIP } from './ui/guide.js';
 import { Lesson } from './lesson.js';
 import { parseSaved } from './lessonRun.js';
@@ -217,7 +218,7 @@ function saveLesson() {
 function setMode(m, keepIsolation = false) {
   if (m === 'lesson') endPlayground();
   if (m === 'lesson') endMission();
-  if (m === 'lesson' && intro) endIntro(); // its card would sit over the lesson and ask for moves the tasks lock
+  if (m === 'lesson' && (intro || practice)) endIntro(); // its card would sit over the lesson and ask for moves the tasks lock
   if (m === 'lesson' && mode !== 'lesson') lessonAnswers = loadLesson().answers || {};
   mode = m;
   $('mode-lesson').hidden = m === 'lesson';
@@ -600,6 +601,7 @@ function lessonFind(i) {
 
 /** Pick part i (or -1) with the mouse or by pointing: select it and show its card. */
 function pickPart(i) {
+  picks++; // the hand practice counts picks
   if (drillPick) return void (i >= 0 && drillPick(i)); // the drill-in's find-the-part task takes the pick
   if (taskRun) return void taskRun.pick(i); // a lesson task takes every pick: no card, no tips
   if (mode === 'lesson' && lessonFind(i)) return;
@@ -634,7 +636,7 @@ function fillCard(i) {
 }
 function updateCard() {
   const i = scene.sel;
-  const show = i >= 0 && i !== cardClosed && mode === 'explore' && !tour && !drill && !intro && !mission && scene.isolatedPart < 0;
+  const show = i >= 0 && i !== cardClosed && mode === 'explore' && !tour && !drill && !intro && !practice && !mission && scene.isolatedPart < 0;
   card.hidden = !show;
   if (!show) return;
   if (cardKey !== `${level}:${i}`) fillCard(i);
@@ -902,6 +904,7 @@ function syncViews() {
 syncViews();
 $('b-reset').onclick = resetAll;
 $('reset-earth').onclick = () => {
+  resets++;
   fireLog.push({ g: 'RESET', t: performance.now() / 1000 });
   resetAll();
 };
@@ -1016,6 +1019,7 @@ const prevPalm = new Map();
 const hold = new Hold();
 const fireLog = []; // fired commands, read by the ?debug test
 let activeKey = '';
+let firedNow = null; // the held shape that fired this frame, read by the hand practice
 
 function setActive(key) {
   if (key === activeKey) return;
@@ -1071,6 +1075,7 @@ function taskTarget(x, y) {
 const openTarget = { click: () => ((scene.explodeTarget = 1), (openedAt = openSpot)), name: 'Hold to open the Earth' };
 const movedTarget = { name: 'Move to a layer to pick it' }; // no click: shown beside the fingertip, never held
 function control(t, dt, freshFrame) {
+  firedNow = null;
   const live = perc.hands.filter((h) => !h.held);
   // one hand pointing drives the on-screen cursor (ui/pointer.js)
   const pointing = live.length === 1 && live[0].gesture === 'POINT' ? live[0] : null;
@@ -1145,7 +1150,7 @@ function control(t, dt, freshFrame) {
   scene.holdVel = true;
   scene.idle = 0;
   const g = h.gesture;
-  const fired = hold.update(g, h.palm, t, dt, freshFrame);
+  const fired = (firedNow = hold.update(g, h.palm, t, dt, freshFrame));
   if (fired) {
     fireLog.push({ g: fired, t });
     if (tour) tourMove(1);
@@ -1193,7 +1198,7 @@ mountStuck($('stuck'), $('stuck-menu'), {
       part: scene.sel >= 0 ? scene.parts[scene.sel].id : 'general',
       input: camOn ? 'hands' : 'mouse',
       view: VIEWS[viewNow].id,
-      activity: drill ? 'drill' : mission ? 'mission' : tour ? 'tour' : intro ? 'intro' : mode,
+      activity: drill ? 'drill' : mission ? 'mission' : tour ? 'tour' : intro ? 'intro' : practice ? 'practice' : mode,
       browser: browserName(navigator.userAgent),
       screen: `${screen.width}x${screen.height}`,
     }), 'bug'),
@@ -1507,6 +1512,7 @@ let introShown = '', introFlash = new Map(), lastRot = null;
 function startIntro(force) {
   endPlayground();
   hideLevelNews();
+  if (camOn && trackingState !== 'Mouse only') return startPractice(force);
   try { if (!force && localStorage.getItem(INTRO_KEY) === '1') return; } catch { /* storage blocked: show it */ }
   intro = createIntro();
   introShown = '';
@@ -1516,10 +1522,78 @@ function startIntro(force) {
   $('intro').hidden = false;
 }
 function endIntro() {
-  intro = null;
+  try { localStorage.setItem(practice ? PRACTICE_KEY : INTRO_KEY, '1'); } catch { /* not remembered */ }
+  intro = practice = null;
   $('intro').hidden = true;
-  try { localStorage.setItem(INTRO_KEY, '1'); } catch { /* not remembered */ }
+  $('intro').classList.remove('ok');
+  for (const id of ['intro-see', 'intro-learn', 'intro-explore']) $(id).hidden = true;
+  $('intro-skip').hidden = false;
+  $('intro-skip').textContent = 'Skip the intro';
 }
+
+// ------------------------------------------------------------------ hand practice: every hand move once, each confirmed before the next
+// It replaces the intro for hands. Once done or skipped, the start screen offers to skip it, and that choice is remembered.
+let practice = null, picks = 0, resets = 0, practiceShown = '';
+const PRACTICE_KEY = 'geohand.handPractice', SKIP_KEY = 'geohand.skipPractice';
+const skipBox = $('practice-skip-box');
+try {
+  $('practice-skip').hidden = !localStorage.getItem(PRACTICE_KEY);
+  skipBox.checked = localStorage.getItem(SKIP_KEY) !== '0'; // done before: skipped unless they untick it
+} catch { /* storage blocked: always practise */ }
+skipBox.onchange = () => { try { localStorage.setItem(SKIP_KEY, skipBox.checked ? '1' : '0'); } catch { /* not remembered */ } };
+function startPractice(force) {
+  if (!force && !$('practice-skip').hidden && skipBox.checked) return;
+  intro = null;
+  practice = createPractice();
+  practiceShown = '';
+  lastRot = null;
+  scene.explodeTarget = 0;
+  scene.setSel(-1);
+  showPart(-1);
+  $('intro-skip').textContent = 'Skip the practice';
+  $('intro').hidden = false;
+}
+function practiceTick(t, dt) {
+  if (!practice) return;
+  if (trackingState === 'Mouse only') { // hand tracking failed: the mouse intro instead
+    practice = null;
+    return startIntro(true);
+  }
+  const r = scene.rot;
+  const dRot = lastRot && scene.holdVel ? Math.abs(r.x - lastRot.x) + Math.abs(r.y - lastRot.y) : 0;
+  lastRot = { x: r.x, y: r.y };
+  const live = perc.hands.filter((h) => !h.held).length;
+  const res = practice.tick({ hands: live, key: activeKey, dRot, dt, fired: firedNow, explode: scene.shownExplode, scale: scene.scaleTarget, picks, resets, t });
+  if (res === 'next' && practice.step?.id === 'pull') { // the peace sign spread the layers: the pull starts from a closed Earth
+    scene.setSel(-1);
+    showPart(-1);
+    scene.explodeTarget = 0;
+  }
+  const s = practice.step;
+  $('intro-progress').hidden = !s || !['see', 'turn'].includes(s.id) || practice.passed;
+  $('intro-bar').style.width = `${practice.progress * 100}%`;
+  const see = $('intro-see');
+  const seeText = tracker.ready ? seenText(live, activeKey) : 'Starting hand tracking…';
+  if (see.textContent !== seeText) see.textContent = seeText;
+  see.classList.toggle('match', Boolean(s && live && activeKey === s.want));
+  const key = (s?.id || 'end') + practice.passed;
+  if (key === practiceShown) return;
+  practiceShown = key;
+  $('intro').classList.toggle('ok', practice.passed);
+  $('intro-pull').hidden = true;
+  see.hidden = !s || practice.passed;
+  $('intro-learn').hidden = $('intro-explore').hidden = Boolean(s);
+  $('intro-skip').hidden = !s;
+  $('intro-count').textContent = s ? `${practice.index + 1} of ${PRACTICE.length}` : '';
+  $('intro-title').textContent = s ? (practice.passed ? `✓ ${s.title}` : `${s.icon} ${s.title}`) : 'You know every move';
+  $('intro-text').textContent = s ? (practice.passed ? s.done : s.text) : 'Explore the Earth freely, or start learning. Every move is listed under Controls in the side panel.';
+  if (!s) $('intro-learn').focus({ preventScroll: true });
+}
+$('intro-explore').onclick = endIntro;
+$('intro-learn').onclick = () => {
+  endIntro();
+  taskLevel() ? setMode('lesson') : startMission();
+};
 $('intro-skip').onclick = endIntro;
 document.body.classList.toggle('touch', isTouch());
 touchify($('start'), document.querySelector('.mouse-help'));
@@ -1619,6 +1693,7 @@ function frame(now) {
 
   tourTick(dt);
   introTick(t);
+  practiceTick(t, dt);
   updateCard();
   // the mission's open step moves on once the Earth is pulled apart
   if (mission && MISSION_STEPS[mission.i] === 'open' && scene.shownExplode >= 0.85) missionNext();
