@@ -2,6 +2,7 @@
 // target: a CSS selector, or 'earth' for the model itself. panel: the control lives in the side panel, which phones must open first.
 // text: [mouse, hands] when the two differ.
 import { clamp } from '../utils.js';
+import { byTouch } from '../touch.js';
 export const GUIDE_STEPS = [
   { target: '#levels', panel: true, title: 'Pick your level', text: 'Change how deep the explanations go. You can switch at any time.' },
   { target: '#tour-play', panel: true, title: 'Watch the tour', text: 'A short guided tour of the Earth. It plays by itself.' },
@@ -113,7 +114,7 @@ export function mountGuide({ hands, phone, openPanel, earthRect, done }) {
     const el = step.target !== 'earth' && document.querySelector(step.target);
     if (el) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (!rectOf(step)) return show(k + dir); // not on screen in this mode, so skip it
-    const text = Array.isArray(step.text) ? step.text[hands() ? 1 : 0] : step.text;
+    const text = Array.isArray(step.text) ? (hands() ? step.text[1] : byTouch(step.text[0])) : step.text;
     ring.classList.toggle('round', step.target === 'earth');
     flash(el);
     q('.guide-no').textContent = k + 1;

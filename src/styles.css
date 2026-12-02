@@ -537,6 +537,7 @@ body:has(#guide:not([hidden])) #panel-more { display: none !important; } /* it w
 
 /* without a camera, hand-only controls and hints stay out of the way */
 body:not(.hands) .gest:not(.mouse-help), body:not(.hands) #t-feed, body:not(.hands) #t-skel, body:not(.hands) .only-hands, body.hands .only-mouse { display: none; }
+body.touch .keys-help { display: none; }
 
 /* ------------------------------------------------ narrower screens */
 #panel-toggle { display: none; }

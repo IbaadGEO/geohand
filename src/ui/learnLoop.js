@@ -3,6 +3,7 @@
 // Progress is a per-viewer convenience kept in this browser only.
 import { renderRich, plainOn, richEl } from './richText.js';
 import { showCrustActivity } from './crustActivity.js';
+import { byTouch } from '../touch.js';
 
 const KEY = 'geohand-progress';
 export function loadProgress() {
@@ -125,7 +126,7 @@ export function runLoop(host, { level, part, loop, model, onClose, hands = false
       // a real task: find the part on the opened model yourself
       setup: () => model.seek(),
       show: (body) => {
-        el(body, 'p', 'learn-q', hands ? `Point at the ${title} on the model and hold.` : `Click the ${title} on the model.`);
+        el(body, 'p', 'learn-q', hands ? `Point at the ${title} on the model and hold.` : byTouch(`Click the ${title} on the model.`));
         el(body, 'p', 'where', hands ? 'Move an open hand to turn the Earth for a better look.' : 'Drag to turn the Earth for a better look.');
         const fb = el(body, 'div', 'learn-feedback');
         fb.setAttribute('aria-live', 'polite');

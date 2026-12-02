@@ -2,6 +2,7 @@
 import { plainOn, richEl } from './richText.js';
 import { stateOf } from '../content/earth/states.js';
 import { termsIn } from '../content/earth/glossary.js';
+import { byTouch } from '../touch.js';
 
 /** APA-style reference line, as in docs/sources.md. Titles may carry rich markup (e.g. MgSiO~3~). */
 export function formatRef(r) {
@@ -35,7 +36,7 @@ export function mountPanel(root) {
     if (!part) {
       root.replaceChildren(el('p', 'info-prompt', 'What do you want to learn about?'),
         el('p', 'info-empty only-hands', 'Hold a peace sign to highlight a layer, or point at one and hold still.'),
-        el('p', 'info-empty only-mouse', 'Click a layer, or choose one from the list above.'));
+        el('p', 'info-empty only-mouse', byTouch('Click a layer, or choose one from the list above.')));
       return;
     }
     // number references in order of first use

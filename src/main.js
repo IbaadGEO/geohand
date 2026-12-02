@@ -23,6 +23,7 @@ import { SEAFLOOR, ageAt } from './content/earth/seafloor.js';
 import { mountEyepiece } from './ui/eyepiece.js';
 import { SEMUCB, dvsAt } from './content/earth/semucb.js';
 import { LAB_AGES, labDepth } from './content/earth/lab.js';
+import { byTouch, touchify, isTouch } from './touch.js';
 import { clamp } from './utils.js';
 import { LEVELS } from './content/levels.js';
 import { loadLevel, saveLevel, mapPart, levelChanges, PLAIN } from './levels.js';
@@ -262,7 +263,10 @@ function endTasks() {
   taskRun = null;
   mouseDrag = null;
   scene.clearPartXf();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) scene.snapPartXf();
+  // a cut-short task leaves its ring's zoom and phone lift behind; the next mode sets its own after this
+  scene.scaleTarget = 1;
+  scene.pullTarget.set(0, 0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scene.snapPartXf(); scene.snapView(); }
 }
 function enterStep() {
   const s = lesson.step;
@@ -291,7 +295,7 @@ function enterStep() {
   const task = $('lesson-task');
   task.hidden = !!s.activity || !nx || nx.focus === s.focus;
   const nxTitle = nx && lowerTitle(partTitle(nx.focus));
-  task.textContent = task.hidden ? '' : camOn ? `Your turn. Point at the ${nxTitle} and hold to go on.` : `Your turn. Click the ${nxTitle} on the model to go on.`;
+  task.textContent = task.hidden ? '' : camOn ? `Your turn. Point at the ${nxTitle} and hold to go on.` : byTouch(`Your turn. Click the ${nxTitle} on the model to go on.`);
   const sources = s.where || s.refs?.map((id) => shortRef(REFS[id])).join('; ');
   $('lesson-src').textContent = sources && !plainOn() ? `Sources: ${sources}` : '';
   fillSee($('lesson-see'), s.focus);
@@ -939,7 +943,7 @@ async function startCamera() {
     console.error(e);
     setTracking('Mouse only', 'warn');
     camNote = 'Hand tracking did not load, so use the mouse. ';
-    showBanner('The hand-tracking model did not load. It needs an internet connection initially; you can still use the mouse.');
+    showBanner(byTouch('The hand-tracking model did not load. It needs an internet connection initially; you can still use the mouse.'));
   }
 }
 
@@ -947,7 +951,7 @@ let camNote = ''; // why the intro gives mouse steps after the camera was asked 
 function enterMouseMode(msg) {
   setTracking('Mouse only', 'warn');
   if (msg) camNote = 'The camera is not available, so use the mouse. ';
-  if (msg) showBanner(msg + ' Mouse controls are enabled.', true);
+  if (msg) showBanner(byTouch(msg + ' Mouse controls are enabled.'), true);
 }
 
 function setTracking(text, cls) {
@@ -1502,6 +1506,8 @@ function endIntro() {
   try { localStorage.setItem(INTRO_KEY, '1'); } catch { /* not remembered */ }
 }
 $('intro-skip').onclick = endIntro;
+document.body.classList.toggle('touch', isTouch());
+touchify($('start'), document.querySelector('.mouse-help'));
 // after picking mouse or hands: arrows to each control first, then the hands-on intro
 const guide = mountGuide({
   hands: () => camOn && trackingState !== 'Mouse only',
@@ -1538,7 +1544,7 @@ function introTick(t) {
   introShown = key;
   const [title, hands, mouse] = INTRO_TEXT[intro.step];
   $('intro-title').textContent = title;
-  $('intro-text').textContent = handsOn ? hands : camNote + mouse;
+  $('intro-text').textContent = handsOn ? hands : byTouch(camNote + mouse);
   $('intro-count').textContent = `${intro.index + 1} of 3`;
   $('intro-pull').hidden = intro.step !== 'pull';
 }
@@ -1670,12 +1676,12 @@ function showMission() {
     for (const [id, label] of MS.predict.options) choice(label, () => { mission.predicted = id; missionNext(); });
   } else if (step === 'open') {
     if (scene.explodeTarget >= 0.85) return (mission.opened = true), missionNext();
-    say(handsOn ? MS.open.hands : MS.open.mouse);
+    say(handsOn ? MS.open.hands : byTouch(MS.open.mouse));
     help.hidden = false;
     help.textContent = 'Pull it apart';
     help.onclick = () => (scene.explodeTarget = 1);
   } else if (step === 'find') {
-    say(handsOn ? MS.find.hands : MS.find.mouse);
+    say(handsOn ? MS.find.hands : byTouch(MS.find.mouse));
     const target = partIndex(MISSION.target);
     const found = (shown) => {
       drillPick = null;
