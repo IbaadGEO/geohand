@@ -91,6 +91,7 @@ void main() {
   float cut = uProp > 0.5 && position.y + aDir.y > 0.012 ? 0.0 : 1.0;
   // in the mantle, rock outside the slabs and plumes steps back so the moving rock reads
   vA = edge * (m > 2.5 && m < 3.5 && zone.x == 0.0 ? 0.55 : 1.0) * (0.9 - 0.9 * uScatter) * (1.0 + 0.2 * boost) * visiblePart * dim * cut * (uProp > 0.5 ? 0.3 : 1.0);
+  if (xf.w < 1e-3) { gl_PointSize = 0.0; vA = 0.0; } // a part shrunk away by a task: its dots would pile up at the centre
   gl_Position = projectionMatrix * mv;
   gl_Position.xy += uPull * gl_Position.w;
 }`;
@@ -531,6 +532,12 @@ export class HoloScene {
   snapPartXf(i) {
     for (const k of i == null ? this.xf.keys() : [i]) this.xf[k] = { ...this.xfTarget[k] };
   }
+  /** Jumps the explode, zoom and pull straight to their targets, for reduced motion. */
+  snapView() {
+    this.explode = this.explodeTarget;
+    this.scale = this.scaleTarget;
+    this.uniforms.uPull.value.copy(this.pullTarget);
+  }
   get partXfActive() {
     return this.xfTarget.some((t) => t.x || t.y || t.z || t.s !== 1);
   }
@@ -567,6 +574,7 @@ export class HoloScene {
     this.group.updateMatrixWorld(true);
     this.parts.forEach((p, i) => {
       if (isolated >= 0 && i !== isolated) return;
+      if (this.xfTarget[i].s === 0 || this.xf[i].s < 1e-3) return; // shrunk away by a task
       const s = p.samples;
       for (let k = 0; k < s.length; k += 6) {
         const sp = this._toScreen(applyXf([s[k] + s[k + 3] * e, s[k + 1] + s[k + 4] * e, s[k + 2] + s[k + 5] * e], this.xf[i]), v);
