@@ -1,5 +1,5 @@
 // 'crust': the existing compare activity (find the Moho in an oceanic and a continental column) as a lesson task.
-// Next appears once the answer is revealed. Revealing it with "Show the Moho" counts as a miss for the review.
+// Next appears once the answer is revealed. Revealing it with "Show the Moho", or checking a wrong pair first, counts as a miss for the review.
 import { richEl } from '../richText.js';
 import { showCrustActivity } from '../crustActivity.js';
 
@@ -22,9 +22,9 @@ export function run(host, task, ctx = {}) {
     if (ctx.signal?.aborted) return abort();
     ctx.signal?.addEventListener('abort', abort, { once: true });
 
-    showCrustActivity(box, 'compare', (usedShow) => {
+    showCrustActivity(box, 'compare', (missed) => {
       if (ctx.signal?.aborted) return;
-      result = { right: !usedShow, missed: usedShow ? [task.id] : [] };
+      result = { right: !missed, missed: missed ? [task.id] : [] };
       const next = richEl('button', 'learn-next', 'Next');
       next.type = 'button';
       next.onclick = finish;

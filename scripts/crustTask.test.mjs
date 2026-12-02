@@ -35,6 +35,16 @@ test('crust task: picking both Moho lines is right', async () => {
   btn(host, 'Next').onclick();
   assert.deepEqual(await done, { right: true, missed: [] });
 });
+test('crust task: a wrong pair first makes it a miss', async () => {
+  const host = new El('div');
+  const done = run(host, task);
+  const lines = host.querySelectorAll('button').filter((x) => x.className === 'boundary-choice');
+  const right = lines.filter((x) => /^(15\.5|84\.4)/.test(x.style.top));
+  for (const b of lines.filter((x) => !right.includes(x))) b.onclick(); // both wrong: Try again
+  for (const b of right) b.onclick();
+  btn(host, 'Next').onclick();
+  assert.deepEqual(await done, { right: false, missed: ['n-crust'] });
+});
 test('crust task: an abort resolves with nothing missed', async () => {
   const ac = new AbortController();
   const host = new El('div');

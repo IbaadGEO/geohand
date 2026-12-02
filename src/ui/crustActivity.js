@@ -4,7 +4,7 @@ const COLUMNS = [
   { title: 'Continental', depth: 38, distractor: 17 },
 ];
 
-/** onDone(usedShow) fires when the compare answer is revealed: usedShow is true when "Show the Moho" revealed it. */
+/** onDone(missed) fires when the compare answer is revealed: missed is true when "Show the Moho" revealed it or a wrong pair was checked first. */
 export function showCrustActivity(host, activity, onDone) {
   host.replaceChildren();
   host.hidden = !activity;
@@ -43,6 +43,7 @@ export function showCrustActivity(host, activity, onDone) {
   add(comparison, 'figcaption', 'Same depth scale in both columns (0–45 km). Each starts at the top of its crust.', 'comparison-caption');
   const columns = add(comparison, 'div', '', 'crust-columns');
   const picks = new Map();
+  let wrong = 0; // wrong pairs checked before the right one
   const targets = [];
   const reveal = (usedShow = false) => {
     for (const { node, correct, depth, title } of targets) {
@@ -55,7 +56,7 @@ export function showCrustActivity(host, activity, onDone) {
     }
     showAnswer.hidden = true;
     feedback.textContent = 'The Moho marks the base of each crustal column. The continental column is thicker, so its Moho is deeper below the top of the crust. These are representative values. Local thickness varies.';
-    onDone?.(usedShow);
+    onDone?.(usedShow || wrong > 0);
   };
 
   for (const { title, depth, distractor } of COLUMNS) {
@@ -77,7 +78,10 @@ export function showCrustActivity(host, activity, onDone) {
         node.setAttribute('aria-pressed', 'true');
         if (picks.size < COLUMNS.length) feedback.textContent = 'Now select the line in the other column.';
         else if ([...picks.values()].every((pick) => pick.correct)) reveal(false);
-        else feedback.textContent = 'Try again. Find where the lighter crust meets the darker mantle in each column.';
+        else {
+          wrong++;
+          feedback.textContent = 'Try again. Find where the lighter crust meets the darker mantle in each column.';
+        }
       };
     }
   }
