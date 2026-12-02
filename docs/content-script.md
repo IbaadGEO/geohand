@@ -441,18 +441,31 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 ### Guided lesson (Beginner)
 
-1. **[crust]** This is the crust: the thin, hard, rocky outside of the Earth. Under the oceans it is about 7 km thick; under the land, about 40 km.
-   - Sources: White et al. (1992), p. 19,683; Mooney et al. (1998), Plate 1, p. 733
-2. **[mantle]** Under the crust is the mantle, hot rock down to about 2,890 km. It is solid, but over millions of years it slowly flows.
-   - Sources: PREM, Table I, p. 308; Garnero et al. (2016), p. 481
-3. **[cmb]** About 2,890 km down, the rocky mantle meets the metal core. The metal below is much heavier than the rock above.
-   - Sources: PREM, Table I, p. 308
-4. **[outer-core]** The outer core is liquid metal, mostly iron and nickel. As it moves, it makes Earth’s magnetic field.
-   - Sources: PREM, Table I, p. 308; Song & Richards (1996), p. 221
-5. **[inner-core]** At the centre is a solid ball of iron, about 1,220 km from middle to edge, slowly growing as liquid metal freezes onto it.
-   - Sources: Song & Richards (1996), p. 221
-6. **[inner-core]** Now put the layers in order, from the surface to the centre.
-   - Sources: PREM, Table I, p. 308 · activity: order (crust, mantle, outer-core, inner-core)
+1. **guess** *(b-guess)* Which layer is the thickest?
+   - Crust
+   - ✔ Mantle
+   - Outer core
+   - Inner core
+   - Hint: Look for the layer that goes nearly halfway to the centre.
+   - Explanation: The mantle is the thickest. It is hot rock from under the crust down to about 2,890 km, nearly halfway to the centre. It is solid, but over millions of years it slowly flows.
+2. **match** *(b-match)*
+   - Card for crust: The thin, hard, rocky outside, the ground under your feet
+   - Card for mantle: A very thick layer of hot rock that slowly flows
+   - Card for outer-core: Liquid metal that moves and makes the magnetic field
+   - Card for inner-core: A solid ball of iron at the very centre
+   - Explanation: The crust is the thin rocky outside. Under it is the mantle, hot rock that slowly flows. The outer core is liquid metal, and at the centre is a solid ball of iron.
+3. **build** *(b-build)*
+   - Parts: inner-core, outer-core, mantle, crust
+   - Explanation: From the centre out, the Earth goes inner core, outer core, mantle, crust. The metal in the middle is much heavier than the rock above it.
+4. **why** *(b-why)* Why is the iron at the centre of the Earth?
+   - ✔ It is the heaviest, so it sank
+   - It is the hottest, so it stays in the middle
+   - The magnetic field pulls it there
+   - Hint: Think about what happens to a heavy stone dropped in water.
+   - Explanation: About 2,890 km down, the rocky mantle meets the metal core. The metal below is much heavier than the rock above, so the iron ended up at the centre.
+5. **memory** *(b-memory)*
+   - Parts: crust, mantle, outer-core, inner-core
+   - Explanation: From the surface to the centre, the layers are crust, mantle, outer core and inner core.
 
 ### Tour (Beginner)
 
@@ -683,18 +696,36 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 ### Guided lesson (Normal)
 
-1. **[crust]** The crust is separated from the other layers. In the two sections below, choose the line where crust meets mantle in each column.
-   - Sources: White et al. (1992), p. 19,683; Mooney et al. (1998), Plate 1, p. 733 · activity: compare
-2. **[moho]** In a new cross-section, compressional waves speed up where crust gives way to mantle. What would you call that boundary?
-   - Sources: PREM, Table I and footnote, p. 308; Garnero et al. (2016), p. 481 · activity: transfer
-3. **[lithosphere]** The crust and the top of the mantle together make the tectonic plates. This model uses PREM’s seismic lid base at 80 km as a proxy for the base of the plates.
-   - Sources: Garnero et al. (2016), p. 481; PREM, pp. 300, 308
-4. **[mantle]** Shear waves pass through the mantle, so it responds as a solid. Over geological time it convects, heated by the core below and by radioactive decay.
-   - Sources: PREM, Table I, p. 308; Garnero et al. (2016), p. 481
-5. **[outer-core]** At about 2,890 km, shear waves stop. The outer core is liquid iron, and its movement makes the magnetic field.
-   - Sources: PREM, Table I, p. 308; Song & Richards (1996), p. 221
-6. **[inner-core]** At the centre is a solid iron ball about 1,220 km in radius, still growing as the liquid around it freezes.
-   - Sources: Song & Richards (1996), p. 221
+1. **guess** *(n-guess)* Which layer is liquid?
+   - Crust
+   - Asthenosphere
+   - Mantle
+   - ✔ Outer core
+   - Inner core
+   - Hint: Shear waves cannot travel through a liquid. Where do they stop?
+   - Explanation: At about 2,890 km, shear waves stop. The outer core is liquid iron, and its movement makes the magnetic field.
+2. **match** *(n-match)*
+   - Card for crust: Outermost rock, about 7 km thick under the oceans and about 40 km under the continents
+   - Card for lithosphere: The tectonic plates, reaching about 80 km down in this model
+   - Card for asthenosphere: Beneath the plates, 80 to 220 km down, where earthquake waves travel more slowly
+   - Card for mantle: Solid rock down to about 2,890 km that flows very slowly over millions of years
+   - Card for outer-core: Liquid iron and nickel whose movement generates the magnetic field
+   - Card for inner-core: A solid iron sphere about 1,220 km in radius, growing as liquid freezes onto it
+   - Explanation: The crust and the top of the mantle together make the tectonic plates, the lithosphere. Beneath them is the asthenosphere. Shear waves pass through the mantle, so it responds as a solid, but the outer core is liquid iron. At the centre is a solid iron ball about 1,220 km in radius, still growing as the liquid around it freezes.
+3. **build** *(n-build)*
+   - Parts: inner-core, outer-core, mantle, asthenosphere, lithosphere, crust
+   - Explanation: Denser layers lie deeper. Across the core–mantle boundary density rises from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth.
+4. **why** *(n-why)* The plate and the layer beneath it have almost the same density. Why does the plate stay on top?
+   - ✔ It is cold and rigid, the layer below is hot and soft
+   - It is much denser than the layer below
+   - The magnetic field holds it up
+   - Hint: Weight cannot explain it, so compare how hot and how strong the two layers are.
+   - Explanation: The plate is cold and rigid, and the asthenosphere beneath it is hot and soft. The crust and the top of the mantle together make the tectonic plates. This model uses PREM’s seismic lid base at 80 km as a proxy for the base of the plates.
+5. **crust** *(n-crust)* Choose the line where crust meets mantle in each column.
+   - Explanation: The Moho marks the base of the crust. Oceanic crust is about 7 km thick, while continental crust averages about 40 km, so the continental Moho is deeper.
+6. **memory** *(n-memory)*
+   - Parts: crust, mantle, outer-core, inner-core
+   - Explanation: From the surface to the centre, the layers are crust, mantle, outer core and inner core.
 
 ### Tour (Normal)
 

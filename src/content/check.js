@@ -37,9 +37,25 @@ export function checkContent(model, refs, { release = false } = {}, lessons) {
   }
 
   if (lessons) {
+    const taskIds = new Set();
     for (const level of ORDER) {
-      const ids = new Set((model[level]?.parts || []).map((p) => p.id));
-      (lessons[level] || []).forEach((s, i) => {
+      const parts = model[level]?.parts || [];
+      const ids = new Set(parts.map((p) => p.id));
+      for (const t of lessons[level]?.tasks || []) {
+        const at = `lesson ${level} task ${t.id}`;
+        if (taskIds.has(t.id)) errors.push(`${at}: duplicate task id "${t.id}"`);
+        taskIds.add(t.id);
+        if (!t.explain?.trim()) errors.push(`${at}: missing explain text`);
+        for (const id of t.items || []) if (!ids.has(id)) errors.push(`${at}: item "${id}" is not a part at this level`);
+        if (t.options && !(Number.isInteger(t.answer) && t.answer >= 0 && t.answer < t.options.length)) errors.push(`${at}: answer ${t.answer} is out of range`);
+        for (const o of t.options || []) if (/[:;]/.test(o)) errors.push(`${at}: option "${o}" has a colon or semicolon`);
+        if (/\(\w+ et al\.|\(\d{4}\)/.test(JSON.stringify(t))) errors.push(`${at}: has a citation, none at this level`);
+        for (const [id, text] of Object.entries(t.cards || {})) {
+          const title = parts.find((p) => p.id === id)?.title.toLowerCase().split(/\W+/).filter(Boolean) || [];
+          if (title.some((w) => new RegExp(`\\b${w}`, 'i').test(text))) errors.push(`${at}: card for "${id}" names it`);
+        }
+      }
+      (Array.isArray(lessons[level]) ? lessons[level] : []).forEach((s, i) => {
         if (!ids.has(s.focus)) errors.push(`lesson ${level} step ${i + 1}: focus "${s.focus}" is not a part at this level`);
         useRefs(`lesson ${level} step ${i + 1}`, s.refs);
         for (const id of s.order || []) if (!ids.has(id)) errors.push(`lesson ${level} step ${i + 1}: order "${id}" is not a part at this level`);
@@ -50,7 +66,7 @@ export function checkContent(model, refs, { release = false } = {}, lessons) {
   // placeholder text must not ship
   for (const level of ORDER) {
     const drafts = (model[level]?.parts || []).filter((p) => JSON.stringify(p).includes('DRAFT')).length
-      + (lessons?.[level] || []).filter((s) => s.text?.includes('DRAFT')).length;
+      + [lessons?.[level]?.tasks || lessons?.[level] || []].flat().filter((s) => JSON.stringify(s).includes('DRAFT')).length;
     if (drafts) (release ? errors : warnings).push(`${level}: ${drafts} part(s) or lesson step(s) still have DRAFT text`);
   }
 

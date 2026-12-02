@@ -1,33 +1,88 @@
-// Guided lessons, one per level. A step: { focus: partId, explode: 0..1, view: { x, y, z } radians, text, refs, where?, activity?, order? }.
+// Guided lessons, one per level.
+// Beginner (starter) and Normal (alevel) are { tasks }: guess / why { q, options, answer, hint, explain, show? },
+// match { items, cards: { partId: text that does not name the part }, explain }, build { items centre out, explain },
+// memory { items, explain }, crust { q, explain }. `explain` shows after the attempt. No citations at these two levels.
+// Intermediate and Advanced are still steps: { focus: partId, explode: 0..1, view: { x, y, z } radians, text, refs, where?, activity?, order? }.
 // activity 'order': put the parts in `order` (surface down) into that order.
 const say = (focus, explode, y, text, where, ...refs) => ({ focus, explode, view: { x: 0.35, y, z: 0 }, text, where, refs });
 
 export const LESSONS = {
-  starter: [
-    say('crust', 0.35, 0.6, 'This is the crust: the thin, hard, rocky outside of the Earth. Under the oceans it is about 7 km thick; under the land, about 40 km.',
-      'White et al. (1992), p. 19,683; Mooney et al. (1998), Plate 1, p. 733', 'white1992', 'mooney1998'),
-    say('mantle', 0.85, 1.2, 'Under the crust is the mantle, hot rock down to about 2,890 km. It is solid, but over millions of years it slowly flows.', 'PREM, Table I, p. 308; Garnero et al. (2016), p. 481', 'prem1981', 'garnero2016'),
-    say('cmb', 1, 1.4, 'About 2,890 km down, the rocky mantle meets the metal core. The metal below is much heavier than the rock above.', 'PREM, Table I, p. 308', 'prem1981'),
-    say('outer-core', 1, 1.5, 'The outer core is liquid metal, mostly iron and nickel. As it moves, it makes Earth’s magnetic field.', 'PREM, Table I, p. 308; Song & Richards (1996), p. 221', 'prem1981', 'song1996'),
-    say('inner-core', 1, 1.8, 'At the centre is a solid ball of iron, about 1,220 km from middle to edge, slowly growing as liquid metal freezes onto it.', 'Song & Richards (1996), p. 221', 'song1996'),
-    { ...say('inner-core', 1, 1.8, 'Now put the layers in order, from the surface to the centre.', 'PREM, Table I, p. 308', 'prem1981'), activity: 'order', order: ['crust', 'mantle', 'outer-core', 'inner-core'] },
-  ],
-  alevel: [
-    {
-      ...say('crust', 0.35, 0.6, 'The crust is separated from the other layers. In the two sections below, choose the line where crust meets mantle in each column.',
-        'White et al. (1992), p. 19,683; Mooney et al. (1998), Plate 1, p. 733', 'white1992', 'mooney1998'),
-      activity: 'compare',
-    },
-    {
-      ...say('moho', 0.5, 0.9, 'In a new cross-section, compressional waves speed up where crust gives way to mantle. What would you call that boundary?',
-        'PREM, Table I and footnote, p. 308; Garnero et al. (2016), p. 481', 'prem1981', 'garnero2016'),
-      activity: 'transfer',
-    },
-    say('lithosphere', 0.6, 1.0, 'The crust and the top of the mantle together make the tectonic plates. This model uses PREM’s seismic lid base at 80 km as a proxy for the base of the plates.', 'Garnero et al. (2016), p. 481; PREM, pp. 300, 308', 'prem1981', 'garnero2016'),
-    say('mantle', 0.85, 1.2, 'Shear waves pass through the mantle, so it responds as a solid. Over geological time it convects, heated by the core below and by radioactive decay.', 'PREM, Table I, p. 308; Garnero et al. (2016), p. 481', 'prem1981', 'garnero2016'),
-    say('outer-core', 1, 1.5, 'At about 2,890 km, shear waves stop. The outer core is liquid iron, and its movement makes the magnetic field.', 'PREM, Table I, p. 308; Song & Richards (1996), p. 221', 'prem1981', 'song1996'),
-    say('inner-core', 1, 1.8, 'At the centre is a solid iron ball about 1,220 km in radius, still growing as the liquid around it freezes.', 'Song & Richards (1996), p. 221', 'song1996'),
-  ],
+  starter: {
+    tasks: [
+      {
+        id: 'b-guess', type: 'guess', q: 'Which layer is the thickest?',
+        options: ['Crust', 'Mantle', 'Outer core', 'Inner core'], answer: 1,
+        hint: 'Look for the layer that goes nearly halfway to the centre.',
+        explain: 'The mantle is the thickest. It is hot rock from under the crust down to about 2,890 km, nearly halfway to the centre. It is solid, but over millions of years it slowly flows.',
+        show: { focus: 'mantle', explode: 0.85 },
+      },
+      {
+        id: 'b-match', type: 'match', items: ['crust', 'mantle', 'outer-core', 'inner-core'],
+        cards: {
+          crust: 'The thin, hard, rocky outside, the ground under your feet',
+          mantle: 'A very thick layer of hot rock that slowly flows',
+          'outer-core': 'Liquid metal that moves and makes the magnetic field',
+          'inner-core': 'A solid ball of iron at the very centre',
+        },
+        explain: 'The crust is the thin rocky outside. Under it is the mantle, hot rock that slowly flows. The outer core is liquid metal, and at the centre is a solid ball of iron.',
+      },
+      {
+        id: 'b-build', type: 'build', items: ['inner-core', 'outer-core', 'mantle', 'crust'],
+        explain: 'From the centre out, the Earth goes inner core, outer core, mantle, crust. The metal in the middle is much heavier than the rock above it.',
+      },
+      {
+        id: 'b-why', type: 'why', q: 'Why is the iron at the centre of the Earth?',
+        options: ['It is the heaviest, so it sank', 'It is the hottest, so it stays in the middle', 'The magnetic field pulls it there'], answer: 0,
+        hint: 'Think about what happens to a heavy stone dropped in water.',
+        explain: 'About 2,890 km down, the rocky mantle meets the metal core. The metal below is much heavier than the rock above, so the iron ended up at the centre.',
+      },
+      {
+        id: 'b-memory', type: 'memory', items: ['crust', 'mantle', 'outer-core', 'inner-core'],
+        explain: 'From the surface to the centre, the layers are crust, mantle, outer core and inner core.',
+      },
+    ],
+  },
+  alevel: {
+    tasks: [
+      {
+        id: 'n-guess', type: 'guess', q: 'Which layer is liquid?',
+        options: ['Crust', 'Asthenosphere', 'Mantle', 'Outer core', 'Inner core'], answer: 3,
+        hint: 'Shear waves cannot travel through a liquid. Where do they stop?',
+        explain: 'At about 2,890 km, shear waves stop. The outer core is liquid iron, and its movement makes the magnetic field.',
+        show: { focus: 'outer-core', explode: 1 },
+      },
+      {
+        id: 'n-match', type: 'match', items: ['crust', 'lithosphere', 'asthenosphere', 'mantle', 'outer-core', 'inner-core'],
+        cards: {
+          crust: 'Outermost rock, about 7 km thick under the oceans and about 40 km under the continents',
+          lithosphere: 'The tectonic plates, reaching about 80 km down in this model',
+          asthenosphere: 'Beneath the plates, 80 to 220 km down, where earthquake waves travel more slowly',
+          mantle: 'Solid rock down to about 2,890 km that flows very slowly over millions of years',
+          'outer-core': 'Liquid iron and nickel whose movement generates the magnetic field',
+          'inner-core': 'A solid iron sphere about 1,220 km in radius, growing as liquid freezes onto it',
+        },
+        explain: 'The crust and the top of the mantle together make the tectonic plates, the lithosphere. Beneath them is the asthenosphere. Shear waves pass through the mantle, so it responds as a solid, but the outer core is liquid iron. At the centre is a solid iron ball about 1,220 km in radius, still growing as the liquid around it freezes.',
+      },
+      {
+        id: 'n-build', type: 'build', items: ['inner-core', 'outer-core', 'mantle', 'asthenosphere', 'lithosphere', 'crust'],
+        explain: 'Denser layers lie deeper. Across the core–mantle boundary density rises from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth.',
+      },
+      {
+        id: 'n-why', type: 'why', q: 'The plate and the layer beneath it have almost the same density. Why does the plate stay on top?',
+        options: ['It is cold and rigid, the layer below is hot and soft', 'It is much denser than the layer below', 'The magnetic field holds it up'], answer: 0,
+        hint: 'Weight cannot explain it, so compare how hot and how strong the two layers are.',
+        explain: 'The plate is cold and rigid, and the asthenosphere beneath it is hot and soft. The crust and the top of the mantle together make the tectonic plates. This model uses PREM’s seismic lid base at 80 km as a proxy for the base of the plates.',
+      },
+      {
+        id: 'n-crust', type: 'crust', q: 'Choose the line where crust meets mantle in each column.',
+        explain: 'The Moho marks the base of the crust. Oceanic crust is about 7 km thick, while continental crust averages about 40 km, so the continental Moho is deeper.',
+      },
+      {
+        id: 'n-memory', type: 'memory', items: ['crust', 'mantle', 'outer-core', 'inner-core'],
+        explain: 'From the surface to the centre, the layers are crust, mantle, outer core and inner core.',
+      },
+    ],
+  },
   undergrad: [
     say('oceanic-crust', 0, 0.6, 'New ocean crust is made at mid-ocean ridges: rising mantle partly melts as the pressure drops. Normal crust is 7.1 ± 0.8 km thick; over plume-heated mantle it reaches 10.3 ± 1.7 km.',
       'White et al. (1992), pp. 19,683–19,684', 'white1992'),

@@ -183,7 +183,8 @@ $('btn-place').onclick = () => {
 };
 
 // ------------------------------------------------------------------ lessons
-let lesson = new Lesson(LESSONS[level]);
+const lessonSteps = (id) => (Array.isArray(LESSONS[id]) ? LESSONS[id] : []); // Beginner and Normal are task lists now, run elsewhere
+let lesson = new Lesson(lessonSteps(level));
 const LESSON_KEY = 'geohand.lesson.'; // + level: { i: step to carry on from, answers: { step: answered right } }
 let lessonAnswers = {};
 let viewTarget = null; // eased camera angle for the current lesson step
@@ -409,7 +410,7 @@ function setLevel(id) {
   level = id;
   if (mode === 'lesson') setMode('explore'); // the old level's lesson no longer applies
   saveLevel(id);
-  lesson = new Lesson(LESSONS[id]);
+  lesson = new Lesson(lessonSteps(id));
   lesson.jumpToPart(pendingSel);
   lessonSub();
   scene.reload(scene.index, id);
