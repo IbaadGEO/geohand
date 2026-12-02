@@ -78,3 +78,12 @@ test('quake task: an abort resolves with nothing missed', async () => {
   ac.abort();
   assert.deepEqual(await done, { right: false, missed: [] });
 });
+test('quake task: the find wording follows hands read at that step', () => {
+  const s = setup();
+  let hands = false;
+  s.ctx.hands = () => hands;
+  run(s.host, task, s.ctx);
+  hands = true; // the camera came on after the task started
+  btn(s.host, 'The mantle').onclick();
+  assert.match(text(s.host), /Point at it and hold/);
+});

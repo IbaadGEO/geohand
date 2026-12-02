@@ -54,7 +54,7 @@ export function run(host, task, ctx = {}) {
     function find() {
       scene.explodeTarget = 1; // Pull apart is blocked in tasks, so the task opens the Earth
       lift();
-      say(ctx.hands ? MS.find.hands : byTouch(MS.find.mouse));
+      say(ctx.hands?.() ? MS.find.hands : byTouch(MS.find.mouse));
       opts.replaceChildren();
       const target = idx(MISSION.target);
       const found = (shown) => {

@@ -252,7 +252,7 @@ function startTasks(restart = false) {
     load: () => rawLesson(id),
     save: (v) => { try { localStorage.setItem(LESSON_KEY + id, JSON.stringify(v)); } catch { /* not remembered */ } },
     ctx: {
-      scene, parts: EARTH[id].parts, level: id, reduced, hands: camOn && trackingState !== 'Mouse only',
+      scene, parts: EARTH[id].parts, level: id, reduced, hands: () => camOn && trackingState !== 'Mouse only', // read live: the camera may change mid-lesson
       quakeView: (on) => {
         missionSelect(on ? VIEWS.findIndex((v) => v.id === 'quake') : 0);
         if (on && reduced) Object.assign(scene.rot, viewTarget); // no glide to the earthquake view
@@ -270,6 +270,8 @@ function endTasks() {
   taskRun.cancel();
   taskRun = null;
   mouseDrag = null;
+  if (VIEWS[viewNow].id === 'quake') missionSelect(0); // left during the quake task's wave view
+  viewTarget = null;
   scene.setTaskLook(false);
   scene.clearPartXf();
   scene.clearTint();
@@ -1033,7 +1035,7 @@ const pointer = mountPointer();
 let partTargets = [], taskTargets = [], pointedPart = false;
 let openSpot = null, openedAt = null; // where the fingertip opened the Earth: no layer is picked until it moves away
 function atModel(x, y) {
-  if (taskRun) return taskRun.picking && scene.partXfActive ? taskTarget(x, y) : null;
+  if (taskRun) return taskRun.picking && (scene.partXfActive || scene.shownExplode >= 0.5) ? taskTarget(x, y) : null; // ring tasks move parts, the quake task opens the Earth
   if (mode !== 'explore' || tour || (drill && !drillPick) || scene.isolatedPart >= 0) return null;
   // a closed Earth: every layer has dots within a few pixels of the fingertip, so "the nearest layer" is noise
   // (measured 2026-11-23). Pointing and holding on it opens it instead; layers can be picked once they have come apart.
