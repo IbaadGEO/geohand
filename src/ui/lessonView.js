@@ -7,8 +7,9 @@ import * as match from './activities/match.js';
 import * as build from './activities/build.js';
 import * as memory from './activities/memory.js';
 import * as crust from './activities/crust.js';
+import * as quake from './activities/quake.js';
 
-const MODULES = { guess: choice, why: choice, match, build, memory, crust };
+const MODULES = { guess: choice, why: choice, match, build, memory, crust, quake };
 let last = Promise.resolve(); // a new run waits for the old one's clean-up, so its restore never undoes the new staging
 
 /** tasks: the level's task list. el: { count, dots, host, recap, finish, restart }. load() / save(obj): this level's saved lesson.

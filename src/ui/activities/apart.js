@@ -52,9 +52,9 @@ export function put(scene, i, xf, reduced) {
   if (reduced) scene.snapPartXf(i);
 }
 
-/** A ring point as it should look on screen right now: undo the model's turn so the ring faces the viewer. */
+/** A ring point as it should look on screen once the model's turn settles: undo that turn so the ring faces the viewer. */
 export function facing(scene, { x, y, z, s }) {
-  const q = scene.group.quaternion.clone().invert();
+  const q = scene.restQuaternion.invert();
   const v = scene.group.position.clone().set(x, y, z).applyQuaternion(q);
   return { x: v.x, y: v.y, z: v.z, s };
 }
@@ -72,7 +72,7 @@ export function spread(scene, idx, reduced) {
   return new Map(idx.map((i, k) => [i, ring[k]]));
 }
 
-/** Numbered pins that follow parts `idx` on screen. pin(i) is the element for part i. */
+/** Numbered pins that follow parts `idx` on screen. pin(i) is the element for part i; armed(true) brightens them while a card is picked. */
 export function pins(scene, idx) {
   const box = document.body.appendChild(document.createElement('div'));
   box.className = 'learn-pins';
@@ -90,7 +90,7 @@ export function pins(scene, idx) {
     }
     raf = requestAnimationFrame(tick);
   });
-  return { pin: (i) => els.get(i), stop: () => { cancelAnimationFrame(raf); box.remove(); } };
+  return { pin: (i) => els.get(i), armed: (on) => box.classList.toggle('armed', on), stop: () => { cancelAnimationFrame(raf); box.remove(); } };
 }
 
 /** Resolves `{ right: false, missed: [] }` on abort and disables the task's controls so a late press does nothing. */

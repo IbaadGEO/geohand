@@ -1,5 +1,5 @@
 // Physical state of each part, shown by how its dots move. Each state rests on cited values already in the content.
-// motion codes (read by the scene shader): 1 still solid, 2 slow creep, 3 convection shown as slabs and plumes, 4 liquid flow, 5 boundary pulse
+// motion codes (read by the scene shader; motionOf below adds 6-8): 1 still solid, 2 slow creep, 3 convection shown as slabs and plumes, 4 liquid flow, 5 boundary pulse
 export const STATES = {
   plate: { motion: 1, label: 'Solid. Moves with its tectonic plate', where: 'Garnero et al. (2016), p. 481', refs: ['garnero2016'] },
   creep: { motion: 2, label: 'Solid: shear waves pass, but more slowly and more damped than in the plate above', where: 'PREM, Table I and footnote, p. 308', refs: ['prem1981'] },
@@ -27,3 +27,13 @@ const stateKey = (id, kind) => BY_ID[id] || (kind === 'boundary' ? 'boundary' : 
 export function stateOf(id, kind) {
   return STATES[stateKey(id, kind)] || null;
 }
+
+// Motions beyond the states, so no two parts move alike: 6 growing solid, 7 plates, 8 thin skin (high continents, low ocean floor)
+const MOTION_BY_ID = {
+  'inner-core': 6, 'innermost-inner-core': 6,
+  lithosphere: 7, 'lithospheric-mantle': 7,
+  crust: 8, // the split crusts keep their plate motion, their real layout is drawn by the model
+};
+
+/** Motion code for a part's dots (read by the scene shader), or 0 if it has no state. */
+export const motionOf = (id, kind) => MOTION_BY_ID[id] || stateOf(id, kind)?.motion || 0;

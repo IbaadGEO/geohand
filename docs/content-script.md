@@ -459,13 +459,16 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 3. **build** *(b-build)*
    - Parts: inner-core, outer-core, mantle, crust
    - Explanation: From the centre out, the Earth goes inner core, outer core, mantle, crust. The metal in the middle is much heavier than the rock above it.
-4. **why** *(b-why)* Why is the iron at the centre of the Earth?
+4. **quake** *(b-quake)*
+   - Parts: explain
+   - Explanation: It is liquid. S waves cannot cross a liquid, and none get through the outer core. P waves can. The density does jump here, from 5.57 to 9.90 g/cm^3^, but that is not what stops S waves.
+5. **why** *(b-why)* Why is the iron at the centre of the Earth?
    - ✔ It is the heaviest, so it sank
    - It is the hottest, so it stays in the middle
    - It is the coldest part, so it shrank
    - Hint: Think about what happens to a heavy stone dropped in water.
    - Explanation: About 2,890 km down, the rocky mantle meets the metal core. The metal below is much heavier than the rock above, so the iron ended up at the centre.
-5. **memory** *(b-memory)*
+6. **memory** *(b-memory)*
    - Parts: crust, mantle, outer-core, inner-core
    - Explanation: From the surface to the centre, the layers are crust, mantle, outer core and inner core.
 
@@ -717,15 +720,18 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 3. **build** *(n-build)*
    - Parts: inner-core, outer-core, mantle, asthenosphere, lithosphere, crust
    - Explanation: Deeper layers are denser, except the plate and the soft layer beneath it, which weigh about the same. Across the core–mantle boundary density rises from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth.
-4. **why** *(n-why)* The plate and the layer beneath it weigh about the same. How do we know the layer beneath is different?
+4. **quake** *(n-quake)*
+   - Parts: explain
+   - Explanation: It is liquid. S waves cannot cross a liquid, and none get through the outer core. P waves can. The density does jump here, from 5.57 to 9.90 g/cm^3^, but that is not what stops S waves.
+5. **why** *(n-why)* The plate and the layer beneath it weigh about the same. How do we know the layer beneath is different?
    - ✔ Earthquake waves travel more slowly through it
    - It is liquid rock
    - It is made of metal
    - Hint: Think about what earthquake waves tell us.
    - Explanation: Earthquake waves travel more slowly through the asthenosphere, the softer layer beneath the plates. It is still solid, because shear waves pass through it.
-5. **crust** *(n-crust)* Choose the line where crust meets mantle in each column.
+6. **crust** *(n-crust)* Choose the line where crust meets mantle in each column.
    - Explanation: The Moho marks the base of the crust. Oceanic crust is about 7 km thick, while continental crust averages about 40 km, so the continental Moho is deeper.
-6. **memory** *(n-memory)*
+7. **memory** *(n-memory)*
    - Parts: crust, mantle, outer-core, inner-core
    - Explanation: From the surface to the centre, the layers are crust, mantle, outer core and inner core.
 

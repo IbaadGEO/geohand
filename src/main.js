@@ -10,7 +10,7 @@ import { buildTour } from './tour.js';
 import { showOrderActivity } from './ui/orderActivity.js';
 import { loopFor, LOOPS } from './content/earth/learn.js';
 import { runLoop, loadProgress } from './ui/learnLoop.js';
-import { stateOf } from './content/earth/states.js';
+import { motionOf } from './content/earth/states.js';
 import { faceColors, mountViewSwitch, VIEWS } from './ui/propertyView.js';
 import { buildQuake } from './ui/quakeView.js';
 import { buildShock } from './ui/shockView.js';
@@ -88,7 +88,7 @@ let playground = null; // the open Earth playground's controls, or null (declare
 let quakeTimer = 0;
 const overlays = {}; // data views drawn as dots, by view id
 try {
-  scene = new HoloScene($('scene'), MODELS, level, (p) => stateOf(p.id, p.kind)?.motion || 0, faceColors);
+  scene = new HoloScene($('scene'), MODELS, level, (p) => motionOf(p.id, p.kind), faceColors);
   scene.uniforms.uFlow.value.set(KM(220), KM(660), KM(1000), KM(2891));
   eyepiece = mountEyepiece(scene);
   quake = buildQuake(scene.uniforms);
@@ -179,6 +179,8 @@ const markLevel = () => {
   setPlain(PLAIN.includes(level));
   levelButtons.forEach((b) => b.classList.toggle('on', b.dataset.level === level));
   $('level-who').textContent = `${LEVELS.find((l) => l.id === level).who} ${EARTH[level].parts.length} parts.`;
+  $('mission-play').hidden = taskLevel(); // Beginner and Normal run Earthquake waves inside the lesson
+  document.querySelector('.order-hint').textContent = `New here? Do ${taskLevel() ? '1 and 2' : '1, 2 and 3'} in order.`;
 };
 markLevel();
 $('btn-place').onclick = () => {
@@ -215,6 +217,7 @@ function saveLesson() {
 function setMode(m, keepIsolation = false) {
   if (m === 'lesson') endPlayground();
   if (m === 'lesson') endMission();
+  if (m === 'lesson' && intro) endIntro(); // its card would sit over the lesson and ask for moves the tasks lock
   if (m === 'lesson' && mode !== 'lesson') lessonAnswers = loadLesson().answers || {};
   mode = m;
   $('mode-lesson').hidden = m === 'lesson';
@@ -236,6 +239,7 @@ function startTasks(restart = false) {
   if (guide.active) guide.end();
   views.select(0);
   scene.resetView(); // the ring stages from the starting view: cut faces showing, Earth at its usual size
+  scene.setTaskLook(true);
   scene.autoSpin = false;
   $('b-spin').classList.remove('on');
   viewTarget = null;
@@ -249,11 +253,16 @@ function startTasks(restart = false) {
     load: () => rawLesson(id),
     save: (v) => { try { localStorage.setItem(LESSON_KEY + id, JSON.stringify(v)); } catch { /* not remembered */ } },
     ctx: {
-      scene, parts: EARTH[id].parts, level: id, reduced,
+      scene, parts: EARTH[id].parts, level: id, reduced, hands: () => camOn && trackingState !== 'Mouse only', // read live: the camera may change mid-lesson
+      quakeView: (on) => {
+        missionSelect(on ? VIEWS.findIndex((v) => v.id === 'quake') : 0);
+        if (on && reduced) Object.assign(scene.rot, viewTarget); // no glide to the earthquake view
+        if (!on || reduced) viewTarget = null; // off: the task look's turn takes over again
+      },
       show: ({ focus, explode }) => { scene.setSel(partIndex(focus)); if (explode != null) scene.explodeTarget = explode; },
     },
     restart,
-    onEnd: unlockPlay,
+    onEnd: () => { scene.setTaskLook(false); unlockPlay(); },
   });
 }
 /** Stops a task lesson part way: its task resolves, and every part goes back in place. */
@@ -262,7 +271,13 @@ function endTasks() {
   taskRun.cancel();
   taskRun = null;
   mouseDrag = null;
+  if (VIEWS[viewNow].id === 'quake') missionSelect(0); // left during the quake task's wave view
+  viewTarget = null;
+  scene.setTaskLook(false);
   scene.clearPartXf();
+  scene.clearTint();
+  scene.explodeTarget = 0; // leave the Earth whole and nothing picked
+  scene.setSel(-1);
   // a cut-short task leaves its ring's zoom and phone lift behind; the next mode sets its own after this
   scene.scaleTarget = 1;
   scene.pullTarget.set(0, 0);
@@ -1023,7 +1038,7 @@ const pointer = mountPointer();
 let partTargets = [], taskTargets = [], pointedPart = false;
 let openSpot = null, openedAt = null; // where the fingertip opened the Earth: no layer is picked until it moves away
 function atModel(x, y) {
-  if (taskRun) return taskRun.picking && scene.partXfActive ? taskTarget(x, y) : null;
+  if (taskRun) return taskRun.picking && (scene.partXfActive || scene.shownExplode >= 0.5) ? taskTarget(x, y) : null; // ring tasks move parts, the quake task opens the Earth
   if (mode !== 'explore' || tour || (drill && !drillPick) || scene.isolatedPart >= 0) return null;
   // a closed Earth: every layer has dots within a few pixels of the fingertip, so "the nearest layer" is noise
   // (measured 2026-11-23). Pointing and holding on it opens it instead; layers can be picked once they have come apart.
@@ -1533,7 +1548,7 @@ function introTick(t) {
   intro.tick({ dRot, explode: scene.shownExplode, sel: scene.sel, t });
   if (intro.step === 'done') {
     endIntro();
-    return startMission(); // the motions learnt, the first mission gives them a purpose
+    return taskLevel() ? setMode('lesson') : startMission(); // the motions learnt, the lesson (or the first mission) gives them a purpose
   }
   $('intro-progress').hidden = intro.step !== 'turn';
   $('intro-bar').style.width = `${intro.turned * 100}%`;
@@ -1589,6 +1604,7 @@ function frame(now) {
   control(t, dt, freshFrame);
   updateLegend();
   if (viewTarget && !scene.holdVel) {
+    scene.turnTo = null; // the view of a lesson step wins over the turn back from the task look
     // ease toward the lesson step's view; a hand or mouse steering the model takes over
     const k = Math.min(1, dt * 3);
     for (const a of ['x', 'y', 'z']) scene.rot[a] += (viewTarget[a] - scene.rot[a]) * k;

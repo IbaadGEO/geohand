@@ -1,9 +1,11 @@
 // Guided lessons, one per level.
 // Beginner (starter) and Normal (alevel) are { tasks }: guess / why { q, options, answer, hint, explain, show? },
 // match { items, cards: { partId: text that does not name the part }, explain }, build { items centre out, explain },
-// memory { items, explain }, crust { q, explain }. `explain` shows after the attempt. No citations at these two levels.
+// memory { items, explain }, crust { q, explain }, quake { items: ['explain'], explain } (Earthquake waves, its text in mission.js). `explain` shows after the attempt. No citations at these two levels.
 // Intermediate and Advanced are still steps: { focus: partId, explode: 0..1, view: { x, y, z } radians, text, refs, where?, activity?, order? }.
 // activity 'order': put the parts in `order` (surface down) into that order.
+import { MISSION } from './mission.js';
+
 const say = (focus, explode, y, text, where, ...refs) => ({ focus, explode, view: { x: 0.35, y, z: 0 }, text, where, refs });
 
 export const LESSONS = {
@@ -30,6 +32,7 @@ export const LESSONS = {
         id: 'b-build', type: 'build', items: ['inner-core', 'outer-core', 'mantle', 'crust'],
         explain: 'From the centre out, the Earth goes inner core, outer core, mantle, crust. The metal in the middle is much heavier than the rock above it.',
       },
+      { id: 'b-quake', type: 'quake', items: ['explain'], explain: MISSION.steps.explain.explain },
       {
         id: 'b-why', type: 'why', q: 'Why is the iron at the centre of the Earth?',
         options: ['It is the heaviest, so it sank', 'It is the hottest, so it stays in the middle', 'It is the coldest part, so it shrank'], answer: 0,
@@ -67,6 +70,7 @@ export const LESSONS = {
         id: 'n-build', type: 'build', items: ['inner-core', 'outer-core', 'mantle', 'asthenosphere', 'lithosphere', 'crust'],
         explain: 'Deeper layers are denser, except the plate and the soft layer beneath it, which weigh about the same. Across the core–mantle boundary density rises from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth.',
       },
+      { id: 'n-quake', type: 'quake', items: ['explain'], explain: MISSION.steps.explain.explain },
       {
         id: 'n-why', type: 'why', q: 'The plate and the layer beneath it weigh about the same. How do we know the layer beneath is different?',
         options: ['Earthquake waves travel more slowly through it', 'It is liquid rock', 'It is made of metal'], answer: 0,

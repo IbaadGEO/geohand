@@ -17,6 +17,7 @@ attribute float aMotion;
 attribute vec2 aShell; // inner and outer radius of the dot's part
 uniform float uMotion;
 uniform float uProp;
+uniform float uTask; // 1 while a lesson task runs: grey, cut open, seen from above
 uniform float uExplode;
 uniform float uTime;
 uniform float uSize;
@@ -25,6 +26,8 @@ uniform float uScatter;
 uniform float uHi;
 uniform float uSel;
 uniform float uFlash;
+uniform vec4 uTint; // part index, then the colour a task's feedback flashes it
+uniform float uTintA;
 uniform float uIsolate;
 uniform vec2 uPull;
 uniform vec4 uXf[${MAXP}]; // per part: xyz offset (model units), w scale
@@ -47,12 +50,47 @@ vec3 convectZone(vec3 q) {
   }
   return vec3(0.0);
 }
+// Plates: a dot's patch is the nearest of seven fixed plate centres. Returns (patch index, angle to the patch edge in rad).
+const vec3 PC0 = vec3(0.0, 1.0, 0.0), PC1 = vec3(0.0, -1.0, 0.0), PC2 = vec3(0.94, 0.33, 0.0), PC3 = vec3(-0.47, 0.33, 0.82), PC4 = vec3(-0.47, 0.33, -0.82), PC5 = vec3(0.47, -0.33, 0.82), PC6 = vec3(0.47, -0.33, -0.82);
+vec3 plateC(int i) { return i == 0 ? PC0 : i == 1 ? PC1 : i == 2 ? PC2 : i == 3 ? PC3 : i == 4 ? PC4 : i == 5 ? PC5 : PC6; }
+vec2 plateOf(vec3 n) {
+  float best = -2.0, next = -2.0, idx = 0.0;
+  for (int i = 0; i < 7; i++) {
+    float d = dot(n, normalize(plateC(i)));
+    if (d > best) { next = best; best = d; idx = float(i); } else if (d > next) next = d;
+  }
+  return vec2(idx, 0.5 * (acos(clamp(next, -1.0, 1.0)) - acos(clamp(best, -1.0, 1.0))));
+}
+// rotate v about the unit axis k by angle a (Rodrigues)
+vec3 rotAxis(vec3 v, vec3 k, float a) { float c = cos(a), s = sin(a); return v * c + cross(k, v) * s + k * dot(k, v) * (1.0 - c); }
 void main() {
   // motion shows physical state (src/content/earth/states.js); speeds are schematic, not to scale
   vec3 q = position;
   float m = uMotion > 0.5 ? aMotion : 1.0;
   if (m > 1.5 && m < 2.5) q = rotY(q, 0.05 * sin(uTime * 0.35 + aSeed * 6.283)); // creep: slow drift back and forth
   else if (m > 3.5 && m < 4.5) q = rotY(q, uFlowT * (0.32 + 0.22 * sin(q.y * 7.0 + aSeed * 2.0))); // liquid: flowing swirl (its own clock, so the playground can speed it up or stop it)
+  // growing solid: dots stay put; they twinkle, and a bright band at the edge creeps outward and fades (liquid freezing on)
+  float lit = 1.0, band = 0.0;
+  if (m > 5.5 && m < 6.5) {
+    float f = fract(uTime * 0.1), rb = aShell.y * (0.75 + 0.25 * f);
+    band = (1.0 - f) * smoothstep(0.07 * aShell.y, 0.0, abs((uTask > 0.5 ? length(q.xz) : length(q)) - rb)); // from above: a ring on the cut
+    lit = 0.6 + 0.25 * sin(uTime * 2.3 + aSeed * 60.0) + 1.6 * band;
+  }
+  // plates: each patch turns to and fro about its own centre at its own rate, so neighbours drift and grind; the cracks show dark
+  if (m > 6.5 && m < 7.5) {
+    vec2 pl = plateOf(normalize(position));
+    q = rotAxis(q, normalize(plateC(int(pl.x))), 0.3 * sin(uTime * (0.25 + 0.09 * pl.x) + pl.x * 1.7));
+    vec2 now = plateOf(normalize(q)); // a dot that has slid over its neighbour's patch dims too, so the cracks stay sharp
+    lit = (0.55 + 0.13 * mod(pl.x * 3.0, 5.0)) * (now.x == pl.x ? mix(0.1, 1.0, smoothstep(0.02, 0.05, now.y)) : 0.1); // each patch its own shade, so the mosaic shows without colour
+  }
+  // skin: a thin shell pushed out by a smooth pattern, high bright continents and low dim ocean floor, drifting very slowly
+  if (m > 7.5 && m < 8.5) {
+    vec3 n = rotY(normalize(q), uTime * 0.03);
+    float h = sin(dot(n, vec3(2.3, 1.1, 1.7)) * 1.6) + 0.7 * sin(dot(n, vec3(-1.4, 2.6, 0.9)) * 2.1 + 1.0);
+    float land = smoothstep(0.35, 0.75, h);
+    q *= 1.0 + land * (0.035 + 0.015 * sin(uTime * 0.4));
+    lit = mix(0.45, 1.25, land);
+  }
   // playground: a thicker or thinner crust keeps its base and moves its top, so the change shows from outside
   if (abs(aPart - uThickPart) < 0.5) { float r = length(q); q *= (aShell.x + (r - aShell.x) * uThick) / max(r, 1e-4); }
   vec3 zone = m > 2.5 && m < 3.5 ? convectZone(q) : vec3(0.0);
@@ -62,6 +100,33 @@ void main() {
     float rr = zone.y + mod(r - zone.y + zone.x * uConvectT * 0.05, span);
     edge = smoothstep(0.0, 0.015, rr - zone.y) * smoothstep(0.0, 0.015, zone.z - rr); // fade in and out where a dot wraps round
     q *= rr / max(r, 1e-4);
+  }
+  // Task view, thin shells: from above a true-thickness ring is a hairline, so every dot of the shell is laid on a band round the cut,
+  // drawn wider than true (schematic, thinness order kept: asthenosphere > plates > crust), and the band itself shows the state.
+  // Uses aMotion, not m, so with reduced motion the still patterns stay (only the time stops).
+  float band2 = 0.0; // 2: a dot on the band (both halves kept); 1: a band dot left out (a plate crack, or thinning the crust's many dots)
+  float mc = aMotion;
+  if (uTask > 0.5 && aShell.y - aShell.x < 0.1 * aShell.y && (abs(mc - 2.0) < 0.5 || abs(mc - 7.0) < 0.5 || abs(mc - 8.0) < 0.5)) {
+    float R = aShell.y, lon = atan(position.z, position.x), tt = uTime * uMotion, u = fract(aSeed * 13.7), r;
+    band2 = 2.0;
+    if (mc > 7.5) { // crust: raised bright continents, low dim thin ocean floor; drifts very slowly
+      float a = lon + tt * 0.03, h = sin(a * 2.0 + 0.7) + 0.7 * sin(a * 3.0 - 1.3);
+      float land = smoothstep(0.2, 0.6, h);
+      r = R * (1.0 + 0.06 * land) - R * mix(0.04, 0.1, land) * u;
+      lit = mix(0.12, 1.2, land);
+      if (fract(aSeed * 7.7) > 0.12) band2 = 1.0; // the crust has far more dots than the others: thinned, or the band whites out
+    } else if (mc > 6.5) { // plates: seven rigid segments, each sliding to and fro at its own rate, dark cracks between
+      float seg = 6.2831853 / 7.0, k = floor(mod(lon, 6.2831853) / seg), x = mod(lon, 6.2831853) - k * seg;
+      if (x < 0.07 || x > seg - 0.07) band2 = 1.0; // the crack
+      lon = k * seg + x + 0.07 * sin(tt * (0.3 + 0.08 * k) + k * 1.9);
+      r = R - R * 0.14 * u;
+      lit = 0.6 + 0.1 * mod(k * 3.0, 5.0);
+    } else { // asthenosphere: soft rock oozing, a smooth swell of thickness and brightness travelling slowly round
+      float w = sin(3.0 * lon - tt * 0.6);
+      r = R - R * 0.2 * (1.0 + 0.25 * w) * u; // never thinner than the plates band (0.14)
+      lit = 0.7 + 0.3 * w;
+    }
+    q = vec3(r * cos(lon), -0.002, r * sin(lon));
   }
   vec3 p = q + aDir * uExplode;
   vec4 xf = uXf[int(aPart + 0.5)];
@@ -76,19 +141,25 @@ void main() {
   float hi = abs(aPart - uHi) < 0.5 ? 1.0 : 0.0;
   float sel = abs(aPart - uSel) < 0.5 ? 1.0 : 0.0;
   float boost = max(hi, sel);
-  gl_PointSize = uSize * uPR * (0.8 + 0.5 * fract(aSeed * 7.13)) * (1.0 + 0.7 * boost + 1.3 * flash) * (zone.x != 0.0 ? 1.4 : 1.0) * (${CAM_Z.toFixed(1)} / -mv.z);
+  gl_PointSize = uSize * uPR * (0.8 + 0.5 * fract(aSeed * 7.13)) * (1.0 + 0.7 * boost + 1.3 * flash) * (zone.x != 0.0 ? 1.4 : 1.0) * (1.0 + 1.5 * band) * (${CAM_Z.toFixed(1)} / -mv.z);
   // boundaries glow a little brighter than the layers, with a bright band sweeping round them like a seismic wave crossing
   float sweep = pow(0.5 + 0.5 * cos(atan(q.z, q.x) - uTime * 0.6), 12.0);
-  float glow = m > 4.5 ? 1.0 + 0.6 * sweep : 0.85;
+  float glow = (m > 4.5 && m < 5.5 ? 1.0 + 0.6 * sweep : 0.85) * lit;
   vec3 base = zone.x < 0.0 ? mix(aColor, vec3(0.42, 0.66, 1.0), 0.85) : zone.x > 0.0 ? mix(aColor, vec3(1.0, 0.9, 0.55), 0.85) : aColor; // slabs blue, plumes pale, as on the cut face
   vColor = mix(base * glow, vec3(1.0), min(1.0, 0.45 * boost + 0.85 * flash));
   if (any(lessThan(abs(uHeatParts - aPart), vec4(0.5)))) vColor = mix(vColor, uHeat > 0.0 ? vec3(1.0, 0.42, 0.12) : vec3(0.42, 0.68, 1.0), min(0.75, abs(uHeat) * 0.75));
+  if (uTask > 0.5) vColor = mix(vColor, vec3(dot(vColor, vec3(0.299, 0.587, 0.114))), 0.85); // tasks: no hue to match by
+  if (abs(aPart - uTint.x) < 0.5) vColor = mix(vColor, uTint.yzw, uTintA); // after the grey, so feedback shows in tasks
   float visiblePart = uIsolate < 0.0 || abs(aPart - uIsolate) < 0.5 ? 1.0 : 0.0;
   // with a layer highlighted, the others fade back so it reads clearly
   float dim = uSel >= 0.0 && sel < 0.5 ? 0.3 * (1.0 - 0.8 * uFlash) : 1.0; // the rest all but vanishes at each pulse
   // in a property view the coloured faces carry the data, so the dots step back
   // property views cut the Earth at the equator: everything above is hidden, so the coloured face lies open
-  float cut = uProp > 0.5 && position.y + aDir.y > 0.012 ? 0.0 : 1.0;
+  float cut = (uProp > 0.5 || uTask > 0.5) && (aDir.y > 0.0 || q.y > 0.012) ? 0.0 : 1.0; // upper half hidden; after motion, dots turned above the equator are hidden too
+  // seen from above, a shell's far side fills its hole: hide it so the shell reads as a ring (thin shells are laid on a band instead)
+  if (uTask > 0.5 && band2 < 0.5 && length(q.xz) < aShell.x * 0.98) cut = 0.0;
+  if (band2 > 1.5) cut = 1.0; // both halves feed the band
+  if (band2 > 0.5 && band2 < 1.5) cut = 0.0;
   // in the mantle, rock outside the slabs and plumes steps back so the moving rock reads
   vA = edge * (m > 2.5 && m < 3.5 && zone.x == 0.0 ? 0.55 : 1.0) * (0.9 - 0.9 * uScatter) * (1.0 + 0.2 * boost) * visiblePart * dim * cut * (uProp > 0.5 ? 0.3 : 1.0);
   if (xf.w < 1e-3) { gl_PointSize = 0.0; vA = 0.0; } // a part shrunk away by a task: its dots would pile up at the centre
@@ -113,7 +184,7 @@ void main() {
   gl_Position.xy += uPull * gl_Position.w;
 }`;
 const FACE_FRAG = /* glsl */ `
-uniform float uProp; uniform float uScatter; uniform float uIsolate; uniform float uSel; uniform float uFlash; uniform float uPart; uniform float uPropOnly;
+uniform float uProp; uniform float uTask; uniform float uScatter; uniform float uIsolate; uniform float uSel; uniform float uFlash; uniform float uPart; uniform float uPropOnly; uniform vec4 uTint; uniform float uTintA;
 varying vec3 vC;
 varying float vTop;
 varying vec2 vXZ;
@@ -137,7 +208,7 @@ vec2 plume(float lon, float r, float lonP) {
 void main() {
   if (uPropOnly > 0.5 && uProp < 0.5) discard;
   if (uIsolate >= 0.0 && abs(uPart - uIsolate) > 0.5) discard;
-  if (uProp > 0.5 && vTop > 0.5) discard; // the upper half's faces go with the cut
+  if ((uProp > 0.5 || uTask > 0.5) && vTop > 0.5) discard; // the upper half's faces go with the cut
   float dim = uProp < 0.5 && uSel >= 0.0 && abs(uPart - uSel) > 0.5 ? 0.3 * (1.0 - 0.8 * uFlash) : 1.0; // property views show every face fully
   vec3 c = vC;
   float a = uProp < 0.5 ? 0.42 : 0.95;
@@ -158,6 +229,8 @@ void main() {
   }
   if (any(lessThan(abs(uHeatParts - uPart), vec4(0.5)))) c = mix(c, uHeat > 0.0 ? vec3(1.0, 0.42, 0.12) : vec3(0.42, 0.68, 1.0), min(0.75, abs(uHeat) * 0.75));
   if (abs(uPart - uSel) < 0.5) c = mix(c, vec3(1.0), 0.75 * uFlash);
+  if (uTask > 0.5) c = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))), 0.85);
+  if (abs(uPart - uTint.x) < 0.5) c = mix(c, uTint.yzw, uTintA);
   gl_FragColor = vec4(c, a * (1.0 - uScatter) * dim);
 }`;
 
@@ -231,6 +304,8 @@ export class HoloScene {
       // reduced-motion settings switch the state animation off
       uMotion: { value: matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 1 },
       uFlow: { value: new THREE.Vector4() }, // set by the model (main.js)
+      uTask: { value: 0 },
+      uTint: { value: new THREE.Vector4(-1, 1, 1, 1) }, uTintA: { value: 0 }, // a task's feedback flash on one part (setTint)
       uProp: { value: 0 }, // 0 layers, 1..4 the property views (ui/propertyView.js)
       // Earth playground: liquid flow and convection run on their own clocks so a rate change never jumps the pattern
       uFlowT: { value: 0 }, uConvectT: { value: 0 },
@@ -256,6 +331,8 @@ export class HoloScene {
     this.vel = { x: 0, y: 0 };
     this.scale = 1;
     this.scaleTarget = 1;
+    this.taskLook = false; // lesson tasks: grey, cut, from above (setTaskLook)
+    this.turnTo = null; // a turn the model glides to
     this.holdVel = false; // true while a hand / mouse is steering the rotation
     this.autoSpin = true;
     this.idle = 0; // seconds since last interaction
@@ -415,7 +492,7 @@ export class HoloScene {
     const mat = new THREE.ShaderMaterial({
       vertexShader: FACE_VERT,
       fragmentShader: FACE_FRAG,
-      uniforms: { uExplode: u.uExplode, uProp: u.uProp, uPull: u.uPull, uXf: u.uXf, uScatter: u.uScatter, uIsolate: u.uIsolate, uSel: u.uSel, uFlash: u.uFlash, uDir: { value: new THREE.Vector3(...inst.dir) }, uPart: { value: pi }, uPropOnly: { value: propOnly ? 1 : 0 }, uTime: u.uTime, uMotion: u.uMotion, uFlow: u.uFlow, uConvectT: u.uConvectT, uHeatParts: u.uHeatParts, uHeat: u.uHeat, uConvect: { value: this.motionOf(p) === 3 ? 1 : 0 } },
+      uniforms: { uExplode: u.uExplode, uProp: u.uProp, uTask: u.uTask, uPull: u.uPull, uXf: u.uXf, uScatter: u.uScatter, uIsolate: u.uIsolate, uSel: u.uSel, uFlash: u.uFlash, uTint: u.uTint, uTintA: u.uTintA, uDir: { value: new THREE.Vector3(...inst.dir) }, uPart: { value: pi }, uPropOnly: { value: propOnly ? 1 : 0 }, uTime: u.uTime, uMotion: u.uMotion, uFlow: u.uFlow, uConvectT: u.uConvectT, uHeatParts: u.uHeatParts, uHeat: u.uHeat, uConvect: { value: this.motionOf(p) === 3 ? 1 : 0 } },
       transparent: true,
       side: THREE.DoubleSide,
       depthWrite: true,
@@ -431,6 +508,7 @@ export class HoloScene {
     if (this.points) this.group.remove(this.points);
     if (this.faces) this.group.remove(...this.faces);
     this.faces = g.faces;
+    for (const f of g.faces) f.material.depthWrite = !this.taskLook; // in the task look the dots under a face must show through
     if (g.faces.length) this.group.add(...g.faces);
     this.points = new THREE.Points(g.geo, this.material);
     this.points.frustumCulled = false;
@@ -496,9 +574,13 @@ export class HoloScene {
   get isolatedPart() {
     return this.uniforms.uIsolate.value;
   }
+  get tiltMax() {
+    return this.taskLook || this.turnTo ? Math.PI / 2 : 1.4; // the task look sees straight down
+  }
   rotateBy(dyaw, dpitch, dt = 1 / 60) {
+    this.turnTo = null;
     this.rot.y += dyaw;
-    this.rot.x = clamp(this.rot.x + dpitch, -1.4, 1.4);
+    this.rot.x = clamp(this.rot.x + dpitch, -this.tiltMax, this.tiltMax);
     this.vel.y += (dyaw / Math.max(dt, 0.008) - this.vel.y) * 0.3;
     this.vel.x += (dpitch / Math.max(dt, 0.008) - this.vel.x) * 0.3;
     this.idle = 0;
@@ -520,6 +602,30 @@ export class HoloScene {
     this.isolate();
     this.setSel(-1);
     this.clearPartXf();
+  }
+  /** Lesson tasks: parts grey, cut open at the equator and seen from straight above, so shape and motion are the clues.
+   *  Off puts the colours, the whole Earth and the model's usual turn back. The turn glides, or snaps with reduced motion. */
+  setTaskLook(on) {
+    this.taskLook = on;
+    this.uniforms.uTask.value = on ? 1 : 0;
+    for (const f of this.faces) f.material.depthWrite = !on;
+    this.turnTo = on ? { x: Math.PI / 2, y: 0, z: 0 } : { ...this.models[this.index].view };
+    this.vel.x = this.vel.y = 0;
+    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { Object.assign(this.rot, this.turnTo); this.turnTo = null; }
+  }
+  /** The turn the model is heading to (a glide may still be on its way), for placing parts that must face the viewer. */
+  get restQuaternion() {
+    const r = this.turnTo ?? this.rot;
+    return new THREE.Quaternion().setFromEuler(new THREE.Euler(r.x, r.y, r.z, 'YXZ'));
+  }
+  /** Flashes part i towards colour rgb ([r, g, b], 0..1) by amount 0..1, over the task grey. */
+  setTint(i, [r, g, b], amount) {
+    this.uniforms.uTint.value.set(i, r, g, b);
+    this.uniforms.uTintA.value = amount;
+  }
+  clearTint() {
+    this.uniforms.uTint.value.x = -1;
+    this.uniforms.uTintA.value = 0;
   }
   /** Move and scale part i in model space ({ x, y, z } offset, s scale about the origin); eased in update(). */
   setPartXf(i, { x = 0, y = 0, z = 0, s = 1 }) {
@@ -636,11 +742,17 @@ export class HoloScene {
 
     if (!this.holdVel) {
       this.rot.y += this.vel.y * dt;
-      this.rot.x = clamp(this.rot.x + this.vel.x * dt, -1.4, 1.4);
+      this.rot.x = clamp(this.rot.x + this.vel.x * dt, -this.tiltMax, this.tiltMax);
       const k = Math.exp(-2.6 * dt);
       this.vel.x *= k;
       this.vel.y *= k;
       if (this.autoSpin && this.idle > 2.0 && Math.hypot(this.vel.x, this.vel.y) < 0.05) this.rot.y += 0.14 * this.play.spinRate * dt;
+    }
+
+    if (this.turnTo && !this.holdVel) {
+      const k = 1 - Math.exp(-4 * dt), to = this.turnTo;
+      for (const a of ['x', 'y', 'z']) this.rot[a] += (to[a] - this.rot[a]) * k;
+      if (['x', 'y', 'z'].every((a) => Math.abs(to[a] - this.rot[a]) < 0.003)) { Object.assign(this.rot, to); this.turnTo = null; }
     }
 
     this.uniforms.uPull.value.lerp(this.pullTarget, 1 - Math.exp(-12 * dt));
