@@ -86,7 +86,7 @@ export async function run(host, task, ctx) {
       };
 
       const drop = (i) => {
-        if (ctx.signal?.aborted || !items.includes(i) || done.has(i)) return; // a drag can end after an abort
+        if (ctx.signal?.aborted || att.done || !items.includes(i) || done.has(i)) return; // a drag can end after an abort; a pick after the last card must not wipe Next
         if (card < 0) return say('Pick a card first.');
         const c = card;
         card = -1;
