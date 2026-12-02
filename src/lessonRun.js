@@ -49,3 +49,12 @@ export function reviewItems(missed, tasks, max = 2) {
   }
   return out;
 }
+
+/** End-of-lesson retries: items missed by this visit's tasks (`fresh`), except ones already shown as review at its start. */
+export function retryItems(missed, fresh, reviewed, tasks) {
+  return reviewItems([...missed].filter((k) => fresh.has(k) && !reviewed.has(k)), tasks, Infinity);
+}
+
+/** One item of a task, for a review or a retry: match gets one card with every part, build one slot, memory one pin. */
+export const itemTask = (task, itemId) =>
+  task.type === 'match' ? { ...task, only: [itemId] } : task.items ? { ...task, items: [itemId] } : task;

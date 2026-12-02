@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LessonRun, parseSaved, reviewItems } from '../src/lessonRun.js';
+import { LessonRun, parseSaved, reviewItems, retryItems, itemTask } from '../src/lessonRun.js';
 
 const tasks = [
   { id: 'b-match', items: ['crust', 'mantle'] },
@@ -50,4 +50,16 @@ test('reviewItems keeps real items in order, up to max', () => {
   assert.deepEqual(out.map((o) => [o.task.id, o.itemId]), [['b-match', 'crust'], ['b-why', 'q1']]);
   assert.equal(reviewItems(['b-match:crust', 'b-why:q1', 'b-why:q2'], tasks).length, 2);
   assert.deepEqual(reviewItems(['b-one:b-one'], tasks).map((o) => o.itemId), ['b-one']);
+});
+test('retryItems: only this visit\'s misses, never one already reviewed', () => {
+  const missed = new Set(['b-match:crust', 'b-match:mantle', 'b-why:q1', 'gone:x']);
+  const fresh = new Set(['b-match:crust', 'b-why:q1', 'gone:x']);
+  const reviewed = new Set(['b-why:q1']);
+  assert.deepEqual(retryItems(missed, fresh, reviewed, tasks).map((r) => `${r.task.id}:${r.itemId}`), ['b-match:crust']);
+});
+test('itemTask narrows a task to one item', () => {
+  assert.deepEqual(itemTask({ id: 'm', type: 'match', items: ['a', 'b'] }, 'b'), { id: 'm', type: 'match', items: ['a', 'b'], only: ['b'] });
+  assert.deepEqual(itemTask({ id: 'k', type: 'build', items: ['a', 'b'] }, 'b').items, ['b']);
+  const q = { id: 'q', type: 'why' };
+  assert.equal(itemTask(q, 'q'), q);
 });

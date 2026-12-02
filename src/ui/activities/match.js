@@ -1,5 +1,5 @@
 // 'match': the parts float apart, untitled, with a number each. One card per part carries its short text.
-// Pick a card, then its part (click, Enter on a numbered button, or point and hold), or drag a card onto a part.
+// `only` limits the cards (a review). Pick a card, then its part (click, Enter on a numbered button, or point and hold), or drag a card onto a part.
 import { richEl } from '../richText.js';
 import { shuffled } from '../orderActivity.js';
 import { Attempts } from './attempts.js';
@@ -9,12 +9,14 @@ export async function run(host, task, ctx) {
   const { scene } = ctx;
   const restore = stage(scene);
   const info = (i) => ctx.parts?.find((p) => p.id === scene.parts[i].id) ?? scene.parts[i];
-  const items = task.items.map((id) => scene.parts.findIndex((p) => p.id === id)).filter((i) => i >= 0);
+  const index = (id) => scene.parts.findIndex((p) => p.id === id);
+  const items = task.items.map(index).filter((i) => i >= 0);
+  const only = (task.only ?? task.items).map(index).filter((i) => items.includes(i)); // a review places one card among every part
   const idOf = (i) => scene.parts[i].id;
   let marks;
   try {
     return await new Promise((resolve) => {
-      const att = new Attempts(items.map(idOf));
+      const att = new Attempts(only.map(idOf));
       const done = new Set(); // matched part indices
       let card = -1; // the part index of the picked card
       spread(scene, items, ctx.reduced);
@@ -38,7 +40,7 @@ export async function run(host, task, ctx) {
 
       const drawCards = () => {
         cards.replaceChildren();
-        for (const i of shuffled(items.filter((i) => !done.has(i)))) {
+        for (const i of shuffled(only.filter((i) => !done.has(i)))) {
           const b = cards.appendChild(richEl('button', 'match-card', task.cards?.[idOf(i)] ?? shortOf(info(i))));
           b.type = 'button';
           b.setAttribute('aria-pressed', String(card === i));
