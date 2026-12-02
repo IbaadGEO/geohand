@@ -29,7 +29,7 @@ export function settleOutcome(slotId, placedId, titleOf = (id) => id.replace(/-/
     return { sinks, ratio, line };
   }
   const line = PLATE.has(slotId) && PLATE.has(placedId) && slotId !== placedId
-    ? 'They weigh about the same. The plate stays on top because it is cold and rigid, and the layer below is hot and soft.'
+    ? 'They weigh about the same, so neither sinks. The layer below is softer, and earthquake waves slow down in it.'
     : 'They weigh about the same, so neither sinks. Look at what each one is made of.';
   return { sinks, ratio, line };
 }

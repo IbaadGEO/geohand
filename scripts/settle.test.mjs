@@ -23,7 +23,7 @@ test('a heavy part in a light slot sinks', () => {
 test('the plate pair does not sink and says why', () => {
   const r = settleOutcome('asthenosphere', 'lithosphere');
   assert.equal(r.sinks, false);
-  assert.match(r.line, /cold|rigid/);
+  assert.match(r.line, /soft|slow/);
 });
 
 test('other near-equal pairs do not sink', () => {

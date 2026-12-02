@@ -68,7 +68,7 @@ test('guess and why answers are in range and the right ones', () => {
   assert.equal(ans('b-guess'), 'Mantle');
   assert.equal(ans('b-why'), 'It is the heaviest, so it sank');
   assert.equal(ans('n-guess'), 'Outer core');
-  assert.equal(ans('n-why'), 'It is cold and rigid, the layer below is hot and soft');
+  assert.equal(ans('n-why'), 'Earthquake waves travel more slowly through it');
 });
 test('no citations at Beginner or Normal, and no colon or semicolon in an option', () => {
   for (const t of allTasks()) {

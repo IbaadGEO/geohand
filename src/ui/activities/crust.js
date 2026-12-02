@@ -1,20 +1,19 @@
 // 'crust': the existing compare activity (find the Moho in an oceanic and a continental column) as a lesson task.
-// showCrustActivity has no completion signal, so a Next button ends the task. It always counts as right: the activity
-// itself makes the learner retry or shows the answer, so there is nothing to put on the review list.
+// Next appears once the answer is revealed. Revealing it with "Show the Moho" counts as a miss for the review.
 import { richEl } from '../richText.js';
 import { showCrustActivity } from '../crustActivity.js';
 
 export function run(host, task, ctx = {}) {
   return new Promise((resolve) => {
-    const box = richEl('div', 'learn-activity') // styled like the drill-in's copy of this activity;
-    const next = richEl('button', 'learn-next', 'Next');
-    next.type = 'button';
-    host.replaceChildren(richEl('p', 'learn-q', task.q ?? ''), box, next);
-    showCrustActivity(box, 'compare', false);
+    const box = richEl('div', 'learn-activity'); // styled like the drill-in's copy of this activity
+    const fb = richEl('p', 'learn-feedback');
+    fb.setAttribute('aria-live', 'polite');
+    host.replaceChildren(richEl('p', 'learn-q', task.q ?? ''), box, fb);
 
+    let result; // set when the answer is revealed, before Next exists
     const finish = () => {
       ctx.signal?.removeEventListener('abort', abort);
-      resolve({ right: true, missed: [] });
+      resolve(result);
     };
     const abort = () => {
       host.querySelectorAll('button').forEach((x) => (x.disabled = true)); // a late click must do nothing
@@ -22,6 +21,15 @@ export function run(host, task, ctx = {}) {
     };
     if (ctx.signal?.aborted) return abort();
     ctx.signal?.addEventListener('abort', abort, { once: true });
-    next.onclick = finish;
+
+    showCrustActivity(box, 'compare', false, (usedShow) => {
+      if (ctx.signal?.aborted) return;
+      result = { right: !usedShow, missed: usedShow ? [task.id] : [] };
+      const next = richEl('button', 'learn-next', 'Next');
+      next.type = 'button';
+      next.onclick = finish;
+      fb.replaceChildren(richEl('span', '', task.explain ?? ''), next);
+      next.focus();
+    });
   });
 }

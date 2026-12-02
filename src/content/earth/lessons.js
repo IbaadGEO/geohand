@@ -32,7 +32,7 @@ export const LESSONS = {
       },
       {
         id: 'b-why', type: 'why', q: 'Why is the iron at the centre of the Earth?',
-        options: ['It is the heaviest, so it sank', 'It is the hottest, so it stays in the middle', 'The magnetic field pulls it there'], answer: 0,
+        options: ['It is the heaviest, so it sank', 'It is the hottest, so it stays in the middle', 'It is the coldest part, so it shrank'], answer: 0,
         hint: 'Think about what happens to a heavy stone dropped in water.',
         explain: 'About 2,890 km down, the rocky mantle meets the metal core. The metal below is much heavier than the rock above, so the iron ended up at the centre.',
       },
@@ -65,13 +65,13 @@ export const LESSONS = {
       },
       {
         id: 'n-build', type: 'build', items: ['inner-core', 'outer-core', 'mantle', 'asthenosphere', 'lithosphere', 'crust'],
-        explain: 'Denser layers lie deeper. Across the core–mantle boundary density rises from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth.',
+        explain: 'Deeper layers are denser, except the plate and the soft layer beneath it, which weigh about the same. Across the core–mantle boundary density rises from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth.',
       },
       {
-        id: 'n-why', type: 'why', q: 'The plate and the layer beneath it have almost the same density. Why does the plate stay on top?',
-        options: ['It is cold and rigid, the layer below is hot and soft', 'It is much denser than the layer below', 'The magnetic field holds it up'], answer: 0,
-        hint: 'Weight cannot explain it, so compare how hot and how strong the two layers are.',
-        explain: 'The plate is cold and rigid, and the asthenosphere beneath it is hot and soft. The crust and the top of the mantle together make the tectonic plates. This model uses PREM’s seismic lid base at 80 km as a proxy for the base of the plates.',
+        id: 'n-why', type: 'why', q: 'The plate and the layer beneath it weigh about the same. How do we know the layer beneath is different?',
+        options: ['Earthquake waves travel more slowly through it', 'It is liquid rock', 'It is made of metal'], answer: 0,
+        hint: 'Think about what earthquake waves tell us.',
+        explain: 'Earthquake waves travel more slowly through the asthenosphere, the softer layer beneath the plates. It is still solid, because shear waves pass through it.',
       },
       {
         id: 'n-crust', type: 'crust', q: 'Choose the line where crust meets mantle in each column.',

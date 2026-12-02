@@ -4,7 +4,8 @@ const COLUMNS = [
   { title: 'Continental', depth: 38, distractor: 17 },
 ];
 
-export function showCrustActivity(host, activity, demonstrate = false) {
+/** onDone(usedShow) fires when the compare answer is revealed: usedShow is true when "Show the Moho" revealed it. */
+export function showCrustActivity(host, activity, demonstrate = false, onDone) {
   host.replaceChildren();
   host.hidden = !activity;
   if (!activity) return;
@@ -44,7 +45,7 @@ export function showCrustActivity(host, activity, demonstrate = false) {
   const columns = add(comparison, 'div', '', 'crust-columns');
   const picks = new Map();
   const targets = [];
-  const reveal = () => {
+  const reveal = (usedShow = false) => {
     for (const { node, correct, depth, title } of targets) {
       node.disabled = true;
       node.hidden = !correct;
@@ -55,6 +56,7 @@ export function showCrustActivity(host, activity, demonstrate = false) {
     }
     showAnswer.hidden = true;
     feedback.textContent = 'The Moho marks the base of each crustal column. The continental column is thicker, so its Moho is deeper below the top of the crust. These are representative values. Local thickness varies.';
+    onDone?.(usedShow);
   };
 
   for (const { title, depth, distractor } of COLUMNS) {
@@ -75,13 +77,13 @@ export function showCrustActivity(host, activity, demonstrate = false) {
         picks.set(title, { node, correct });
         node.setAttribute('aria-pressed', 'true');
         if (picks.size < COLUMNS.length) feedback.textContent = 'Now select the line in the other column.';
-        else if ([...picks.values()].every((pick) => pick.correct)) reveal();
+        else if ([...picks.values()].every((pick) => pick.correct)) reveal(false);
         else feedback.textContent = 'Try again. Find where the lighter crust meets the darker mantle in each column.';
       };
     }
   }
   const showAnswer = button(host, 'Show the Moho');
-  showAnswer.onclick = reveal;
+  showAnswer.onclick = () => reveal(true);
   host.append(feedback);
-  if (demonstrate) reveal();
+  if (demonstrate) reveal(true);
 }

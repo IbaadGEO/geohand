@@ -460,7 +460,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 4. **why** *(b-why)* Why is the iron at the centre of the Earth?
    - ✔ It is the heaviest, so it sank
    - It is the hottest, so it stays in the middle
-   - The magnetic field pulls it there
+   - It is the coldest part, so it shrank
    - Hint: Think about what happens to a heavy stone dropped in water.
    - Explanation: About 2,890 km down, the rocky mantle meets the metal core. The metal below is much heavier than the rock above, so the iron ended up at the centre.
 5. **memory** *(b-memory)*
@@ -714,13 +714,13 @@ Messages, buttons and prompts written directly in the code (one line each, as in
    - Explanation: The crust and the top of the mantle together make the tectonic plates, the lithosphere. Beneath them is the asthenosphere. Shear waves pass through the mantle, so it responds as a solid, but the outer core is liquid iron. At the centre is a solid iron ball about 1,220 km in radius, still growing as the liquid around it freezes.
 3. **build** *(n-build)*
    - Parts: inner-core, outer-core, mantle, asthenosphere, lithosphere, crust
-   - Explanation: Denser layers lie deeper. Across the core–mantle boundary density rises from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth.
-4. **why** *(n-why)* The plate and the layer beneath it have almost the same density. Why does the plate stay on top?
-   - ✔ It is cold and rigid, the layer below is hot and soft
-   - It is much denser than the layer below
-   - The magnetic field holds it up
-   - Hint: Weight cannot explain it, so compare how hot and how strong the two layers are.
-   - Explanation: The plate is cold and rigid, and the asthenosphere beneath it is hot and soft. The crust and the top of the mantle together make the tectonic plates. This model uses PREM’s seismic lid base at 80 km as a proxy for the base of the plates.
+   - Explanation: Deeper layers are denser, except the plate and the soft layer beneath it, which weigh about the same. Across the core–mantle boundary density rises from 5.6 to 9.9 g/cm^3^, the largest jump inside the Earth.
+4. **why** *(n-why)* The plate and the layer beneath it weigh about the same. How do we know the layer beneath is different?
+   - ✔ Earthquake waves travel more slowly through it
+   - It is liquid rock
+   - It is made of metal
+   - Hint: Think about what earthquake waves tell us.
+   - Explanation: Earthquake waves travel more slowly through the asthenosphere, the softer layer beneath the plates. It is still solid, because shear waves pass through it.
 5. **crust** *(n-crust)* Choose the line where crust meets mantle in each column.
    - Explanation: The Moho marks the base of the crust. Oceanic crust is about 7 km thick, while continental crust averages about 40 km, so the continental Moho is deeper.
 6. **memory** *(n-memory)*
