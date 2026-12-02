@@ -3,14 +3,12 @@
 // A wrong part is shown in the slot; "Let it settle" plays what would really happen, then it goes back to the ring.
 import { richEl } from '../richText.js';
 import { Attempts } from './attempts.js';
-import { stage, spread, put, onAbort, wait, titleOf } from './apart.js';
+import { stage, spread, put, onAbort, wait, titleOf, outer } from './apart.js';
 import { buildOrder, settleOutcome } from '../../settle.js';
-import { GEOMETRY, KM } from '../../models/earth.js';
 
 /** The pick id for the centre slot: the wiring sends fn(SLOT) when the centre target is clicked or held. */
 export const SLOT = -2;
 const SETTLE_MS = 1200;
-const outer = (id) => KM(GEOMETRY[id][0]); // a layer's outer radius in model units
 
 export async function run(host, task, ctx) {
   const { scene, reduced } = ctx;

@@ -39,7 +39,7 @@ export async function run(host, task, ctx) {
       const drawCards = () => {
         cards.replaceChildren();
         for (const i of shuffled(items.filter((i) => !done.has(i)))) {
-          const b = cards.appendChild(richEl('button', 'match-card', shortOf(info(i))));
+          const b = cards.appendChild(richEl('button', 'match-card', task.cards?.[idOf(i)] ?? shortOf(info(i))));
           b.type = 'button';
           b.setAttribute('aria-pressed', String(card === i));
           b.onclick = () => {

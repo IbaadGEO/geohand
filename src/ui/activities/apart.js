@@ -1,13 +1,21 @@
 // Shared staging for the 3D activities: the ring of parts, numbered pins on the model, and clean-up.
 
-/** Where n parts sit when apart, in screen-aligned model units: a full ring on wide screens, an arc over the top on narrow ones. */
-export function ringLayout(n, wide) {
+import { GEOMETRY, KM } from '../../models/earth.js';
+
+/** The radius every part shows at while apart (model units): small enough that six neighbours on the phone arc never touch. */
+export const SIZE = 0.5;
+/** A part's outer radius in model units. */
+export const outer = (id) => KM(GEOMETRY[id]?.[0] ?? 0);
+
+/** Where n parts sit when apart, in screen-aligned model units: a full ring on wide screens, an arc over the top on narrow ones.
+ *  radii[k] is part k's outer radius; its scale makes it show at SIZE, so the inner core grows and the crust shrinks. */
+export function ringLayout(n, wide, radii = Array(n).fill(KM(0))) {
   const r = wide ? 2.2 : 2.0;
-  const at = (a) => ({ x: r * Math.cos(a), y: r * Math.sin(a), z: 0, s: 0.55 });
-  if (wide) return Array.from({ length: n }, (_, k) => at(Math.PI / 2 - (2 * Math.PI * k) / n)); // first part at the top, then clockwise
+  const at = (a, k) => ({ x: r * Math.cos(a), y: r * Math.sin(a), z: 0, s: SIZE / radii[k] });
+  if (wide) return Array.from({ length: n }, (_, k) => at(Math.PI / 2 - (2 * Math.PI * k) / n, k)); // first part at the top, then clockwise
   const a0 = Math.asin(0.4 / r) + 1e-3; // keeps every point at y >= 0.4, above the bottom sheet
-  if (n === 1) return [at(Math.PI / 2)];
-  return Array.from({ length: n }, (_, k) => at(Math.PI - a0 - ((Math.PI - 2 * a0) * k) / (n - 1))); // left to right
+  if (n === 1) return [at(Math.PI / 2, 0)];
+  return Array.from({ length: n }, (_, k) => at(Math.PI - a0 - ((Math.PI - 2 * a0) * k) / (n - 1), k)); // left to right
 }
 
 export const isWide = () => innerWidth > 600; // the panel becomes a bottom sheet at 600 px
@@ -48,10 +56,10 @@ export function facing(scene, { x, y, z, s }) {
 
 /** Floats parts `idx` (scene indices) out to the ring and shrinks every other part away. Returns each one's ring transform. */
 export function spread(scene, idx, reduced) {
-  const ring = ringLayout(idx.length, isWide()).map((p) => facing(scene, p));
-  if (!isWide()) { // zoom out until the arc (2.0 + a part's 0.88) fits the phone's width
-    const pxPerUnit = scene.earthOnScreen().r / (1.6 * scene.scale);
-    scene.scaleTarget = Math.min(scene.scaleTarget, (innerWidth / 2 - 8) / (2.9 * pxPerUnit));
+  const ring = ringLayout(idx.length, isWide(), idx.map((i) => outer(scene.parts[i].id))).map((p) => facing(scene, p));
+  if (!isWide()) { // zoom out until the arc (2.0 + a part's SIZE) fits the phone's width
+    const pxPerUnit = scene.earthOnScreen().r / (KM(0) * scene.scale);
+    scene.scaleTarget = Math.min(scene.scaleTarget, (innerWidth / 2 - 8) / ((2 + SIZE + 0.05) * pxPerUnit));
   }
   scene.parts.forEach((_, i) => { if (!idx.includes(i)) put(scene, i, { s: 0 }, reduced); });
   idx.forEach((i, k) => put(scene, i, ring[k], reduced));
