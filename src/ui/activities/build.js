@@ -4,6 +4,7 @@
 import { richEl } from '../richText.js';
 import { Attempts } from './attempts.js';
 import { stage, spread, put, onAbort, wait, titleOf, outer } from './apart.js';
+import { shake, pulse, stopFx } from './fx.js';
 import { buildOrder, settleOutcome } from '../../settle.js';
 
 /** The pick id for the centre slot: the wiring sends fn(SLOT) when the centre target is clicked or held. */
@@ -102,17 +103,26 @@ export async function run(host, task, ctx) {
         put(scene, i, {}, true);
       };
 
-      const place = (i) => {
+      const place = async (i) => {
+        if (busy) return;
         const slot = slots[k], id = scene.parts[i].id;
-        if (id === slot) {
-          att.try(slot, true);
-          fill(id);
-          say(richEl('b', 'ok', 'Right. '), richEl('span', '', `The ${name(id)} goes here.`));
-          return next();
-        }
         busy = true;
         draw();
+        sel = -1;
+        scene.setSel(-1); // the pick's own highlight would hide the flash
+        if (id === slot) {
+          att.try(slot, true);
+          say(richEl('b', 'ok', 'Right. '), richEl('span', '', `The ${name(id)} goes here.`));
+          await pulse(scene, i, ring.get(i), reduced); // on the ring, then it glides into its slot
+          if (ctx.signal?.aborted) return;
+          fill(id);
+          busy = false;
+          return next();
+        }
         const r = att.try(slot, false);
+        say(richEl('b', 'no', 'Not quite.'));
+        await shake(scene, i, ring.get(i), reduced);
+        if (ctx.signal?.aborted) return;
         put(scene, i, { s: outer(slot) / outer(id) }, reduced); // the wrong Earth, for a moment
         const go = richEl('button', 'learn-next', 'Let it settle');
         go.type = 'button';
@@ -140,6 +150,7 @@ export async function run(host, task, ctx) {
       draw();
     });
   } finally {
+    stopFx(scene); // before restore, which then puts every part back
     cancelAnimationFrame(raf);
     outline.remove();
     canvas.style.transition = canvas.style.opacity = '';

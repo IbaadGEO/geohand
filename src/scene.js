@@ -26,6 +26,8 @@ uniform float uScatter;
 uniform float uHi;
 uniform float uSel;
 uniform float uFlash;
+uniform vec4 uTint; // part index, then the colour a task's feedback flashes it
+uniform float uTintA;
 uniform float uIsolate;
 uniform vec2 uPull;
 uniform vec4 uXf[${MAXP}]; // per part: xyz offset (model units), w scale
@@ -147,6 +149,7 @@ void main() {
   vColor = mix(base * glow, vec3(1.0), min(1.0, 0.45 * boost + 0.85 * flash));
   if (any(lessThan(abs(uHeatParts - aPart), vec4(0.5)))) vColor = mix(vColor, uHeat > 0.0 ? vec3(1.0, 0.42, 0.12) : vec3(0.42, 0.68, 1.0), min(0.75, abs(uHeat) * 0.75));
   if (uTask > 0.5) vColor = mix(vColor, vec3(dot(vColor, vec3(0.299, 0.587, 0.114))), 0.85); // tasks: no hue to match by
+  if (abs(aPart - uTint.x) < 0.5) vColor = mix(vColor, uTint.yzw, uTintA); // after the grey, so feedback shows in tasks
   float visiblePart = uIsolate < 0.0 || abs(aPart - uIsolate) < 0.5 ? 1.0 : 0.0;
   // with a layer highlighted, the others fade back so it reads clearly
   float dim = uSel >= 0.0 && sel < 0.5 ? 0.3 * (1.0 - 0.8 * uFlash) : 1.0; // the rest all but vanishes at each pulse
@@ -181,7 +184,7 @@ void main() {
   gl_Position.xy += uPull * gl_Position.w;
 }`;
 const FACE_FRAG = /* glsl */ `
-uniform float uProp; uniform float uTask; uniform float uScatter; uniform float uIsolate; uniform float uSel; uniform float uFlash; uniform float uPart; uniform float uPropOnly;
+uniform float uProp; uniform float uTask; uniform float uScatter; uniform float uIsolate; uniform float uSel; uniform float uFlash; uniform float uPart; uniform float uPropOnly; uniform vec4 uTint; uniform float uTintA;
 varying vec3 vC;
 varying float vTop;
 varying vec2 vXZ;
@@ -227,6 +230,7 @@ void main() {
   if (any(lessThan(abs(uHeatParts - uPart), vec4(0.5)))) c = mix(c, uHeat > 0.0 ? vec3(1.0, 0.42, 0.12) : vec3(0.42, 0.68, 1.0), min(0.75, abs(uHeat) * 0.75));
   if (abs(uPart - uSel) < 0.5) c = mix(c, vec3(1.0), 0.75 * uFlash);
   if (uTask > 0.5) c = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))), 0.85);
+  if (abs(uPart - uTint.x) < 0.5) c = mix(c, uTint.yzw, uTintA);
   gl_FragColor = vec4(c, a * (1.0 - uScatter) * dim);
 }`;
 
@@ -301,6 +305,7 @@ export class HoloScene {
       uMotion: { value: matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 1 },
       uFlow: { value: new THREE.Vector4() }, // set by the model (main.js)
       uTask: { value: 0 },
+      uTint: { value: new THREE.Vector4(-1, 1, 1, 1) }, uTintA: { value: 0 }, // a task's feedback flash on one part (setTint)
       uProp: { value: 0 }, // 0 layers, 1..4 the property views (ui/propertyView.js)
       // Earth playground: liquid flow and convection run on their own clocks so a rate change never jumps the pattern
       uFlowT: { value: 0 }, uConvectT: { value: 0 },
@@ -487,7 +492,7 @@ export class HoloScene {
     const mat = new THREE.ShaderMaterial({
       vertexShader: FACE_VERT,
       fragmentShader: FACE_FRAG,
-      uniforms: { uExplode: u.uExplode, uProp: u.uProp, uTask: u.uTask, uPull: u.uPull, uXf: u.uXf, uScatter: u.uScatter, uIsolate: u.uIsolate, uSel: u.uSel, uFlash: u.uFlash, uDir: { value: new THREE.Vector3(...inst.dir) }, uPart: { value: pi }, uPropOnly: { value: propOnly ? 1 : 0 }, uTime: u.uTime, uMotion: u.uMotion, uFlow: u.uFlow, uConvectT: u.uConvectT, uHeatParts: u.uHeatParts, uHeat: u.uHeat, uConvect: { value: this.motionOf(p) === 3 ? 1 : 0 } },
+      uniforms: { uExplode: u.uExplode, uProp: u.uProp, uTask: u.uTask, uPull: u.uPull, uXf: u.uXf, uScatter: u.uScatter, uIsolate: u.uIsolate, uSel: u.uSel, uFlash: u.uFlash, uTint: u.uTint, uTintA: u.uTintA, uDir: { value: new THREE.Vector3(...inst.dir) }, uPart: { value: pi }, uPropOnly: { value: propOnly ? 1 : 0 }, uTime: u.uTime, uMotion: u.uMotion, uFlow: u.uFlow, uConvectT: u.uConvectT, uHeatParts: u.uHeatParts, uHeat: u.uHeat, uConvect: { value: this.motionOf(p) === 3 ? 1 : 0 } },
       transparent: true,
       side: THREE.DoubleSide,
       depthWrite: true,
@@ -612,6 +617,15 @@ export class HoloScene {
   get restQuaternion() {
     const r = this.turnTo ?? this.rot;
     return new THREE.Quaternion().setFromEuler(new THREE.Euler(r.x, r.y, r.z, 'YXZ'));
+  }
+  /** Flashes part i towards colour rgb ([r, g, b], 0..1) by amount 0..1, over the task grey. */
+  setTint(i, [r, g, b], amount) {
+    this.uniforms.uTint.value.set(i, r, g, b);
+    this.uniforms.uTintA.value = amount;
+  }
+  clearTint() {
+    this.uniforms.uTint.value.x = -1;
+    this.uniforms.uTintA.value = 0;
   }
   /** Move and scale part i in model space ({ x, y, z } offset, s scale about the origin); eased in update(). */
   setPartXf(i, { x = 0, y = 0, z = 0, s = 1 }) {

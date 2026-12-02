@@ -4,6 +4,7 @@ import { richEl } from '../richText.js';
 import { shuffled } from '../orderActivity.js';
 import { Attempts } from './attempts.js';
 import { stage, spread, pins, onAbort, titleOf, shortOf } from './apart.js';
+import { shake, pulse, stopFx } from './fx.js';
 
 export async function run(host, task, ctx) {
   const { scene } = ctx;
@@ -19,7 +20,7 @@ export async function run(host, task, ctx) {
       const att = new Attempts(only.map(idOf));
       const done = new Set(); // matched part indices
       let card = -1; // the part index of the picked card
-      spread(scene, items, ctx.reduced);
+      const ring = spread(scene, items, ctx.reduced);
       marks = pins(scene, items);
       const cards = richEl('div', 'match-cards');
       const targets = richEl('div', 'match-parts');
@@ -46,12 +47,17 @@ export async function run(host, task, ctx) {
           b.setAttribute('aria-pressed', String(card === i));
           b.onclick = () => {
             if (b.dataset.dragged) return void delete b.dataset.dragged; // the click that ends a drag is not a pick
-            card = i;
-            cards.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            choose(b, i);
             say('Now pick its part on the Earth.');
           };
           b.onpointerdown = (e) => drag(e, b, i);
         }
+      };
+
+      const choose = (b, i) => {
+        card = i;
+        cards.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        marks.armed(true);
       };
 
       // mouse or touch: drag the card off the panel and let go over a part
@@ -71,7 +77,7 @@ export async function run(host, task, ctx) {
           b.dataset.dragged = '1';
           const under = document.elementsFromPoint(u.clientX, u.clientY).find((el) => el !== b && !b.contains(el));
           if (u.type === 'pointercancel' || !under || host.contains(under)) return;
-          card = i;
+          choose(b, i);
           drop(scene.pick(u.clientX, u.clientY));
         };
       };
@@ -90,7 +96,9 @@ export async function run(host, task, ctx) {
         if (card < 0) return say('Pick a card first.');
         const c = card;
         card = -1;
+        marks.armed(false);
         const r = att.try(idOf(c), c === i);
+        (r === 'right' ? pulse : shake)(scene, i, ring.get(i), ctx.reduced);
         const named = `That card describes the ${titleOf(info(c)).toLowerCase()}`;
         if (r === 'right') {
           matched(i, 'right');
@@ -114,6 +122,7 @@ export async function run(host, task, ctx) {
       drawCards();
     });
   } finally {
+    stopFx(scene); // before restore, which then puts every part back
     marks?.stop();
     restore();
     ctx.offPick?.();

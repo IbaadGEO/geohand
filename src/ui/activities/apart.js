@@ -72,7 +72,7 @@ export function spread(scene, idx, reduced) {
   return new Map(idx.map((i, k) => [i, ring[k]]));
 }
 
-/** Numbered pins that follow parts `idx` on screen. pin(i) is the element for part i. */
+/** Numbered pins that follow parts `idx` on screen. pin(i) is the element for part i; armed(true) brightens them while a card is picked. */
 export function pins(scene, idx) {
   const box = document.body.appendChild(document.createElement('div'));
   box.className = 'learn-pins';
@@ -90,7 +90,7 @@ export function pins(scene, idx) {
     }
     raf = requestAnimationFrame(tick);
   });
-  return { pin: (i) => els.get(i), stop: () => { cancelAnimationFrame(raf); box.remove(); } };
+  return { pin: (i) => els.get(i), armed: (on) => box.classList.toggle('armed', on), stop: () => { cancelAnimationFrame(raf); box.remove(); } };
 }
 
 /** Resolves `{ right: false, missed: [] }` on abort and disables the task's controls so a late press does nothing. */

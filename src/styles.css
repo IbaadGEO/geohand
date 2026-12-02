@@ -313,13 +313,16 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .match-card, .match-parts button, .build-parts button { text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: 0; background: var(--n1); color: var(--soft); font-size: 12.5px; line-height: 1.35; transition: border-color 0.15s; }
 .match-card { flex: 1 1 100%; clip-path: var(--cut); touch-action: none; cursor: grab; }
 .match-card:not(:disabled):hover, .match-parts button:not(:disabled):hover, .build-parts button:not(:disabled):hover { border-color: var(--blue); }
-.match-card[aria-pressed="true"] { border-color: var(--blue); background: rgba(74, 134, 232, 0.16); color: var(--text); }
+.match-card[aria-pressed="true"] { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue), inset 0 0 14px rgba(74, 134, 232, 0.35); background: rgba(74, 134, 232, 0.2); color: var(--text); transform: translateY(-3px); } /* inset: clip-path cuts an outer shadow */
+.match-card[aria-pressed="true"]::after { content: "Picked"; display: block; width: fit-content; margin-top: 4px; padding: 1px 6px; background: var(--blue); color: #fff; font: 700 10.5px/1.3 var(--font); }
+@media (prefers-reduced-motion: reduce) { .match-card[aria-pressed="true"] { transform: none; } }
 .match-parts button.right { border-color: var(--right); background: rgba(79, 176, 122, 0.16); }
 .match-parts button.wrong { border-color: var(--wrong); background: rgba(226, 86, 60, 0.16); }
 .match-parts button:disabled, .build-parts button:disabled { cursor: default; }
 .build-parts button:disabled { opacity: 0.5; }
 .learn-pins { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
-.learn-pins span { position: absolute; left: 0; top: 0; translate: -50% -50%; min-width: 24px; height: 24px; padding: 0 7px; display: grid; place-items: center; border: 1px solid var(--blue); background: var(--n0); color: var(--text); font: 700 12.5px var(--font); white-space: nowrap; }
+.learn-pins span { position: absolute; left: 0; top: 0; translate: -50% -50%; min-width: 24px; height: 24px; padding: 0 7px; display: grid; place-items: center; border: 1px solid var(--blue); background: var(--n0); color: var(--text); font: 700 12.5px var(--font); white-space: nowrap; opacity: 0.8; }
+.learn-pins.armed span:not(.right, .wrong) { opacity: 1; outline: 1px solid var(--blue); outline-offset: 1px; background: #11203a; } /* a card is picked: the parts to choose from */
 .learn-pins span.right { border-color: var(--right); }
 .learn-pins span.wrong { border-color: var(--wrong); }
 .build-slot { position: fixed; z-index: 4; padding: 0; border-radius: 50%; border: 2px dashed var(--n8); background: rgba(74, 134, 232, 0.06); transition: border-color 0.15s; }
@@ -566,7 +569,7 @@ body.touch .keys-help { display: none; }
   .levels button, .tour-btns button, .lesson-head button, .btns button { min-height: 40px; }
   body:has(#tour:not([hidden])) #panel, body:has(#intro:not([hidden])) #panel, body:has(#mission:not([hidden])) #panel, body:has(#level-news:not([hidden])) #panel { display: none; }
   #playground { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 52dvh; }
-  .match-cards { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; } /* one swipeable row keeps the sheet short */
+  .match-cards { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; padding: 3px 0 4px; } /* one swipeable row keeps the sheet short */
   .match-card { flex: 0 0 78%; scroll-snap-align: start; font-size: 12px; touch-action: pan-x; } /* swipe sideways to scroll, drag up onto the Earth */
   .match-parts button, .build-parts button, .learn-next { min-height: 40px; }
   .memory-row, .memory-names button { min-height: 40px; }

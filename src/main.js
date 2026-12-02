@@ -265,6 +265,7 @@ function endTasks() {
   mouseDrag = null;
   scene.setTaskLook(false);
   scene.clearPartXf();
+  scene.clearTint();
   // a cut-short task leaves its ring's zoom and phone lift behind; the next mode sets its own after this
   scene.scaleTarget = 1;
   scene.pullTarget.set(0, 0);
