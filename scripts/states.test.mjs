@@ -7,6 +7,8 @@ test('each part type has its own motion code', () => {
   assert.equal(motionOf('inner-core', 'layer'), 6);
   assert.equal(motionOf('lithosphere', 'layer'), 7);
   assert.equal(motionOf('crust', 'layer'), 8);
+  assert.notEqual(motionOf('oceanic-crust', 'layer'), 8);
+  assert.notEqual(motionOf('continental-crust', 'layer'), 8);
   assert.equal(motionOf('outer-core', 'layer'), 4);
   assert.equal(motionOf('mantle', 'layer'), 3);
   assert.equal(motionOf('asthenosphere', 'layer'), 2);

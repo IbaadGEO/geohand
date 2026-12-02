@@ -155,7 +155,7 @@ void main() {
   float dim = uSel >= 0.0 && sel < 0.5 ? 0.3 * (1.0 - 0.8 * uFlash) : 1.0; // the rest all but vanishes at each pulse
   // in a property view the coloured faces carry the data, so the dots step back
   // property views cut the Earth at the equator: everything above is hidden, so the coloured face lies open
-  float cut = (uProp > 0.5 || uTask > 0.5) && q.y + aDir.y > 0.012 ? 0.0 : 1.0; // after motion: plates turn dots across the equator
+  float cut = (uProp > 0.5 || uTask > 0.5) && (aDir.y > 0.0 || q.y > 0.012) ? 0.0 : 1.0; // upper half hidden; after motion, dots turned above the equator are hidden too
   // seen from above, a shell's far side fills its hole: hide it so the shell reads as a ring (thin shells are laid on a band instead)
   if (uTask > 0.5 && band2 < 0.5 && length(q.xz) < aShell.x * 0.98) cut = 0.0;
   if (band2 > 1.5) cut = 1.0; // both halves feed the band

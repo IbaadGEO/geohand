@@ -261,7 +261,7 @@ function startTasks(restart = false) {
       show: ({ focus, explode }) => { scene.setSel(partIndex(focus)); if (explode != null) scene.explodeTarget = explode; },
     },
     restart,
-    onEnd: unlockPlay,
+    onEnd: () => { scene.setTaskLook(false); unlockPlay(); },
   });
 }
 /** Stops a task lesson part way: its task resolves, and every part goes back in place. */
@@ -275,6 +275,8 @@ function endTasks() {
   scene.setTaskLook(false);
   scene.clearPartXf();
   scene.clearTint();
+  scene.explodeTarget = 0; // leave the Earth whole and nothing picked
+  scene.setSel(-1);
   // a cut-short task leaves its ring's zoom and phone lift behind; the next mode sets its own after this
   scene.scaleTarget = 1;
   scene.pullTarget.set(0, 0);

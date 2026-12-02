@@ -32,7 +32,7 @@ export function stateOf(id, kind) {
 const MOTION_BY_ID = {
   'inner-core': 6, 'innermost-inner-core': 6,
   lithosphere: 7, 'lithospheric-mantle': 7,
-  crust: 8, 'continental-crust': 8, 'oceanic-crust': 8,
+  crust: 8, // the split crusts keep their plate motion, their real layout is drawn by the model
 };
 
 /** Motion code for a part's dots (read by the scene shader), or 0 if it has no state. */

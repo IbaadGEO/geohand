@@ -28,7 +28,7 @@ function setup(signal) {
     explodeTarget: 0,
     parts: [{ id: 'mantle', name: 'Mantle' }, { id: 'cmb', name: 'Core–mantle boundary' }, { id: 'outer-core', name: 'Outer core' }],
     autoSpin: false, scaleTarget: 1, pullTarget: { set() {}, clone() { return this; }, copy() {} },
-    setTaskLook: (on) => log.push(`look ${on}`), setSel() {}, setHover() {}, isolate() {}, pullAside() {}, snapView() {}, clearPartXf() {},
+    setTaskLook: (on) => log.push(`look ${on}`), setSel() {}, setHover() {}, isolate() {}, pullAside() {}, snapView() {}, clearPartXf: () => log.push('clearPartXf'),
   };
   let picker = null;
   const ctx = { scene, reduced: false, signal, quakeView: (on) => log.push(`quake ${on}`), onPick: (fn) => (picker = fn), offPick: () => (picker = null) };
@@ -54,7 +54,7 @@ test('quake task: predict, find by Show me, evidence, then the right answer is r
   assert.match(text(s.host), /You guessed the mantle/);
   btn(s.host, 'Next').onclick();
   assert.deepEqual(await done, { right: true, missed: [] });
-  assert.deepEqual(s.log, ['look false', 'quake true', 'quake false', 'look true']);
+  assert.deepEqual(s.log, ['look false', 'quake true', 'quake false', 'clearPartXf', 'look true']);
 });
 test('quake task: a wrong explain answer first is a miss', async () => {
   const s = setup();
@@ -77,6 +77,18 @@ test('quake task: an abort resolves with nothing missed', async () => {
   const done = run(s.host, task, s.ctx);
   ac.abort();
   assert.deepEqual(await done, { right: false, missed: [] });
+});
+test('quake task: an abort after find clears the part transforms and leaves the view to the mode', async () => {
+  const ac = new AbortController();
+  const s = setup(ac.signal);
+  const done = run(s.host, task, s.ctx);
+  btn(s.host, 'The mantle').onclick();
+  btn(s.host, 'Show me').onclick(); // the outer core is isolated and the Earth open
+  btn(s.host, 'See the evidence').onclick();
+  ac.abort();
+  assert.deepEqual(await done, { right: false, missed: [] });
+  assert.ok(s.log.includes('clearPartXf'));
+  assert.ok(!s.log.includes('quake false') && !s.log.includes('look true')); // endTasks owns the view and the look
 });
 test('quake task: the find wording follows hands read at that step', () => {
   const s = setup();
