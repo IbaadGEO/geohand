@@ -250,6 +250,10 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 #lesson-task { margin: 8px 0 0; font-size: 12.5px; color: var(--hold); }
 #lesson-recap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
 #lesson-recap p { margin: 0; }
+/* Beginner and Normal: the lesson is tasks, each with its own Next (ui/lessonView.js) */
+#lesson-box.tasks :is(.lesson-head span, #lesson-text, #lesson-task, #lesson-q, #lesson-see, #lesson-src) { display: none; }
+#lesson-box.tasks .lesson-dot { pointer-events: none; } /* progress only: tasks are not jumped between */
+#lesson-count:focus { outline: none; }
 
 /* part details in the panel */
 .info { display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.5; color: var(--soft); }
@@ -319,7 +323,7 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .learn-pins span.right { border-color: var(--right); }
 .learn-pins span.wrong { border-color: var(--wrong); }
 .build-slot { position: fixed; z-index: 4; padding: 0; border-radius: 50%; border: 2px dashed var(--n8); background: rgba(74, 134, 232, 0.06); transition: border-color 0.15s; }
-.build-slot:hover { border-color: var(--blue); }
+.build-slot { pointer-events: none; } /* main.js tests the circle itself: as a box it covered ring parts on phones */
 .memory-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .memory-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .memory-n { min-width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--blue); font-weight: 700; font-size: 12.5px; }

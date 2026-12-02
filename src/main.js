@@ -37,6 +37,10 @@ import { MISSION, MISSION_STEPS, predictionNote } from './content/earth/mission.
 import { createIntro, labelsOpen } from './ui/intro.js';
 import { mountGuide, CARD_TIP } from './ui/guide.js';
 import { Lesson } from './lesson.js';
+import { parseSaved } from './lessonRun.js';
+import { runLesson } from './ui/lessonView.js';
+import { SLOT } from './ui/activities/build.js';
+import { facing } from './ui/activities/apart.js';
 import { LESSONS } from './content/earth/lessons.js';
 import { showCrustActivity } from './ui/crustActivity.js';
 import { mountPointer, UI } from './ui/pointer.js';
@@ -151,7 +155,7 @@ scene.onModel = (i, def, g) => {
   pendingSel = null;
   scene.setSel(keep);
   showPart(keep);
-  if (mode === 'lesson') enterStep();
+  if (mode === 'lesson' && !taskRun) enterStep();
   toast(def.name);
 };
 // initial UI for model 0 (constructor loaded it before the callback existed)
@@ -183,9 +187,15 @@ $('btn-place').onclick = () => {
 };
 
 // ------------------------------------------------------------------ lessons
-const lessonSteps = (id) => (Array.isArray(LESSONS[id]) ? LESSONS[id] : []); // Beginner and Normal are task lists now, run elsewhere
+const lessonSteps = (id) => (Array.isArray(LESSONS[id]) ? LESSONS[id] : []); // Beginner and Normal are task lists, run by ui/lessonView.js
+function taskLevel(id = level) { // hoisted: showPart runs for the first model before this section
+  return Boolean(LESSONS[id]?.tasks);
+}
 let lesson = new Lesson(lessonSteps(level));
-const LESSON_KEY = 'geohand.lesson.'; // + level: { i: step to carry on from, answers: { step: answered right } }
+let taskRun = null; // the running task lesson ({ cancel, pick, picking }), or null
+// + level: steps { i: step to carry on from, answers: { step: answered right } }, tasks { v: 2, i, missed }
+const LESSON_KEY = 'geohand.lesson.';
+const rawLesson = (id = level) => { try { return localStorage.getItem(LESSON_KEY + id); } catch { return null; } };
 let lessonAnswers = {};
 let viewTarget = null; // eased camera angle for the current lesson step
 
@@ -208,13 +218,50 @@ function setMode(m, keepIsolation = false) {
   mode = m;
   $('mode-lesson').hidden = m === 'lesson';
   $('lesson-box').hidden = m !== 'lesson';
+  $('lesson-box').classList.toggle('tasks', taskLevel());
   if (m !== 'lesson') lessonSub();
-  if (m === 'lesson') enterStep();
+  if (m === 'lesson') taskLevel() ? taskRun || startTasks() : enterStep();
   else {
+    endTasks();
     viewTarget = null;
     if (!keepIsolation) restoreParts();
     $('info').hidden = false;
   }
+}
+/** Beginner and Normal: the lesson is tasks. restart: from the first task, without last visit's review. */
+function startTasks(restart = false) {
+  endTasks();
+  const id = level, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (guide.active) guide.end();
+  views.select(0);
+  scene.isolate();
+  scene.autoSpin = false;
+  $('b-spin').classList.remove('on');
+  viewTarget = null;
+  showPart(-1);
+  $('info').hidden = true;
+  $('lesson-activity').hidden = false;
+  openPanel(); // phones: the tasks' cards and buttons live in the bottom sheet
+  taskRun = runLesson({
+    tasks: LESSONS[id].tasks,
+    el: { count: $('lesson-count'), dots: $('lesson-dots'), host: $('lesson-activity'), recap: $('lesson-recap'), finish: $('lesson-finish'), restart: $('lesson-restart') },
+    load: () => rawLesson(id),
+    save: (v) => { try { localStorage.setItem(LESSON_KEY + id, JSON.stringify(v)); } catch { /* not remembered */ } },
+    ctx: {
+      scene, parts: EARTH[id].parts, level: id, hands: camOn, reduced,
+      show: ({ focus, explode }) => { scene.setSel(partIndex(focus)); if (explode != null) scene.explodeTarget = explode; },
+    },
+    restart,
+    onEnd: unlockPlay,
+  });
+}
+/** Stops a task lesson part way: its task resolves, and every part goes back in place. */
+function endTasks() {
+  if (!taskRun) return;
+  taskRun.cancel();
+  taskRun = null;
+  scene.clearPartXf();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) scene.snapPartXf();
 }
 function enterStep() {
   const s = lesson.step;
@@ -327,9 +374,14 @@ function showLessonCheck(it) {
   });
   box.append(richEl('b', 'lesson-q-head', 'Quick check'), richEl('p', 'learn-q', it.q), opts, fb);
 }
-const lessonMove = (forward) => (forward ? lesson.next() : lesson.back()) && enterStep();
+const lessonMove = (forward) => !taskRun && (forward ? lesson.next() : lesson.back()) && enterStep(); // tasks move on with their own Next
 /** Step 2's second line: where a lesson left part way carries on, or what the lesson is. */
 function lessonSub() {
+  if (taskLevel()) {
+    const i = parseSaved(rawLesson())?.i || 0;
+    $('lesson-sub').textContent = i > 0 && i < LESSONS[level].tasks.length ? `Carry on from task ${i + 1}` : 'Guess, match and build the layers';
+    return;
+  }
   const i = Number(loadLesson().i) || 0;
   $('lesson-sub').textContent = i > 0 && i < lesson.steps.length ? `Carry on from step ${i + 1}` : 'Every layer in order, with questions';
 }
@@ -339,10 +391,11 @@ $('lesson-leave').onclick = () => {
   $('mode-lesson').focus();
 };
 $('mode-lesson').onclick = () => {
-  if (mode !== 'lesson') lesson.i = Math.min(Number(loadLesson().i) || 0, lesson.steps.length - 1); // carry on where this level's lesson was left
+  if (mode !== 'lesson' && !taskLevel()) lesson.i = Math.min(Number(loadLesson().i) || 0, lesson.steps.length - 1); // carry on where this level's lesson was left
   setMode('lesson');
 };
 $('lesson-restart').onclick = () => {
+  if (taskLevel()) return startTasks(true);
   lesson.i = 0;
   lessonAnswers = {};
   enterStep();
@@ -351,9 +404,11 @@ $('lesson-back').onclick = () => lessonMove(false);
 $('lesson-next').onclick = () => lessonMove(true);
 $('lesson-finish').onclick = () => {
   setMode('explore');
-  lesson.jumpToPart('crust');
-  lessonAnswers = {};
-  try { localStorage.removeItem(LESSON_KEY + level); } catch { /* nothing kept */ }
+  if (!taskLevel()) { // a task lesson keeps its misses for the next visit's review
+    lesson.jumpToPart('crust');
+    lessonAnswers = {};
+    try { localStorage.removeItem(LESSON_KEY + level); } catch { /* nothing kept */ }
+  }
   lessonSub();
   $('mode-lesson').focus();
 };
@@ -383,6 +438,7 @@ function setLevel(id) {
   lessonSub();
   scene.reload(scene.index, id);
   partTargets = []; // pointing targets are per part index; the new level has other parts
+  taskTargets = [];
   markLevel();
   syncViews();
   if (playground) {
@@ -525,6 +581,7 @@ function lessonFind(i) {
 /** Pick part i (or -1) with the mouse or by pointing: select it and show its card. */
 function pickPart(i) {
   if (drillPick) return void (i >= 0 && drillPick(i)); // the drill-in's find-the-part task takes the pick
+  if (taskRun) return void taskRun.pick(i); // a lesson task takes every pick: no card, no tips
   if (mode === 'lesson' && lessonFind(i)) return;
   scene.setSel(i);
   cardClosed = -1;
@@ -551,9 +608,9 @@ function fillCard(i) {
   const done = loadProgress()[level]?.[p.id];
   if (loop) $('pc-learn').lastChild.textContent = `${loop.tests.length + 1} questions, about 2 minutes${done ? ` · last time ${done.score} of ${done.total}` : ''}`;
   const k = lesson.steps.findIndex((s) => s.focus === stepFocus(p.id));
-  const n = lesson.steps.length - Math.max(0, k);
-  $('pc-walk').firstChild.textContent = k < 0 ? 'Start the lesson' : 'Start the lesson here';
-  $('pc-walk').lastChild.textContent = `${n} step${n === 1 ? '' : 's'}`;
+  const n = taskLevel() ? LESSONS[level].tasks.length : lesson.steps.length - Math.max(0, k);
+  $('pc-walk').firstChild.textContent = taskLevel() ? 'Take the lesson' : k < 0 ? 'Start the lesson' : 'Start the lesson here';
+  $('pc-walk').lastChild.textContent = `${n} ${taskLevel() ? 'task' : 'step'}${n === 1 ? '' : 's'}`;
 }
 function updateCard() {
   const i = scene.sel;
@@ -600,6 +657,7 @@ function showPart(i) {
   button.hidden = mode === 'lesson' || (!p && scene.isolatedPart < 0);
   button.textContent = scene.isolatedPart >= 0 ? 'Put all parts back' : 'Move this part aside';
   $('part-study').hidden = mode !== 'explore' || !p;
+  $('part-study').textContent = taskLevel() ? 'Take the lesson' : 'Start the lesson here'; // a task lesson has no per-part start
   const learn = $('part-learn');
   learn.hidden = mode !== 'explore' || !p || !loopFor(level, p.id) || !$('learn').hidden;
   const done = p && loadProgress()[level]?.[p.id];
@@ -607,7 +665,7 @@ function showPart(i) {
 }
 
 $('part-study').onclick = () => {
-  lesson.jumpToPart(stepFocus(layerPicker.value));
+  if (!taskLevel()) lesson.jumpToPart(stepFocus(layerPicker.value));
   setMode('lesson');
   openPanel();
   $('panel').scrollTop = 0;
@@ -946,16 +1004,17 @@ const gestText = { PEACE: $('gest-peace') };
 const gestRings = { PEACE: $('ring-peace') };
 function updateLegend() {
   const last = scene.sel >= 0 && layerOrder().at(-1).id === scene.parts[scene.sel]?.id;
-  const peace = mode === 'lesson' ? 'Continue to the next step' : last ? 'Return to the full Earth model' : 'Next layer';
+  const peace = taskRun ? 'Paused for the task' : mode === 'lesson' ? 'Continue to the next step' : last ? 'Return to the full Earth model' : 'Next layer';
   if (gestText.PEACE.textContent !== peace) gestText.PEACE.textContent = peace;
   for (const [g, el] of Object.entries(gestRings)) el.style.setProperty('--p', hold.shape === g ? hold.progress.toFixed(3) : '0');
 }
 
 const pointer = mountPointer();
 // pointing at the model hovers the part under the fingertip; holding still picks it (one stable target per part for the dwell)
-let partTargets = [], pointedPart = false;
+let partTargets = [], taskTargets = [], pointedPart = false;
 let openSpot = null, openedAt = null; // where the fingertip opened the Earth: no layer is picked until it moves away
 function atModel(x, y) {
+  if (taskRun) return taskRun.picking && scene.partXfActive ? taskTarget(x, y) : null;
   if (mode !== 'explore' || tour || (drill && !drillPick) || scene.isolatedPart >= 0) return null;
   // a closed Earth: every layer has dots within a few pixels of the fingertip, so "the nearest layer" is noise
   // (measured 2026-11-23). Pointing and holding on it opens it instead; layers can be picked once they have come apart.
@@ -975,6 +1034,15 @@ function atModel(x, y) {
   pointedPart = true;
   if (i < 0) return null;
   return (partTargets[i] ||= { click: () => pickPart(i), name: scene.parts[i].name });
+}
+/** A part on a task's ring, named plainly so pointing never gives the answer away, or the build task's centre slot. */
+const slotTarget = { click: () => pickPart(SLOT), name: 'Put it here' };
+function taskTarget(x, y) {
+  const i = taskPickAt(x, y, scene.pick(x, y, 80, pointedPart ? scene.hover : -1));
+  if (i === SLOT) return slotTarget;
+  scene.setHover(i);
+  pointedPart = true;
+  return i < 0 ? null : (taskTargets[i] ||= { click: () => pickPart(i), name: 'Pick this part' });
 }
 const openTarget = { click: () => ((scene.explodeTarget = 1), (openedAt = openSpot)), name: 'Hold to open the Earth' };
 const movedTarget = { name: 'Move to a layer to pick it' }; // no click: shown beside the fingertip, never held
@@ -1000,7 +1068,7 @@ function control(t, dt, freshFrame) {
   const both = live.length >= 1 && perc.hands.length >= 2;
   if (!both) twoSince = -1;
   else if (twoSince < 0) twoSince = t;
-  twoActive = both && t - twoSince >= TWO_HOLD;
+  twoActive = both && t - twoSince >= TWO_HOLD && !scene.partXfActive; // a task's parts are apart: no pull or zoom
   if (twoActive) {
     hold.reset();
     scene.holdVel = true;
@@ -1064,11 +1132,11 @@ function control(t, dt, freshFrame) {
   if (g === 'OPEN' || g === 'NONE') {
     // an open or loose hand turns the Earth; a peace sign or fist keeps it still
     const prev = prevPalm.get(h.id);
-    if (prev) {
+    if (prev && !scene.partXfActive) { // a task's parts are apart: turning would move them off their places
       const dx = palmPx.x - prev.x, dy = palmPx.y - prev.y;
       if (Math.hypot(dx, dy) > 1.5) scene.rotateBy(dx * 0.0048, dy * 0.0032, dt);
     }
-    if (h.rollDelta) scene.rollBy(h.rollDelta * 0.7);
+    if (h.rollDelta && !scene.partXfActive) scene.rollBy(h.rollDelta * 0.7);
     setActive('MOVE');
   } else setActive(g in HOLD_S || g === 'POINT' ? g : '');
   prevPalm.set(h.id, palmPx);
@@ -1079,7 +1147,7 @@ const titleOf = (id) => EARTH[level].parts.find((p) => p.id === id)?.title || id
 mountStuck($('stuck'), $('stuck-menu'), {
   current() {
     if (drill) return { names: drill.names, at: drill.current(), back: drill.back, replay: drill.replay, jump: drill.jump };
-    if (mode === 'lesson') {
+    if (mode === 'lesson' && !taskRun) {
       return {
         names: lesson.steps.map((s, k) => `${k + 1}. ${titleOf(s.focus)}`), at: lesson.i,
         back: () => lessonMove(false), replay: enterStep, jump: (k) => { lesson.i = k; enterStep(); },
@@ -1113,6 +1181,11 @@ const onUi = (e) => e.target.closest && e.target.closest(UI);
 addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || !e.isPrimary || onUi(e)) return;
   pauseTour(true); // looking closer with the mouse pauses the tour
+  if (taskRun) { // a part on a task's ring can be dragged; anything else waits for the click
+    const task = taskRun.picking && scene.partXfActive ? grabbable(e.clientX, e.clientY) : -1;
+    mouseDrag = { id: e.pointerId, part: -1, task, from: task >= 0 ? { ...scene.xfTarget[task] } : null, x: e.clientX, y: e.clientY, moved: false };
+    return;
+  }
   const part = e.shiftKey || (intro && intro.step !== 'point') ? -1 : scene.pick(e.clientX, e.clientY, 36, scene.sel); // in the intro a drag turns the Earth
   mouseDrag = { id: e.pointerId, part, x: e.clientX, y: e.clientY, moved: false };
 });
@@ -1129,25 +1202,67 @@ addEventListener('pointermove', (e) => {
     if (mouseDrag.part >= 0) isolateForInspection(mouseDrag.part);
   }
   scene.holdVel = true;
-  if (mouseDrag.part >= 0) scene.dragPart(dx, dy);
-  else scene.rotateBy(dx * 0.006, dy * 0.004, 1 / 60);
+  if (mouseDrag.task >= 0) movePart(mouseDrag.task, dx, dy);
+  else if (mouseDrag.part >= 0) scene.dragPart(dx, dy);
+  else if (!scene.partXfActive) scene.rotateBy(dx * 0.006, dy * 0.004, 1 / 60);
   mouseDrag.x = e.clientX;
   mouseDrag.y = e.clientY;
 });
 addEventListener('pointerup', (e) => {
   if (mouseDrag?.id !== e.pointerId) return;
-  const moved = mouseDrag.moved;
+  const { moved, task, from } = mouseDrag;
   mouseDrag = null;
   scene.holdVel = false;
-  if (!moved && scene.isolatedPart < 0) {
+  if (moved && task >= 0) dropPart(task, from, e.clientX, e.clientY);
+  else if (!moved && scene.isolatedPart < 0) {
     const idx = scene.pick(e.clientX, e.clientY, 80);
-    if (mode === 'explore') pickPart(idx === scene.sel ? -1 : idx);
+    if (taskRun) pickPart(taskPickAt(e.clientX, e.clientY, idx));
+    else if (mode === 'explore') pickPart(idx === scene.sel ? -1 : idx);
     else if (mode === 'lesson') lessonFind(idx);
   }
 });
-// double-click anywhere off the panel: reset
+/** True when part i sits on a task's ring (not in place, not shrunk away). */
+const onRing = (i) => {
+  const t = scene.xfTarget[i];
+  return Boolean(t && t.s > 0 && (t.x || t.y || t.z || t.s !== 1));
+};
+/** A part on a task's ring under the pointer, or -1. */
+function grabbable(x, y) {
+  const i = scene.pick(x, y, 36);
+  return onRing(i) ? i : -1;
+}
+/** Inside the build task's centre outline (it draws there but takes no pointer events, so ring parts it overlaps stay pickable). */
+function inSlot(x, y) {
+  const el = document.querySelector('.build-slot:not([hidden])');
+  const r = el?.getBoundingClientRect();
+  return Boolean(r?.width) && Math.hypot(x - (r.x + r.width / 2), y - (r.y + r.height / 2)) <= r.width / 2;
+}
+/** What a task pick at (x, y) means: a ring part first, then the centre slot, then any part. */
+function taskPickAt(x, y, i) {
+  return onRing(i) || !inSlot(x, y) ? i : SLOT;
+}
+/** Moves part i with the pointer: px to model units, turned like the ring so it follows the pointer on screen. */
+function movePart(i, dx, dy) {
+  const ppu = scene.earthOnScreen().r / KM(0), t = scene.xfTarget[i];
+  const v = facing(scene, { x: dx / ppu, y: -dy / ppu, z: 0, s: t.s });
+  scene.setPartXf(i, { x: t.x + v.x, y: t.y + v.y, z: t.z + v.z, s: t.s });
+  scene.snapPartXf(i);
+}
+/** A dragged part goes back to its place; dropped on the build slot it is placed, on a match card it is matched. */
+function dropPart(i, from, x, y) {
+  scene.setPartXf(i, from);
+  const card = document.elementsFromPoint(x, y).find((el) => el.classList.contains('match-card'));
+  if (inSlot(x, y)) {
+    taskRun.pick(i);
+    taskRun.pick(SLOT);
+  } else if (card && !card.disabled) {
+    card.click();
+    taskRun.pick(i);
+  }
+}
+// double-click anywhere off the panel: reset (not during a task, where quick clicks pick parts)
 addEventListener('dblclick', (e) => {
-  if (!onUi(e)) resetAll();
+  if (!onUi(e) && !taskRun) resetAll();
 });
 addEventListener('pointercancel', (e) => {
   if (mouseDrag?.id === e.pointerId) mouseDrag = null;
@@ -1163,7 +1278,7 @@ addEventListener('keydown', (e) => {
   if (e.key === ' ') {
     if (e.target.closest?.('button, summary')) return;
     e.preventDefault();
-    scene.explodeTarget = scene.explodeTarget > 0.5 ? 0 : 1;
+    if (!taskRun) scene.explodeTarget = scene.explodeTarget > 0.5 ? 0 : 1; // opening the Earth would show every title
   } else if (e.key === 'Escape' && scene.isolatedPart >= 0) {
     if (mode === 'lesson') setMode('explore');
     else restoreParts();
@@ -1172,7 +1287,7 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') mode === 'lesson' ? lessonMove(true) : browseParts(1);
   else if (e.key === 'ArrowLeft') mode === 'lesson' ? lessonMove(false) : browseParts(-1);
   else if (e.key.toLowerCase() === 'r') $('b-reset').click();
-  else if (e.key >= '1' && e.key <= String(MODELS.length)) scene.setModel(+e.key - 1);
+  else if (!taskRun && e.key >= '1' && e.key <= String(MODELS.length)) scene.setModel(+e.key - 1);
 });
 
 // ------------------------------------------------------------------ overlay drawing
@@ -1478,7 +1593,7 @@ function frame(now) {
   // the mission's open step moves on once the Earth is pulled apart
   if (mission && MISSION_STEPS[mission.i] === 'open' && scene.shownExplode >= 0.85) missionNext();
   // with hands, a large reset target appears whenever the model is not in its starting state
-  $('reset-earth').hidden = !camOn || Boolean(tour) || Boolean(mission) || (scene.explodeTarget < 0.05 && Math.abs(scene.scaleTarget - 1) < 0.05 && scene.isolatedPart < 0);
+  $('reset-earth').hidden = !camOn || Boolean(tour) || Boolean(mission) || Boolean(taskRun) || (scene.explodeTarget < 0.05 && Math.abs(scene.scaleTarget - 1) < 0.05 && scene.isolatedPart < 0);
   quake.tick(dt, scene.uniforms.uMotion.value === 0);
   shock.tick(dt, scene.uniforms.uMotion.value === 0, scene.group.rotation);
   scene.update(dt, t);
@@ -1681,7 +1796,7 @@ $('playground-play').onclick = startPlayground;
 // ?debug in the URL adds a guided gesture test with a results table
 // dev builds only: the production build leaves the test out
 if (import.meta.env.DEV && new URLSearchParams(location.search).has('debug')) {
-  window.geohand = { scene, atModel }; // for inspecting picks from the console
+  window.geohand = { scene, atModel, pointer }; // pointer.update({ x, y }, dt, atModel) simulates a fingertip // for inspecting picks from the console
   import('./debugTest.js').then((m) =>
     m.mount(() => ({
       gesture: activeKey,

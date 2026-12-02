@@ -271,18 +271,21 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 - WebGL is unavailable. Try an up-to-date version of Chrome, Edge or Firefox with hardware acceleration enabled.
 - Select a layer or boundary
+- (prefers-reduced-motion: reduce)
 - Step ${lesson.i + 1} of ${lesson.steps.length}
 - Your turn. Point at the ${nxTitle} and hold to go on.
 - Your turn. Click the ${nxTitle} on the model to go on.
 - Sources: ${sources}
 - Step ${k + 1}, ${name}
 - You got ${right} of ${answered.length} quick checks right.
+- Carry on from task ${i + 1}
+- Guess, match and build the layers
 - Carry on from step ${i + 1}
 - Every layer in order, with questions
 - learn about this part
+- Take the lesson
 - Start the lesson
 - Start the lesson here
-- ${n} step${n === 1 ? '' : 's'}
 - Or ask your own question
 - Ask your own question
 - Put all parts back
@@ -301,8 +304,10 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - The hand-tracking model did not load. It needs an internet connection initially; you can still use the mouse.
 - The camera is not available, so use the mouse.
 - Mouse controls are enabled.
+- Paused for the task
 - Continue to the next step
 - Return to the full Earth model
+- Pick this part
 - Hold to open the Earth
 - Move to a layer to pick it
 - Reset the model
