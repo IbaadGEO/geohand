@@ -556,6 +556,7 @@ body:not(.hands) .gest:not(.mouse-help), body:not(.hands) #t-feed, body:not(.han
   #panel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 46vh; gap: 12px; padding: 12px 14px; scrollbar-width: thin; }
   #panel:not(.open) > :not(.brand) { display: none !important; }
   #panel.open, #panel.open:has(#lesson-activity:not([hidden])) { max-height: 64dvh; }
+  #panel.open:has(#lesson-activity .build-parts) { max-height: 50dvh; } /* the rebuilt Earth and each settle show whole above the sheet */
   #panel:not(.open) .brand { padding-bottom: 0; border-bottom: 0; }
   #panel:not(.open) .brand::after { display: none; }
   #panel-toggle { display: block; margin-left: auto; min-height: 40px; padding: 8px 18px; border-radius: 2px; border: 0; background: var(--n10); color: var(--n0); font-weight: 700; font-size: 13px; }

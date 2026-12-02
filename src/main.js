@@ -234,7 +234,7 @@ function startTasks(restart = false) {
   const id = level, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (guide.active) guide.end();
   views.select(0);
-  scene.isolate();
+  scene.resetView(); // the ring stages from the starting view: cut faces showing, Earth at its usual size
   scene.autoSpin = false;
   $('b-spin').classList.remove('on');
   viewTarget = null;
@@ -248,7 +248,7 @@ function startTasks(restart = false) {
     load: () => rawLesson(id),
     save: (v) => { try { localStorage.setItem(LESSON_KEY + id, JSON.stringify(v)); } catch { /* not remembered */ } },
     ctx: {
-      scene, parts: EARTH[id].parts, level: id, hands: camOn, reduced,
+      scene, parts: EARTH[id].parts, level: id, reduced,
       show: ({ focus, explode }) => { scene.setSel(partIndex(focus)); if (explode != null) scene.explodeTarget = explode; },
     },
     restart,
@@ -260,6 +260,7 @@ function endTasks() {
   if (!taskRun) return;
   taskRun.cancel();
   taskRun = null;
+  mouseDrag = null;
   scene.clearPartXf();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) scene.snapPartXf();
 }
@@ -808,9 +809,13 @@ const rExplode = $('r-explode');
 let draggingExplode = false;
 rExplode.addEventListener('pointerdown', () => (draggingExplode = true));
 addEventListener('pointerup', () => (draggingExplode = false));
-rExplode.addEventListener('input', () => (scene.explodeTarget = rExplode.value / 100));
+rExplode.addEventListener('input', () => {
+  if (!taskRun) scene.explodeTarget = rExplode.value / 100; // an open Earth shows every title, the answers to a task
+});
 
-$('b-explode').onclick = () => (scene.explodeTarget = scene.explodeTarget > 0.5 ? 0 : 1);
+$('b-explode').onclick = () => {
+  if (!taskRun) scene.explodeTarget = scene.explodeTarget > 0.5 ? 0 : 1;
+};
 $('b-spin').onclick = () => {
   scene.autoSpin = !scene.autoSpin;
   $('b-spin').classList.toggle('on', scene.autoSpin);
@@ -1068,7 +1073,7 @@ function control(t, dt, freshFrame) {
   const both = live.length >= 1 && perc.hands.length >= 2;
   if (!both) twoSince = -1;
   else if (twoSince < 0) twoSince = t;
-  twoActive = both && t - twoSince >= TWO_HOLD && !scene.partXfActive; // a task's parts are apart: no pull or zoom
+  twoActive = both && t - twoSince >= TWO_HOLD && !taskRun; // a task: no pull (it would show the titles) or zoom
   if (twoActive) {
     hold.reset();
     scene.holdVel = true;
@@ -1213,6 +1218,7 @@ addEventListener('pointerup', (e) => {
   const { moved, task, from } = mouseDrag;
   mouseDrag = null;
   scene.holdVel = false;
+  if (task >= 0 && !taskRun) return; // the task ended mid-drag: endTasks put the part back
   if (moved && task >= 0) dropPart(task, from, e.clientX, e.clientY);
   else if (!moved && scene.isolatedPart < 0) {
     const idx = scene.pick(e.clientX, e.clientY, 80);
@@ -1251,6 +1257,7 @@ function movePart(i, dx, dy) {
 /** A dragged part goes back to its place; dropped on the build slot it is placed, on a match card it is matched. */
 function dropPart(i, from, x, y) {
   scene.setPartXf(i, from);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) scene.snapPartXf(i);
   const card = document.elementsFromPoint(x, y).find((el) => el.classList.contains('match-card'));
   if (inSlot(x, y)) {
     taskRun.pick(i);
@@ -1269,7 +1276,7 @@ addEventListener('pointercancel', (e) => {
 });
 addEventListener('blur', () => (mouseDrag = null));
 addEventListener('wheel', (e) => {
-  if (onUi(e)) return;
+  if (onUi(e) || scene.partXfActive) return; // a task's ring is sized to fit the screen
   scene.zoomBy(Math.exp(-e.deltaY * 0.0012));
 }, { passive: true });
 addEventListener('keydown', (e) => {
@@ -1586,6 +1593,7 @@ function frame(now) {
   if (!draggingExplode) rExplode.value = Math.round(clamp(scene.explode, 0, 1) * 100);
   $('v-explode').textContent = Math.round(clamp(scene.explode, 0, 1) * 100) + '%';
   $('b-explode').textContent = scene.explodeTarget > 0.5 ? 'Put back together' : 'Pull apart';
+  rExplode.disabled = $('b-explode').disabled = Boolean(taskRun);
 
   tourTick(dt);
   introTick(t);
@@ -1796,7 +1804,7 @@ $('playground-play').onclick = startPlayground;
 // ?debug in the URL adds a guided gesture test with a results table
 // dev builds only: the production build leaves the test out
 if (import.meta.env.DEV && new URLSearchParams(location.search).has('debug')) {
-  window.geohand = { scene, atModel, pointer }; // pointer.update({ x, y }, dt, atModel) simulates a fingertip // for inspecting picks from the console
+  window.geohand = { scene, atModel, pointer }; // for inspecting picks from the console. pointer.update({ x, y }, dt, atModel) simulates a fingertip
   import('./debugTest.js').then((m) =>
     m.mount(() => ({
       gesture: activeKey,
