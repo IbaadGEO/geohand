@@ -79,8 +79,7 @@ void main() {
     vec2 pl = plateOf(normalize(position));
     q = rotAxis(q, normalize(plateC(int(pl.x))), 0.3 * sin(uTime * (0.25 + 0.09 * pl.x) + pl.x * 1.7));
     vec2 now = plateOf(normalize(q)); // a dot that has slid over its neighbour's patch dims too, so the cracks stay sharp
-    float crack = uTask > 0.5 ? 2.0 : 1.0; // at ring size in a task the cracks need to be wider to show
-    lit = (0.55 + 0.13 * mod(pl.x * 3.0, 5.0)) * (now.x == pl.x ? mix(0.1, 1.0, smoothstep(0.02 * crack, 0.05 * crack, now.y)) : 0.1); // each patch its own shade, so the mosaic shows without colour
+    lit = (0.55 + 0.13 * mod(pl.x * 3.0, 5.0)) * (now.x == pl.x ? mix(0.1, 1.0, smoothstep(0.02, 0.05, now.y)) : 0.1); // each patch its own shade, so the mosaic shows without colour
   }
   // skin: a thin shell pushed out by a smooth pattern, high bright continents and low dim ocean floor, drifting very slowly
   if (m > 7.5 && m < 8.5) {
@@ -99,6 +98,33 @@ void main() {
     float rr = zone.y + mod(r - zone.y + zone.x * uConvectT * 0.05, span);
     edge = smoothstep(0.0, 0.015, rr - zone.y) * smoothstep(0.0, 0.015, zone.z - rr); // fade in and out where a dot wraps round
     q *= rr / max(r, 1e-4);
+  }
+  // Task view, thin shells: from above a true-thickness ring is a hairline, so every dot of the shell is laid on a band round the cut,
+  // drawn wider than true (schematic, thinness order kept: asthenosphere > plates > crust), and the band itself shows the state.
+  // Uses aMotion, not m, so with reduced motion the still patterns stay (only the time stops).
+  float band2 = 0.0; // 2: a dot on the band (both halves kept); 1: a band dot left out (a plate crack, or thinning the crust's many dots)
+  float mc = aMotion;
+  if (uTask > 0.5 && aShell.y - aShell.x < 0.1 * aShell.y && (abs(mc - 2.0) < 0.5 || abs(mc - 7.0) < 0.5 || abs(mc - 8.0) < 0.5)) {
+    float R = aShell.y, lon = atan(position.z, position.x), tt = uTime * uMotion, u = fract(aSeed * 13.7), r;
+    band2 = 2.0;
+    if (mc > 7.5) { // crust: raised bright continents, low dim thin ocean floor; drifts very slowly
+      float a = lon + tt * 0.03, h = sin(a * 2.0 + 0.7) + 0.7 * sin(a * 3.0 - 1.3);
+      float land = smoothstep(0.2, 0.6, h);
+      r = R * (1.0 + 0.06 * land) - R * mix(0.04, 0.1, land) * u;
+      lit = mix(0.12, 1.2, land);
+      if (fract(aSeed * 7.7) > 0.12) band2 = 1.0; // the crust has far more dots than the others: thinned, or the band whites out
+    } else if (mc > 6.5) { // plates: seven rigid segments, each sliding to and fro at its own rate, dark cracks between
+      float seg = 6.2831853 / 7.0, k = floor(mod(lon, 6.2831853) / seg), x = mod(lon, 6.2831853) - k * seg;
+      if (x < 0.07 || x > seg - 0.07) band2 = 1.0; // the crack
+      lon = k * seg + x + 0.07 * sin(tt * (0.3 + 0.08 * k) + k * 1.9);
+      r = R - R * 0.14 * u;
+      lit = 0.6 + 0.1 * mod(k * 3.0, 5.0);
+    } else { // asthenosphere: soft rock oozing, a smooth swell of thickness and brightness travelling slowly round
+      float w = sin(3.0 * lon - tt * 0.6);
+      r = R - R * 0.2 * (1.0 + 0.25 * w) * u; // never thinner than the plates band (0.14)
+      lit = 0.7 + 0.3 * w;
+    }
+    q = vec3(r * cos(lon), -0.002, r * sin(lon));
   }
   vec3 p = q + aDir * uExplode;
   vec4 xf = uXf[int(aPart + 0.5)];
@@ -127,12 +153,12 @@ void main() {
   // in a property view the coloured faces carry the data, so the dots step back
   // property views cut the Earth at the equator: everything above is hidden, so the coloured face lies open
   float cut = (uProp > 0.5 || uTask > 0.5) && q.y + aDir.y > 0.012 ? 0.0 : 1.0; // after motion: plates turn dots across the equator
-  // seen from above, a shell's far side fills its hole: hide it so the shell reads as a ring. A thin shell's ring is only a line,
-  // so its far side stays faint: the plates' mosaic, the ooze and the continents still show inside it
-  if (uTask > 0.5 && length(q.xz) < aShell.x * 0.98) cut *= aShell.y - aShell.x < 0.1 * aShell.y ? (m > 6.5 && m < 7.5 ? 0.6 : 0.3) : 0.0;
+  // seen from above, a shell's far side fills its hole: hide it so the shell reads as a ring (thin shells are laid on a band instead)
+  if (uTask > 0.5 && band2 < 0.5 && length(q.xz) < aShell.x * 0.98) cut = 0.0;
+  if (band2 > 1.5) cut = 1.0; // both halves feed the band
+  if (band2 > 0.5 && band2 < 1.5) cut = 0.0;
   // in the mantle, rock outside the slabs and plumes steps back so the moving rock reads
   vA = edge * (m > 2.5 && m < 3.5 && zone.x == 0.0 ? 0.55 : 1.0) * (0.9 - 0.9 * uScatter) * (1.0 + 0.2 * boost) * visiblePart * dim * cut * (uProp > 0.5 ? 0.3 : 1.0);
-  if (uTask > 0.5 && m > 6.5 && m < 7.5) gl_PointSize *= 1.8; // plates at ring size: bigger dots tile each plate, so the dark cracks between them show
   if (xf.w < 1e-3) { gl_PointSize = 0.0; vA = 0.0; } // a part shrunk away by a task: its dots would pile up at the centre
   gl_Position = projectionMatrix * mv;
   gl_Position.xy += uPull * gl_Position.w;
