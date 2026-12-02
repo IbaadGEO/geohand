@@ -557,6 +557,7 @@ body.touch .keys-help { display: none; }
 /* phones: the panel is a bar with a Menu button; tour, intro, mission and the part card get the screen instead */
 @media (max-width: 600px) {
   html, body { font-size: 14.5px; }
+  body:has(#lesson-box.tasks:not([hidden])) #legend { display: none; } /* it would cover the small Earth above the sheet; the task text names the colours */
   #panel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 46vh; gap: 12px; padding: 12px 14px; scrollbar-width: thin; }
   #panel:not(.open) > :not(.brand) { display: none !important; }
   #panel.open, #panel.open:has(#lesson-activity:not([hidden])) { max-height: 64dvh; }

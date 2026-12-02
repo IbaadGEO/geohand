@@ -46,7 +46,7 @@ export function checkContent(model, refs, { release = false } = {}, lessons) {
         if (taskIds.has(t.id)) errors.push(`${at}: duplicate task id "${t.id}"`);
         taskIds.add(t.id);
         if (!t.explain?.trim()) errors.push(`${at}: missing explain text`);
-        for (const id of t.items || []) if (!ids.has(id)) errors.push(`${at}: item "${id}" is not a part at this level`);
+        for (const id of t.type === 'quake' ? [] : t.items || []) if (!ids.has(id)) errors.push(`${at}: item "${id}" is not a part at this level`);
         if (t.options && !(Number.isInteger(t.answer) && t.answer >= 0 && t.answer < t.options.length)) errors.push(`${at}: answer ${t.answer} is out of range`);
         for (const o of t.options || []) if (/[:;]/.test(o)) errors.push(`${at}: option "${o}" has a colon or semicolon`);
         if (/\(\w+ et al\.|\(\d{4}\)/.test(JSON.stringify(t))) errors.push(`${at}: has a citation, none at this level`);

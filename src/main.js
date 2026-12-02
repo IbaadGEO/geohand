@@ -179,6 +179,8 @@ const markLevel = () => {
   setPlain(PLAIN.includes(level));
   levelButtons.forEach((b) => b.classList.toggle('on', b.dataset.level === level));
   $('level-who').textContent = `${LEVELS.find((l) => l.id === level).who} ${EARTH[level].parts.length} parts.`;
+  $('mission-play').hidden = taskLevel(); // Beginner and Normal run Earthquake waves inside the lesson
+  document.querySelector('.order-hint').textContent = `New here? Do ${taskLevel() ? '1 and 2' : '1, 2 and 3'} in order.`;
 };
 markLevel();
 $('btn-place').onclick = () => {
@@ -250,7 +252,12 @@ function startTasks(restart = false) {
     load: () => rawLesson(id),
     save: (v) => { try { localStorage.setItem(LESSON_KEY + id, JSON.stringify(v)); } catch { /* not remembered */ } },
     ctx: {
-      scene, parts: EARTH[id].parts, level: id, reduced,
+      scene, parts: EARTH[id].parts, level: id, reduced, hands: camOn && trackingState !== 'Mouse only',
+      quakeView: (on) => {
+        missionSelect(on ? VIEWS.findIndex((v) => v.id === 'quake') : 0);
+        if (on && reduced) Object.assign(scene.rot, viewTarget); // no glide to the earthquake view
+        if (!on || reduced) viewTarget = null; // off: the task look's turn takes over again
+      },
       show: ({ focus, explode }) => { scene.setSel(partIndex(focus)); if (explode != null) scene.explodeTarget = explode; },
     },
     restart,
@@ -1536,7 +1543,7 @@ function introTick(t) {
   intro.tick({ dRot, explode: scene.shownExplode, sel: scene.sel, t });
   if (intro.step === 'done') {
     endIntro();
-    return startMission(); // the motions learnt, the first mission gives them a purpose
+    return taskLevel() ? setMode('lesson') : startMission(); // the motions learnt, the lesson (or the first mission) gives them a purpose
   }
   $('intro-progress').hidden = intro.step !== 'turn';
   $('intro-bar').style.width = `${intro.turned * 100}%`;

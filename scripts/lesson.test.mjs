@@ -42,8 +42,8 @@ const TASKED = ['starter', 'alevel'];
 const tasksOf = (level) => LESSONS[level].tasks;
 const allTasks = () => TASKED.flatMap(tasksOf);
 test('Beginner and Normal lessons are task lists with the planned shape', () => {
-  assert.deepEqual(tasksOf('starter').map((t) => t.type), ['guess', 'match', 'build', 'why', 'memory']);
-  assert.deepEqual(tasksOf('alevel').map((t) => t.type), ['guess', 'match', 'build', 'why', 'crust', 'memory']);
+  assert.deepEqual(tasksOf('starter').map((t) => t.type), ['guess', 'match', 'build', 'quake', 'why', 'memory']);
+  assert.deepEqual(tasksOf('alevel').map((t) => t.type), ['guess', 'match', 'build', 'quake', 'why', 'crust', 'memory']);
   assert.ok(Array.isArray(LESSONS.undergrad) && Array.isArray(LESSONS.postgrad));
 });
 test('every task id is unique, prefixed by its level, and has an explanation', () => {
@@ -53,10 +53,10 @@ test('every task id is unique, prefixed by its level, and has an explanation', (
   for (const t of tasksOf('alevel')) assert.match(t.id, /^n-/);
   for (const t of allTasks()) assert.ok(t.explain?.trim(), t.id);
 });
-test('every task item is a layer at its level', () => {
+test('every task item is a layer at its level', () => { // but quake's one item, its question
   for (const level of TASKED) {
     const layers = new Set(EARTH[level].parts.filter((p) => p.kind === 'layer').map((p) => p.id));
-    for (const t of tasksOf(level)) for (const id of t.items || []) assert.ok(layers.has(id), `${t.id}: ${id}`);
+    for (const t of tasksOf(level).filter((x) => x.type !== 'quake')) for (const id of t.items || []) assert.ok(layers.has(id), `${t.id}: ${id}`);
   }
 });
 test('guess and why answers are in range and the right ones', () => {
