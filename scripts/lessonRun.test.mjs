@@ -20,8 +20,19 @@ test('record keeps misses once; a right retry clears them', () => {
   r.record('b-match', { right: false, missed: ['crust'] });
   r.record('b-match', { right: false, missed: ['crust'] });
   assert.deepEqual(r.retryQueue(), ['b-match:crust']);
-  r.record('b-match', { right: true, missed: [] });
+  r.record('b-match', { right: true, answered: ['crust'] });
   assert.deepEqual(r.retryQueue(), []);
+});
+test('a retry clears only the items it answered', () => {
+  const r = new LessonRun(tasks);
+  r.record('b-match', { right: false, missed: ['crust', 'mantle'] });
+  r.record('b-match', { right: true, answered: ['crust'] });
+  assert.deepEqual(r.retryQueue(), ['b-match:mantle']);
+  r.record('b-match', { right: false, missed: ['mantle'], answered: ['mantle'] });
+  assert.deepEqual(r.retryQueue(), ['b-match:mantle']);
+  r.record('b-one', { right: false });
+  r.record('b-one', { right: true });
+  assert.deepEqual(r.retryQueue(), ['b-match:mantle']);
 });
 test('next stops at the end and toSave round-trips', () => {
   const r = new LessonRun(tasks);

@@ -18,10 +18,11 @@ export class LessonRun {
   get task() {
     return this.tasks[this.i] ?? null;
   }
-  // Items not in `missed` are cleared, so a right retry removes them. A wrong task with no named items counts as its own id.
-  record(taskId, { right, missed = [] }) {
-    for (const k of [...this.missed]) if (k.startsWith(`${taskId}:`)) this.missed.delete(k);
+  // `answered` is the item ids this attempt covered; only those are cleared first, so other misses stay.
+  // Default: the missed ids, or the task's own id for a single-question task.
+  record(taskId, { right, missed = [], answered }) {
     const ids = !right && !missed.length ? [taskId] : missed;
+    for (const id of answered ?? (ids.length ? ids : [taskId])) this.missed.delete(`${taskId}:${id}`);
     for (const id of ids) this.missed.add(`${taskId}:${id}`);
   }
   next() {
