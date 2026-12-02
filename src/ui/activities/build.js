@@ -60,7 +60,7 @@ export async function run(host, task, ctx) {
       };
 
       const pick = (i) => {
-        if (busy || k >= slots.length) return;
+        if (ctx.signal?.aborted || busy || k >= slots.length) return;
         if (i === SLOT) return sel < 0 ? say('Pick a part first.') : place(sel);
         if (!loose.includes(scene.parts[i]?.id)) return;
         sel = i;

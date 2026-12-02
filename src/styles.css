@@ -325,9 +325,14 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .memory-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .memory-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .memory-n { min-width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--blue); font-weight: 700; font-size: 12.5px; }
-.memory-list select { flex: 1; min-width: 0; padding: 7px 8px; border: 1px solid var(--line); border-radius: 0; background: var(--n1); color: var(--text); font: 12.5px var(--font); }
-.memory-list li.right select { border-color: var(--right); }
-.memory-list li.wrong select { border-color: var(--wrong); }
+.memory-row { flex: 1; display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; border: 1px solid var(--line); border-radius: 0; background: var(--n1); color: var(--soft); font-size: 12.5px; text-align: left; }
+.memory-row[aria-pressed="true"] { border-color: var(--blue); background: rgba(74, 134, 232, 0.16); color: var(--text); }
+.memory-list li.right .memory-row { border-color: var(--right); }
+.memory-list li.wrong .memory-row { border-color: var(--wrong); }
+.memory-row:disabled { cursor: default; }
+.memory-names { display: flex; flex-wrap: wrap; gap: 5px; }
+.memory-names button { padding: 7px 10px; border: 1px solid var(--line); border-radius: 0; background: var(--n1); color: var(--soft); font-size: 12.5px; }
+.memory-names button:hover { border-color: var(--blue); }
 .memory-fix { flex-basis: 100%; padding-left: 32px; color: var(--muted); font-size: 12px; }
 .learn .primary, .learn .ghost { padding: 7px 16px; }
 .learn-score { font-weight: 700; color: var(--text); }
@@ -560,7 +565,7 @@ body:not(.hands) .gest:not(.mouse-help), body:not(.hands) #t-feed, body:not(.han
   .match-cards { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; } /* one swipeable row keeps the sheet short */
   .match-card { flex: 0 0 78%; scroll-snap-align: start; font-size: 12px; touch-action: pan-x; } /* swipe sideways to scroll, drag up onto the Earth */
   .match-parts button, .build-parts button, .learn-next { min-height: 40px; }
-  .memory-list select { font-size: 16px; } /* iOS zooms into smaller inputs */
+  .memory-row, .memory-names button { min-height: 40px; }
   .pg-ctl input[type=range] { height: 40px; }
   #tour, #intro, #mission, #level-news { left: 8px; right: 8px; bottom: 8px; width: auto; transform: none; }
   #part-card { transform: none !important; left: 8px; right: 8px; top: auto; bottom: 84px; width: auto; }
