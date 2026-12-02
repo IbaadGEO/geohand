@@ -433,6 +433,11 @@ body.touring :is(#panel, #toolbar, #stuck, #stuck-menu, #viewbar, #part-card, #r
 body:has(#lesson-box.tasks:not([hidden])) #viewbar { display: none; } /* tasks set their own view */
 body:has(#tour:not([hidden])) #toast { bottom: 190px; }
 body:has(#intro:not([hidden])) #toast, body:has(#mission:not([hidden])) #toast { bottom: 200px; }
+/* below ~1100px the bottom card reaches the right corner: Stuck? and its menu move above it */
+@media (min-width: 601px) and (max-width: 1100px) {
+  body:has(:is(#intro, #mission, #level-news):not([hidden])) #stuck { bottom: 200px; }
+  body:has(:is(#intro, #mission, #level-news):not([hidden])) #stuck-menu { bottom: 248px; max-height: calc(100vh - 270px); }
+}
 
 #part-card { position: fixed; left: 0; top: 0; z-index: 19; width: 264px; padding: 14px 15px 12px; font-size: 13.5px; line-height: 1.45; }
 #part-card b { display: block; font-size: 20px; line-height: 1.1; padding-right: 22px; }

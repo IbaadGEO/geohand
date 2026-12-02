@@ -217,6 +217,7 @@ function saveLesson() {
 function setMode(m, keepIsolation = false) {
   if (m === 'lesson') endPlayground();
   if (m === 'lesson') endMission();
+  if (m === 'lesson' && intro) endIntro(); // its card would sit over the lesson and ask for moves the tasks lock
   if (m === 'lesson' && mode !== 'lesson') lessonAnswers = loadLesson().answers || {};
   mode = m;
   $('mode-lesson').hidden = m === 'lesson';
