@@ -17,9 +17,7 @@
     "script": "node scripts/content-script.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.3.0",
-    "@fontsource-variable/newsreader": "^5.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/archivo": "^5.3.0",
     "@mediapipe/tasks-vision": "0.10.14",
     "@upstash/redis": "^1.41.0",
     "three": "^0.170.0"

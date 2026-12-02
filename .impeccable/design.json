@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: GeoHand",
+  "extensions": {
+    "colorMeta": {
+      "extinction": { "role": "neutral", "displayName": "Extinction Black", "canonical": "#08090b", "tonalRamp": ["#08090b", "#0f1114", "#16191d", "#1f2328", "#2c3138", "#444b54", "#646c76", "#8f97a0"] },
+      "polarised-white": { "role": "neutral", "displayName": "Polarised White", "canonical": "#eef0f1", "tonalRamp": ["#646c76", "#8f97a0", "#b4bac0", "#c6cbcd", "#d8dbdd", "#e3e6e7", "#eef0f1", "#f7f8f8"] },
+      "sensitive-tint": { "role": "primary", "displayName": "Sensitive Tint Magenta", "canonical": "#c2378a", "tonalRamp": ["#3a0f2a", "#5e1a45", "#8a2764", "#c2378a", "#d14b99", "#de73b0", "#ee93c6", "#f7c9e1"] },
+      "blue-second-order": { "role": "secondary", "displayName": "Second-Order Blue", "canonical": "#4a86e8", "tonalRamp": ["#0f2144", "#173670", "#2457b0", "#4a86e8", "#6c9eed", "#8fb4f2", "#b6cff7", "#dbe7fb"] },
+      "green-second-order": { "role": "tertiary", "displayName": "Second-Order Green", "canonical": "#4fb07a", "tonalRamp": ["#10281b", "#1b4430", "#2e7a52", "#4fb07a", "#6fc392", "#94d3ae", "#bde4cc", "#e0f3e7"] },
+      "red-first-order": { "role": "tertiary", "displayName": "First-Order Red", "canonical": "#e2563c", "tonalRamp": ["#3a120a", "#661f12", "#a33621", "#e2563c", "#e97a64", "#f09c8b", "#f6c2b8", "#fbe3de"] },
+      "yellow-second-order": { "role": "tertiary", "displayName": "Second-Order Yellow", "canonical": "#e9c64a", "tonalRamp": ["#3a3010", "#665520", "#a38a2c", "#e9c64a", "#eed066", "#f2da88", "#f7e7b0", "#fbf3d8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The GeoHand title on the start slide only. Width axis 125%." },
+      "headline": { "displayName": "Headline", "purpose": "Model name and playground head. Width axis 112%." },
+      "title": { "displayName": "Title", "purpose": "Card, tour, lesson and question titles. Width axis 112%." },
+      "body": { "displayName": "Body", "purpose": "Reading text in sheets at normal width. Tabular figures." },
+      "label": { "displayName": "Engraved Label", "purpose": "Uppercase expanded-width (125%) instrument labels for controls and quantities." }
+    },
+    "shadows": [
+      { "name": "guide-scrim", "value": "0 0 0 9999px rgba(4, 5, 7, 0.5)", "purpose": "Dims everything except the control the guide is explaining. A scrim, not a glow." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Single easing for all entrances and transforms. No bounce." },
+      { "name": "extinct-in", "value": "0.32s ease-out, opacity 0 to 1 with brightness 0.15 to 1", "purpose": "Sheets, guide ring and lesson boxes rise out of extinction." },
+      { "name": "stage-in", "value": "1.4s ease-out, opacity 0 to 1 with rotate -40deg to 0", "purpose": "Eyepiece ticks turn into place." },
+      { "name": "state-fast", "value": "0.15s", "purpose": "Hover colour and border changes on controls." },
+      { "name": "analyser-in", "value": "background 0.9s, backdrop-filter 1.2s, fade 0.5s after 0.8s", "purpose": "Start slide turns from the pale field to extinction black." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "900px" },
+      { "name": "phone", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a view.",
+      "html": "<button class=\"ds-primary\">Use your hands</button>",
+      "css": ".ds-primary { background: #c2378a; color: #fff; border: 0; border-radius: 2px; font: 700 13px/1 'Archivo Variable', system-ui, sans-serif; padding: 11px 18px; cursor: pointer; transition: background .15s, transform .15s; } .ds-primary:hover { background: #d14b99; } .ds-primary:active { transform: translateY(1px); } .ds-primary:focus-visible { outline: 2px solid #4a86e8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action with a hairline border.",
+      "html": "<button class=\"ds-ghost\">Use the mouse</button>",
+      "css": ".ds-ghost { background: transparent; color: #eef0f1; border: 1px solid #444b54; border-radius: 2px; font: 400 12.5px/1 'Archivo Variable', system-ui, sans-serif; padding: 7px 14px; cursor: pointer; transition: border-color .15s; } .ds-ghost:hover { border-color: #eef0f1; } .ds-ghost:focus-visible { outline: 2px solid #4a86e8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Choice Segments",
+      "kind": "chip",
+      "refersTo": "segment",
+      "description": "Square cells on a 1px gap ground. The selected cell is polarised white.",
+      "html": "<div class=\"ds-seg\"><button>Beginner</button><button class=\"on\">Normal</button><button>Advanced</button></div>",
+      "css": ".ds-seg { display: flex; gap: 1px; padding: 1px; background: #2c3138; border-radius: 2px; } .ds-seg button { flex: 1; border: 0; border-radius: 0; background: #16191d; color: #8f97a0; font: 600 12.5px/1 'Archivo Variable', system-ui, sans-serif; padding: 8px 12px; cursor: pointer; transition: background .15s, color .15s; } .ds-seg button:hover { background: #1f2328; color: #eef0f1; } .ds-seg button.on { background: #eef0f1; color: #08090b; } .ds-seg button:focus-visible { outline: 2px solid #4a86e8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Toolbar",
+      "kind": "nav",
+      "refersTo": "toolbar-button",
+      "description": "Square icon buttons joined by 1px gaps. The on state is an n4 fill.",
+      "html": "<div class=\"ds-tool\"><button aria-label=\"Layers\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 8l9-5 9 5-9 5-9-5z M3 13l9 5 9-5\"/></svg></button><button class=\"on\" aria-label=\"Labels\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg></button></div>",
+      "css": ".ds-tool { display: flex; gap: 1px; padding: 1px; background: #2c3138; width: max-content; } .ds-tool button { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 0; background: #16191d; cursor: pointer; transition: background .15s; } .ds-tool button:hover { background: #1f2328; } .ds-tool button.on { background: #2c3138; } .ds-tool svg { width: 18px; height: 18px; fill: none; stroke: #8f97a0; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; transition: stroke .15s; } .ds-tool button:hover svg, .ds-tool button.on svg { stroke: #eef0f1; } .ds-tool button:focus-visible { outline: 2px solid #4a86e8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "The chamfered grain sheet used for every panel and card.",
+      "html": "<div class=\"ds-sheet\"><span class=\"ds-label\">Layer</span><b>Outer core</b><p>A liquid iron alloy that makes the magnetic field.</p></div>",
+      "css": ".ds-sheet { width: 264px; padding: 14px 15px 12px; background: rgba(22,25,29,.96); border: 1px solid #2c3138; border-radius: 0; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); color: #eef0f1; font: 400 13.5px/1.45 'Archivo Variable', system-ui, sans-serif; } .ds-sheet b { display: block; font-weight: 650; font-stretch: 112%; font-size: 20px; line-height: 1.1; letter-spacing: -.012em; margin: 4px 0 6px; } .ds-sheet p { color: #d8dbdd; margin: 0; } .ds-label { font-size: 10.5px; font-weight: 650; font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; color: #8f97a0; }"
+    },
+    {
+      "name": "Answer Options",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Question choices with blue hover, green right and red wrong.",
+      "html": "<div class=\"ds-opts\"><button>Mantle</button><button class=\"right\">Outer core</button><button class=\"wrong\">Crust</button></div>",
+      "css": ".ds-opts { display: flex; flex-direction: column; gap: 5px; width: 240px; } .ds-opts button { text-align: left; padding: 8px 10px; border-radius: 2px; border: 1px solid #2c3138; background: #0f1114; color: #eef0f1; font: 400 12.5px 'Archivo Variable', system-ui, sans-serif; cursor: pointer; transition: border-color .15s; } .ds-opts button:hover { border-color: #4a86e8; } .ds-opts button.right { border-color: #4fb07a; background: rgba(79,176,122,.16); } .ds-opts button.wrong { border-color: #e2563c; background: rgba(226,86,60,.16); } .ds-opts button:focus-visible { outline: 2px solid #4a86e8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Small engraved tag with a magenta hairline.",
+      "html": "<span class=\"ds-tag\">Inferred</span>",
+      "css": ".ds-tag { display: inline-block; font: 700 9.5px/1.2 'Archivo Variable', system-ui, sans-serif; font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border: 1px solid #c2378a; color: #ee93c6; background: none; }"
+    },
+    {
+      "name": "Slider",
+      "kind": "input",
+      "refersTo": "sheet",
+      "description": "2px track with a small rectangular thumb and an engraved label.",
+      "html": "<div class=\"ds-slider\"><label><span>Depth</span><b>2,900 km</b></label><input type=\"range\" min=\"0\" max=\"100\" value=\"45\"></div>",
+      "css": ".ds-slider { width: 240px; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-slider label { display: flex; justify-content: space-between; margin-bottom: 7px; font-size: 10.5px; font-weight: 650; font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; color: #8f97a0; } .ds-slider label b { color: #eef0f1; letter-spacing: 0; font-size: 11px; } .ds-slider input { -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: #444b54; outline-offset: 6px; } .ds-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 18px; border-radius: 1px; background: #eef0f1; border: 0; cursor: pointer; } .ds-slider input::-moz-range-thumb { width: 12px; height: 18px; border-radius: 1px; background: #eef0f1; border: 0; cursor: pointer; } .ds-slider input:focus-visible { outline: 2px solid #4a86e8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Microscope Stage",
+    "overview": "GeoHand is the Earth seen down an eyepiece. The 3D model sits in a round field and the interface is the instrument bolted around it. It is hard-edged and quiet, a lab bench rather than a game. The model leads and every panel serves it.\n\nThe ground is crossed-polars black. Every neutral is a step on one eleven-step ramp, and colour is rationed to the Michel-Lévy interference orders, one job per hue: magenta main action, blue selection and focus, green right, red wrong, yellow hold and progress.\n\nThe start screen is the slide in plane-polarised light. Choosing a way in inserts the analyser, the field turns to extinction black and the colours arrive.",
+    "keyCharacteristics": [
+      "One type family, Archivo, used across its width axis.",
+      "Square sheets with a single chamfered corner and a hairline edge. No blur, no glow, no surface gradients.",
+      "Neutrals from one ramp, accents only from the five interference-order hues.",
+      "Things come out of extinction: opacity and brightness rise together, short, no bounce.",
+      "Evidence and numbers are set in tabular figures."
+    ],
+    "rules": [
+      { "name": "The One Job Rule", "body": "Each signal hue has one meaning. Never use blue for a wrong answer or magenta for selection.", "section": "colors" },
+      { "name": "The Ramp Rule", "body": "A neutral is a step on the n0 to n10 ramp. No off-ramp greys on new work.", "section": "colors" },
+      { "name": "The Drawn Chart Rule", "body": "The interference-order gradient is drawn once, as the 2px strip under the brand block. It is not a decoration for other surfaces.", "section": "colors" },
+      { "name": "The Engraved Label Rule", "body": "Expanded caps are for instrument labels that name a control or a quantity. Reading text is never set in caps.", "section": "typography" },
+      { "name": "The One Family Rule", "body": "The --serif and --mono tokens alias to Archivo. Do not introduce a second family.", "section": "typography" },
+      { "name": "The No Glow Rule", "body": "Nothing floats, glows or blurs. A control is lifted by a lighter fill or a brighter edge, never by a shadow.", "section": "elevation" },
+      { "name": "The Grain Corner Rule", "body": "Every sheet gets the one chamfer. Nothing else is chamfered and nothing is round.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do take every neutral from the n0 to n10 ramp and every signal hue from the five interference-order tokens.",
+      "Do give one hue one job: magenta main action, blue selection and focus, green right, red wrong, yellow hold and progress.",
+      "Do write labels short and plain, with no colons or semicolons in a label.",
+      "Do keep the guide ring and arrow in blue.",
+      "Do mark the toolbar on state with the stage n4 fill, not a hue.",
+      "Do draw icons as inline SVG at a 1.6 stroke with square caps, including close buttons and mouse-help icons.",
+      "Do honour reduced motion: all transitions and animations are switched off.",
+      "Do keep the camera private. No UI implies the feed leaves the device."
+    ],
+    "donts": [
+      "Don't use the word \"mission\" in any visible copy.",
+      "Don't use colons or semicolons inside labels.",
+      "Don't add glow, blur, drop shadows or gradients to surfaces. The interference strip under the brand block is the only drawn gradient.",
+      "Don't round sheets or controls beyond 2px.",
+      "Don't introduce a second typeface or set reading text in expanded caps.",
+      "Don't show citations at Beginner and Normal levels.",
+      "Don't put the glowing-planet-in-space look or frosted side panels back. That is the retired basalt and mantle-orange world, kept on the legacy-v1 branch."
+    ]
+  }
+}

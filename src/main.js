@@ -1,7 +1,4 @@
-import '@fontsource-variable/manrope'; // bundled with the app: no font request leaves the page
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource-variable/archivo/wdth.css'; // bundled with the app: no font request leaves the page
 import './styles.css';
 import { HoloScene, PLAY_TODAY } from './scene.js';
 import { MODELS } from './models/index.js';
@@ -23,6 +20,7 @@ import { buildDataMap, scale } from './ui/dataMap.js';
 import { CRUST1, thicknessAt } from './content/earth/crust1.js';
 import { tempAt } from './content/earth/temperature.js';
 import { SEAFLOOR, ageAt } from './content/earth/seafloor.js';
+import { mountEyepiece } from './ui/eyepiece.js';
 import { SEMUCB, dvsAt } from './content/earth/semucb.js';
 import { LAB_AGES, labDepth } from './content/earth/lab.js';
 import { clamp } from './utils.js';
@@ -80,13 +78,14 @@ const savedLevel = loadLevel(); // null on a first visit
 let level = savedLevel || 'starter';
 let mode = 'explore'; // or 'lesson'
 let pendingSel = null; // part id to select once a level rebuild finishes
-let scene, quake, shock;
+let scene, quake, shock, eyepiece;
 let playground = null; // the open Earth playground's controls, or null (declared early: startIntro can run at load)
 let quakeTimer = 0;
 const overlays = {}; // data views drawn as dots, by view id
 try {
   scene = new HoloScene($('scene'), MODELS, level, (p) => stateOf(p.id, p.kind)?.motion || 0, faceColors);
   scene.uniforms.uFlow.value.set(KM(220), KM(660), KM(1000), KM(2891));
+  eyepiece = mountEyepiece(scene);
   quake = buildQuake(scene.uniforms);
   scene.group.add(quake.object);
   shock = buildShock();
@@ -623,7 +622,7 @@ function showPart(i) {
   const learn = $('part-learn');
   learn.hidden = mode !== 'explore' || !p || !loopFor(level, p.id) || !$('learn').hidden;
   const done = p && loadProgress()[level]?.[p.id];
-  learn.textContent = done ? `Learn about this part again (last time ${done.score} of ${done.total})` : 'Learn about this part: about 2 minutes';
+  learn.textContent = done ? `Learn about this part again (last time ${done.score} of ${done.total})` : 'Learn about this part, about 2 minutes';
 }
 
 $('part-study').onclick = () => {
@@ -1256,7 +1255,7 @@ function drawRing(h) {
 
 function tipLabel(text, color, x, y) {
   ctx.save();
-  ctx.font = '600 13px "Manrope Variable", system-ui, sans-serif';
+  ctx.font = '600 13px "Archivo Variable", system-ui, sans-serif';
   ctx.textBaseline = 'middle';
   const w = ctx.measureText(text).width;
   ctx.fillStyle = 'rgba(10, 10, 20, 0.78)';
@@ -1280,7 +1279,7 @@ function drawZoom(a, b) {
   ctx.stroke();
   ctx.setLineDash([]);
   ctx.fillStyle = '#fff';
-  ctx.font = '600 13px "Manrope Variable", system-ui, sans-serif';
+  ctx.font = '600 13px "Archivo Variable", system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.shadowBlur = 6;
   // before anything moves, say what the hands are ready to do
@@ -1310,7 +1309,7 @@ function drawLabels() {
   ctx.save();
   ctx.globalAlpha = e;
   // each column is placed so its longest name (in the bold, picked style) stays on screen and clear of the side panel
-  const LABEL = '"Newsreader Variable", Georgia, serif';
+  const LABEL = '"Archivo Variable", system-ui, sans-serif';
   const tag = (p) => p.name;
   ctx.font = `600 14px ${LABEL}`;
   ctx.letterSpacing = '0px';
@@ -1506,6 +1505,7 @@ function frame(now) {
   quake.tick(dt, scene.uniforms.uMotion.value === 0);
   shock.tick(dt, scene.uniforms.uMotion.value === 0, scene.group.rotation);
   scene.update(dt, t);
+  eyepiece?.tick();
   drawOverlay();
   requestAnimationFrame(frame);
 }

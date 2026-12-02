@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T07:33:20.022Z",
+        "reason": "agent decided: detector reads index.html without src/styles.css, which sets h1 46px over 13.5px body; rendered screenshots show a clear scale"
+      }
+    ]
+  }
+}

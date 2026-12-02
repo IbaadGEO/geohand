@@ -65,7 +65,7 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Pull apart
 - Auto-spin
 - Reset view
-- More below ↓
+- More below
 - Camera background
 - Hand skeleton
 - Show all labels
@@ -289,7 +289,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Put all parts back
 - Move this part aside
 - Learn about this part again (last time ${done.score} of ${done.total})
-- Learn about this part: about 2 minutes
+- Learn about this part, about 2 minutes
 - You’ve explored enough to play. The Earth playground is now in the menu.
 - ${tour.i + 1} of ${tour.steps.length}
 - ${VIEWS[i].label} data could not be loaded
@@ -314,7 +314,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Open both hands to pull apart, or make two fists to zoom
 - Both hands open · pull apart to open
 - Two fists · move apart to zoom
-- "Newsreader Variable", Georgia, serif
+- "Archivo Variable", system-ui, sans-serif
 - This is Earth
 - Open your hand and move it to turn the Earth.
 - Drag the Earth to turn it.
@@ -349,6 +349,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Test ${k + 1}
 - ${names[at]}: ${part.title}
 - ${at + 1} of ${names.length}
+- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
 - Show the answer
 - Source: ${it.where}
 - Yes, I knew it

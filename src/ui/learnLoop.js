@@ -47,7 +47,8 @@ export function runLoop(host, { level, part, loop, model, onClose, hands = false
     const head = el(host, 'div', 'learn-head');
     el(head, 'b', '', `${names[at]}: ${part.title}`);
     el(head, 'span', '', `${at + 1} of ${names.length}`);
-    const close = el(head, 'button', 'learn-close', '✕');
+    const close = el(head, 'button', 'learn-close');
+    close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     close.type = 'button';
     close.setAttribute('aria-label', 'Close');
     close.onclick = onClose;

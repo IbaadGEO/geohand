@@ -521,6 +521,12 @@ export class HoloScene {
     this.pullTarget.set(this.W > 600 ? 0.2 : 0, this.W > 600 ? 0 : 0.32);
   }
 
+  /** Where the whole, closed Earth sits on screen: centre and radius in px. 1.6 is the model's display radius (models/earth.js). */
+  earthOnScreen() {
+    const unitsPerPx = (2 * Math.tan((FOV * Math.PI) / 360) * CAM_Z) / this.H;
+    return { x: this.W / 2 + this.shift / unitsPerPx, y: this.H / 2, r: (1.6 * (this.fit || 1) * this.scale) / unitsPerPx };
+  }
+
   // ------------------------------------------------------------------ projection
   _toScreen(local, out) {
     out.set(local[0], local[1], local[2]).applyMatrix4(this.group.matrixWorld).project(this.camera);
