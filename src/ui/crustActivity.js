@@ -5,7 +5,7 @@ const COLUMNS = [
 ];
 
 /** onDone(usedShow) fires when the compare answer is revealed: usedShow is true when "Show the Moho" revealed it. */
-export function showCrustActivity(host, activity, demonstrate = false, onDone) {
+export function showCrustActivity(host, activity, onDone) {
   host.replaceChildren();
   host.hidden = !activity;
   if (!activity) return;
@@ -36,7 +36,6 @@ export function showCrustActivity(host, activity, demonstrate = false, onDone) {
       feedback.textContent = 'Try again. A tectonic plate includes some mantle below the crust. Which boundary sits at the base of the crust?';
     };
     host.append(feedback);
-    if (demonstrate) answer.click();
     return;
   }
 
@@ -85,5 +84,4 @@ export function showCrustActivity(host, activity, demonstrate = false, onDone) {
   const showAnswer = button(host, 'Show the Moho');
   showAnswer.onclick = () => reveal(true);
   host.append(feedback);
-  if (demonstrate) reveal(true);
 }

@@ -22,7 +22,7 @@ export function run(host, task, ctx = {}) {
     if (ctx.signal?.aborted) return abort();
     ctx.signal?.addEventListener('abort', abort, { once: true });
 
-    showCrustActivity(box, 'compare', false, (usedShow) => {
+    showCrustActivity(box, 'compare', (usedShow) => {
       if (ctx.signal?.aborted) return;
       result = { right: !usedShow, missed: usedShow ? [task.id] : [] };
       const next = richEl('button', 'learn-next', 'Next');

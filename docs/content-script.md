@@ -21,7 +21,6 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Back
 - Next
 - Lesson steps
-- Play this lesson for me
 - See it
 - Finish and start exploring
 - Start the lesson again
@@ -272,8 +271,6 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 - WebGL is unavailable. Try an up-to-date version of Chrome, Edge or Firefox with hardware acceleration enabled.
 - Select a layer or boundary
-- Pause the lesson
-- Play this lesson for me
 - Step ${lesson.i + 1} of ${lesson.steps.length}
 - Your turn. Point at the ${nxTitle} and hold to go on.
 - Your turn. Click the ${nxTitle} on the model to go on.

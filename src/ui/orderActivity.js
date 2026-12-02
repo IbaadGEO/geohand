@@ -12,7 +12,7 @@ export function shuffled(items, random = Math.random) {
   return a;
 }
 
-export function showOrderActivity(host, items, { demonstrate = false, onRight = () => {} } = {}) {
+export function showOrderActivity(host, items, { onRight = () => {} } = {}) {
   host.replaceChildren();
   host.hidden = false;
   const list = document.createElement('div');
@@ -40,5 +40,4 @@ export function showOrderActivity(host, items, { demonstrate = false, onRight = 
     list.append(b);
   }
   host.append(list, fb);
-  if (demonstrate) for (const it of items) [...list.children].find((b) => b.textContent === it.title)?.click();
 }

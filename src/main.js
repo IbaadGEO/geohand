@@ -6,7 +6,7 @@ import { GEOMETRY, KM } from './models/earth.js';
 import { HandTracker } from './handTracking.js';
 import { GestureEngine, HAND_CONNECTIONS } from './gestureEngine.js';
 import { Hold, HOLD_S } from './hold.js';
-import { buildTour, readS } from './tour.js';
+import { buildTour } from './tour.js';
 import { showOrderActivity } from './ui/orderActivity.js';
 import { loopFor, LOOPS } from './content/earth/learn.js';
 import { runLoop, loadProgress } from './ui/learnLoop.js';
@@ -188,9 +188,6 @@ let lesson = new Lesson(lessonSteps(level));
 const LESSON_KEY = 'geohand.lesson.'; // + level: { i: step to carry on from, answers: { step: answered right } }
 let lessonAnswers = {};
 let viewTarget = null; // eased camera angle for the current lesson step
-let walkthroughPlaying = false;
-let walkthroughTimer;
-let walkthroughComplete = false;
 
 function loadLesson() {
   try {
@@ -204,13 +201,6 @@ function saveLesson() {
   try { localStorage.setItem(LESSON_KEY + level, JSON.stringify({ i: lesson.i, answers: lessonAnswers })); } catch { /* not remembered */ }
 }
 
-function setWalkthrough(playing) {
-  walkthroughPlaying = playing;
-  clearTimeout(walkthroughTimer);
-  $('lesson-play').textContent = playing ? 'Pause the lesson' : 'Play this lesson for me';
-  $('lesson-play').setAttribute('aria-pressed', String(playing));
-}
-
 function setMode(m, keepIsolation = false) {
   if (m === 'lesson') endPlayground();
   if (m === 'lesson') endMission();
@@ -221,7 +211,6 @@ function setMode(m, keepIsolation = false) {
   if (m !== 'lesson') lessonSub();
   if (m === 'lesson') enterStep();
   else {
-    setWalkthrough(false);
     viewTarget = null;
     if (!keepIsolation) restoreParts();
     $('info').hidden = false;
@@ -230,7 +219,6 @@ function setMode(m, keepIsolation = false) {
 function enterStep() {
   const s = lesson.step;
   if (!s) return;
-  walkthroughComplete = false;
   if (viewNow) views.select(0); // each stop starts on Layers and offers its own view
   scene.explodeTarget = s.explode;
   scene.autoSpin = false;
@@ -238,48 +226,35 @@ function enterStep() {
   viewTarget = s.view;
   const i = scene.parts.findIndex((p) => p.id === s.focus);
   scene.setSel(i);
-  scene.isolate(walkthroughPlaying || s.activity === 'compare' ? i : -1);
-  if (walkthroughPlaying) scene.pullAside();
+  scene.isolate(s.activity === 'compare' ? i : -1);
   scene.setHover(-1);
   showPart(i);
   $('info').hidden = Boolean(s.activity);
   const partTitle = (id) => EARTH[level].parts.find((p) => p.id === id)?.title || id;
   if (s.activity === 'order') {
     showOrderActivity($('lesson-activity'), s.order.map((id) => ({ id, title: partTitle(id) })), {
-      demonstrate: walkthroughPlaying,
       onRight: (id) => scene.setSel(scene.parts.findIndex((p) => p.id === id)),
     });
-  } else showCrustActivity($('lesson-activity'), s.activity, walkthroughPlaying);
+  } else showCrustActivity($('lesson-activity'), s.activity);
   $('lesson-count').textContent = `Step ${lesson.i + 1} of ${lesson.steps.length}`;
   renderRich($('lesson-text'), s.text);
   // your turn: find the next stop on the model to move on
   const nx = lesson.steps[lesson.i + 1];
   const task = $('lesson-task');
-  task.hidden = walkthroughPlaying || !!s.activity || !nx || nx.focus === s.focus;
+  task.hidden = !!s.activity || !nx || nx.focus === s.focus;
   const nxTitle = nx && lowerTitle(partTitle(nx.focus));
   task.textContent = task.hidden ? '' : camOn ? `Your turn. Point at the ${nxTitle} and hold to go on.` : `Your turn. Click the ${nxTitle} on the model to go on.`;
   const sources = s.where || s.refs?.map((id) => shortRef(REFS[id])).join('; ');
   $('lesson-src').textContent = sources && !plainOn() ? `Sources: ${sources}` : '';
   fillSee($('lesson-see'), s.focus);
-  if (walkthroughPlaying || s.activity) $('lesson-see').hidden = true;
-  showLessonCheck(!walkthroughPlaying && !s.activity && lessonCheck(s.focus));
+  if (s.activity) $('lesson-see').hidden = true;
+  showLessonCheck(!s.activity && lessonCheck(s.focus));
   saveLesson();
   renderLessonProgress();
   $('lesson-restart').hidden = lesson.i === 0;
   $('lesson-back').disabled = lesson.i === 0;
   $('lesson-next').disabled = lesson.i === lesson.steps.length - 1;
   $('lesson-finish').hidden = lesson.i !== lesson.steps.length - 1;
-  clearTimeout(walkthroughTimer);
-  // playing: move on after the time it takes to read the step
-  if (walkthroughPlaying) {
-    walkthroughTimer = setTimeout(() => {
-      if (lesson.next()) enterStep();
-      else {
-        walkthroughComplete = true;
-        setWalkthrough(false);
-      }
-    }, (s.activity ? 16 : readS(s.text)) * 1000);
-  }
 }
 const lowerTitle = (t) => (/^.[a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t); // keeps LAB, PREM
 
@@ -374,13 +349,6 @@ $('lesson-restart').onclick = () => {
 };
 $('lesson-back').onclick = () => lessonMove(false);
 $('lesson-next').onclick = () => lessonMove(true);
-$('lesson-play').onclick = () => {
-  const playing = !walkthroughPlaying;
-  setWalkthrough(playing);
-  if (!playing) return;
-  if (walkthroughComplete) lesson.jumpToPart('crust');
-  enterStep();
-};
 $('lesson-finish').onclick = () => {
   setMode('explore');
   lesson.jumpToPart('crust');
@@ -715,7 +683,6 @@ function startTour() {
   hideLevelNews();
   if (intro) endIntro();
   endMission();
-  setWalkthrough(false);
   if (mode === 'lesson') setMode('explore');
   scene.resetView();
   scene.autoSpin = true;
@@ -796,7 +763,6 @@ function resetAll() {
   endMission();
   stopTour();
   closeLearn();
-  setWalkthrough(false);
   if (mode === 'lesson') setMode('explore');
   scene.resetView();
   scene.explodeTarget = 0;
@@ -1014,11 +980,11 @@ const openTarget = { click: () => ((scene.explodeTarget = 1), (openedAt = openSp
 const movedTarget = { name: 'Move to a layer to pick it' }; // no click: shown beside the fingertip, never held
 function control(t, dt, freshFrame) {
   const live = perc.hands.filter((h) => !h.held);
-  // one hand pointing drives the on-screen cursor (ui/pointer.js), even while a walkthrough plays
+  // one hand pointing drives the on-screen cursor (ui/pointer.js)
   const pointing = live.length === 1 && live[0].gesture === 'POINT' ? live[0] : null;
   if (!pointing && pointedPart) { scene.setHover(mouseHover); pointedPart = false; }
   pointer.update(pointing?.tip || null, dt, atModel);
-  if (walkthroughPlaying || mouseDrag) {
+  if (mouseDrag) {
     hold.reset();
     scene.holdVel = Boolean(mouseDrag);
     zoomRef = null;
@@ -1147,7 +1113,6 @@ const onUi = (e) => e.target.closest && e.target.closest(UI);
 addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || !e.isPrimary || onUi(e)) return;
   pauseTour(true); // looking closer with the mouse pauses the tour
-  setWalkthrough(false);
   const part = e.shiftKey || (intro && intro.step !== 'point') ? -1 : scene.pick(e.clientX, e.clientY, 36, scene.sel); // in the intro a drag turns the Earth
   mouseDrag = { id: e.pointerId, part, x: e.clientX, y: e.clientY, moved: false };
 });
@@ -1199,9 +1164,8 @@ addEventListener('keydown', (e) => {
     if (e.target.closest?.('button, summary')) return;
     e.preventDefault();
     scene.explodeTarget = scene.explodeTarget > 0.5 ? 0 : 1;
-  } else if (e.key === 'Escape' && (walkthroughPlaying || scene.isolatedPart >= 0)) {
-    if (walkthroughPlaying) setWalkthrough(false);
-    else if (mode === 'lesson') setMode('explore');
+  } else if (e.key === 'Escape' && scene.isolatedPart >= 0) {
+    if (mode === 'lesson') setMode('explore');
     else restoreParts();
   } else if (tour && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) tourMove(e.key === 'ArrowRight' ? 1 : -1);
   else if (tour && e.key === 'Escape') stopTour();

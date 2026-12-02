@@ -199,7 +199,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 18px; border-radius
 
 /* layer chooser, question bank and lesson */
 .learning-tools { display: grid; gap: 7px; }
-.learning-tools select, .learning-tools button, #lesson-play, #lesson-finish, #lesson-restart, #lesson-recap button, #lesson-activity button, .learn-activity button {
+.learning-tools select, .learning-tools button, #lesson-finish, #lesson-restart, #lesson-recap button, #lesson-activity button, .learn-activity button {
   font: inherit; color: var(--text); background: var(--n1); border: 1px solid var(--line); border-radius: 2px; padding: 8px 10px; text-align: left;
 }
 .learning-tools select { appearance: none; padding-right: 28px; background: var(--n1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238f97a0' stroke-width='1.4'/%3E%3C/svg%3E") right 10px center / 10px no-repeat; }
@@ -220,8 +220,6 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .lesson-head button { margin-left: 5px; padding: 4px 12px; border-radius: 2px; border: 1px solid var(--rule); background: transparent; font-size: 12px; }
 .lesson-head button:hover:not(:disabled) { border-color: var(--text); }
 .lesson-head button:disabled { opacity: 0.35; cursor: default; }
-#lesson-play { margin-bottom: 8px; }
-#lesson-play[aria-pressed="true"] { border-color: var(--blue); background: rgba(74, 134, 232, 0.14); }
 #lesson-activity, #lesson-finish, #lesson-restart { margin-top: 8px; }
 #lesson-restart { display: block; border-style: dashed; color: var(--muted); }
 #lesson-q { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
