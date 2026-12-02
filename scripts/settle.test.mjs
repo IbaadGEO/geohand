@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { layerDensity, buildOrder, settleOutcome } from '../src/settle.js';
+import { layerDensity, buildOrder, settleOutcome, howHeavy } from '../src/settle.js';
 import { EARTH } from '../src/content/earth/index.js';
 
 test('densities come from PREM', () => {
@@ -43,4 +43,12 @@ test('no line has a colon, semicolon or the word mission', () => {
     const { line } = settleOutcome(a, b);
     assert.ok(!/[:;]/.test(line) && !/mission/i.test(line), line);
   }
+});
+
+test('ratios read as nearly or about, never rounded up into about', () => {
+  assert.equal(howHeavy(1.2), 'heavier than');
+  assert.equal(howHeavy(1.69), 'nearly 2 times heavier than');
+  assert.equal(howHeavy(2.66), 'nearly 3 times heavier than');
+  assert.equal(howHeavy(3.91), 'nearly 4 times heavier than');
+  assert.equal(howHeavy(4.49), 'about 4 times heavier than');
 });
