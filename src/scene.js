@@ -123,7 +123,7 @@ void main() {
   float dim = uSel >= 0.0 && sel < 0.5 ? 0.3 * (1.0 - 0.8 * uFlash) : 1.0; // the rest all but vanishes at each pulse
   // in a property view the coloured faces carry the data, so the dots step back
   // property views cut the Earth at the equator: everything above is hidden, so the coloured face lies open
-  float cut = uProp > 0.5 && position.y + aDir.y > 0.012 ? 0.0 : 1.0;
+  float cut = uProp > 0.5 && q.y + aDir.y > 0.012 ? 0.0 : 1.0; // after motion: plates turn dots across the equator
   // in the mantle, rock outside the slabs and plumes steps back so the moving rock reads
   vA = edge * (m > 2.5 && m < 3.5 && zone.x == 0.0 ? 0.55 : 1.0) * (0.9 - 0.9 * uScatter) * (1.0 + 0.2 * boost) * visiblePart * dim * cut * (uProp > 0.5 ? 0.3 : 1.0);
   if (xf.w < 1e-3) { gl_PointSize = 0.0; vA = 0.0; } // a part shrunk away by a task: its dots would pile up at the centre
