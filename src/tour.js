@@ -16,12 +16,12 @@ export function caption(part) {
 export const readS = (text) => Math.min(MAX_S, Math.max(MIN_S, 2.5 + words(text) / READ_WPS));
 
 /** parts: content parts in surface-down order. Returns [{ id (null = whole Earth), title, text, dur }].
- *  No questions: the tour is for watching, and each part's questions are in "Learn about this part". */
+ *  No questions: the tour is for watching, and each part's questions are in "Study this part". */
 export function buildTour(parts, levelLabel) {
   const step = (id, title, text) => ({ id, title, text, dur: readS(text) });
   return [
     step(null, "Inside the Earth", `This ${levelLabel} tour visits ${parts.length} parts, from the surface down to the centre.`),
     ...parts.map((p) => step(p.id, p.title, caption(p))),
-    step(null, "Inside the Earth", 'Back at the full Earth model. Select a layer to explore it, or test yourself with Learn about this part.'),
+    step(null, "Inside the Earth", 'Back at the full Earth model. Select a layer to explore it, or test yourself with Study this part.'),
   ];
 }

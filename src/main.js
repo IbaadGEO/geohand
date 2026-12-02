@@ -215,9 +215,9 @@ function setMode(m, keepIsolation = false) {
   if (m === 'lesson') endMission();
   if (m === 'lesson' && mode !== 'lesson') lessonAnswers = loadLesson().answers || {};
   mode = m;
-  $('mode-explore').classList.toggle('on', m === 'explore');
-  $('mode-lesson').classList.toggle('on', m === 'lesson');
+  $('mode-lesson').hidden = m === 'lesson';
   $('lesson-box').hidden = m !== 'lesson';
+  if (m !== 'lesson') lessonSub();
   if (m === 'lesson') enterStep();
   else {
     setWalkthrough(false);
@@ -352,7 +352,16 @@ function showLessonCheck(it) {
   box.append(richEl('b', 'lesson-q-head', 'Quick check'), richEl('p', 'learn-q', it.q), opts, fb);
 }
 const lessonMove = (forward) => (forward ? lesson.next() : lesson.back()) && enterStep();
-$('mode-explore').onclick = () => setMode('explore');
+/** Step 2's second line: where a lesson left part way carries on, or what the lesson is. */
+function lessonSub() {
+  const i = Number(loadLesson().i) || 0;
+  $('lesson-sub').textContent = i > 0 && i < lesson.steps.length ? `Carry on from step ${i + 1}` : 'Every layer in order, with questions';
+}
+lessonSub();
+$('lesson-leave').onclick = () => {
+  setMode('explore');
+  $('mode-lesson').focus();
+};
 $('mode-lesson').onclick = () => {
   if (mode !== 'lesson') lesson.i = Math.min(Number(loadLesson().i) || 0, lesson.steps.length - 1); // carry on where this level's lesson was left
   setMode('lesson');
@@ -376,6 +385,8 @@ $('lesson-finish').onclick = () => {
   lesson.jumpToPart('crust');
   lessonAnswers = {};
   try { localStorage.removeItem(LESSON_KEY + level); } catch { /* nothing kept */ }
+  lessonSub();
+  $('mode-lesson').focus();
 };
 layerPicker.onchange = () => {
   const picked = layerPicker.value;
@@ -400,6 +411,7 @@ function setLevel(id) {
   saveLevel(id);
   lesson = new Lesson(LESSONS[id]);
   lesson.jumpToPart(pendingSel);
+  lessonSub();
   scene.reload(scene.index, id);
   partTargets = []; // pointing targets are per part index; the new level has other parts
   markLevel();
@@ -622,7 +634,7 @@ function showPart(i) {
   const learn = $('part-learn');
   learn.hidden = mode !== 'explore' || !p || !loopFor(level, p.id) || !$('learn').hidden;
   const done = p && loadProgress()[level]?.[p.id];
-  learn.textContent = done ? `Learn about this part again (last time ${done.score} of ${done.total})` : 'Learn about this part, about 2 minutes';
+  learn.textContent = done ? `Study this part again (last time ${done.score} of ${done.total})` : 'Study this part, about 2 minutes';
 }
 
 $('part-study').onclick = () => {
@@ -930,7 +942,7 @@ $('btn-mouse').onclick = () => {
   $('start').classList.add('gone');
   $('start').inert = true;
   enterMouseMode('');
-  $('mode-explore').focus();
+  $('layer-picker').focus();
   guide.start();
   levelNewsOnEntry();
 };

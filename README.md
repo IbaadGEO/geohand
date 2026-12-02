@@ -82,7 +82,7 @@ The **Earthquake** view (Intermediate and Advanced) calculates P- and S-wave pat
 
 <table>
 <tr>
-<td width="50%"><img src="docs/media/drillin.webp" alt="Learn about this part for the outer core: a check question, where the layer sits, how it works, a task on the model, the evidence and a short test"><br><b>Learn a layer.</b> A check question, where it sits, how it works, a task on the model, the evidence and a short test.</td>
+<td width="50%"><img src="docs/media/drillin.webp" alt="Study this part for the outer core: a check question, where the layer sits, how it works, a task on the model, the evidence and a short test"><br><b>Learn a layer.</b> A check question, where it sits, how it works, a task on the model, the evidence and a short test.</td>
 <td width="50%"><img src="docs/media/lesson.webp" alt="The Normal lesson stepping from the crust down towards the core, the model turning and opening to each stop"><br><b>Guided lesson.</b> One stop at a time from the surface to the centre, with the model moving to each layer.</td>
 </tr>
 </table>

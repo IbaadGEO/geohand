@@ -33,12 +33,9 @@
     <button type="button" id="tour-play"><i class="step-no">1</i>Watch the tour <span>A short guided tour of the Earth</span></button>
 
     <section class="mode">
-      <h4 class="step-head"><i class="step-no">2</i>Lesson <span>Go through the layers one by one</span></h4>
-      <div class="levels" role="group" aria-label="Mode">
-        <button type="button" id="mode-explore" class="on">Explore</button>
-        <button type="button" id="mode-lesson">Lesson</button>
-      </div>
+      <button type="button" id="mode-lesson"><i class="step-no">2</i>Take the lesson <span id="lesson-sub">Every layer in order, with questions</span></button>
       <div id="lesson-box" hidden>
+        <div class="lesson-top"><b>The lesson</b><button type="button" id="lesson-leave">Leave the lesson</button></div>
         <div class="lesson-head"><b id="lesson-count"></b><span><button type="button" id="lesson-back">Back</button><button type="button" id="lesson-next">Next</button></span></div>
         <div id="lesson-dots" role="group" aria-label="Lesson steps"></div>
         <button type="button" id="lesson-play" aria-pressed="false">Play this lesson for me</button>
@@ -65,7 +62,7 @@
       <label for="layer-picker">Choose a layer or boundary</label>
       <select id="layer-picker"></select>
       <button type="button" id="part-pull" hidden>Move this part aside</button>
-      <button type="button" id="part-learn" class="learn-start" hidden>Learn about this part</button>
+      <button type="button" id="part-learn" class="learn-start" hidden>Study this part</button>
       <button type="button" id="part-study" hidden>Start the lesson here</button>
       <div class="question-bank">
         <b class="qb-head">Ask a question</b>
@@ -176,7 +173,7 @@
     <b id="pc-title"></b>
     <p id="pc-hook"></p>
     <div id="pc-ask"></div>
-    <button type="button" id="pc-learn" class="pc-main">Learn about this part<small></small></button>
+    <button type="button" id="pc-learn" class="pc-main">Study this part<small></small></button>
     <button type="button" id="pc-walk">Start the lesson here<small></small></button>
     <button type="button" id="pc-view" hidden>See it<small></small></button>
   </section>

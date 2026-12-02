@@ -14,10 +14,10 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - New here? Do 1, 2 and 3 in order.
 - Watch the tour
 - A short guided tour of the Earth
-- Lesson
-- Go through the layers one by one
-- Mode
-- Explore
+- Take the lesson
+- Every layer in order, with questions
+- The lesson
+- Leave the lesson
 - Back
 - Next
 - Lesson steps
@@ -32,7 +32,7 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Open the playground
 - Choose a layer or boundary
 - Move this part aside
-- Learn about this part
+- Study this part
 - Start the lesson here
 - Ask a question
 - Controls
@@ -280,6 +280,8 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Sources: ${sources}
 - Step ${k + 1}, ${name}
 - You got ${right} of ${answered.length} quick checks right.
+- Carry on from step ${i + 1}
+- Every layer in order, with questions
 - learn about this part
 - Start the lesson
 - Start the lesson here
@@ -288,8 +290,8 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - Ask your own question
 - Put all parts back
 - Move this part aside
-- Learn about this part again (last time ${done.score} of ${done.total})
-- Learn about this part, about 2 minutes
+- Study this part again (last time ${done.score} of ${done.total})
+- Study this part, about 2 minutes
 - You’ve explored enough to play. The Earth playground is now in the menu.
 - ${tour.i + 1} of ${tour.steps.length}
 - ${VIEWS[i].label} data could not be loaded
@@ -341,7 +343,7 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - ${n.label}: ${n.value}
 - Inside the Earth
 - This ${levelLabel} tour visits ${parts.length} parts, from the surface down to the centre.
-- Back at the full Earth model. Select a layer to explore it, or test yourself with Learn about this part.
+- Back at the full Earth model. Select a layer to explore it, or test yourself with Study this part.
 
 ### src/ui/learnLoop.js
 

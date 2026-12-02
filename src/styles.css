@@ -98,7 +98,6 @@ body.feed #eyepiece .outside { fill: rgba(0, 0, 0, 0.18); }
 .levels button { border-radius: 0; padding: 8px 6px; font-size: 12.5px; font-weight: 600; background: var(--n2); border: 0; color: var(--muted); transition: background 0.15s, color 0.15s; }
 .levels button:hover { color: var(--text); background: var(--n3); }
 .levels button.on { background: var(--n10); color: var(--n0); }
-.mode .levels { grid-template-columns: 1fr 1fr; }
 
 /* ------------------------------------------------ left panel */
 #panel {
@@ -119,10 +118,14 @@ body.feed #eyepiece .outside { fill: rgba(0, 0, 0, 0.18); }
 .order-hint { margin: -2px 0 -6px; color: var(--muted); font-size: 12px; }
 /* the 1-2-3 route: the order matters, so the numerals stay, set like stage positions */
 .step-no { float: left; width: 24px; height: 24px; margin: -2px 9px 0 0; display: grid; place-items: center; border: 1px solid var(--rule); font: normal 700 11.5px/1 var(--font); color: var(--text); }
-#tour-play, #mission-play { display: block; width: 100%; padding: 2px 0 0; border: 0; background: none; text-align: left; font: 650 15px/1.2 var(--font); font-stretch: 112%; color: var(--text); }
-#tour-play span, #mission-play span, .step-head span { display: block; margin-left: 33px; margin-top: 3px; font: 400 12px/1.4 var(--font); font-stretch: 100%; letter-spacing: 0; color: var(--muted); }
-#tour-play:hover, #mission-play:hover { color: var(--link); }
-#tour-play:hover .step-no, #mission-play:hover .step-no { border-color: var(--blue); }
+#tour-play, #mission-play, #mode-lesson { display: block; width: 100%; padding: 2px 0 0; border: 0; background: none; text-align: left; font: 650 15px/1.2 var(--font); font-stretch: 112%; color: var(--text); }
+#tour-play span, #mission-play span, #mode-lesson span, .step-head span { display: block; margin-left: 33px; margin-top: 3px; font: 400 12px/1.4 var(--font); font-stretch: 100%; letter-spacing: 0; color: var(--muted); }
+#tour-play:hover, #mission-play:hover, #mode-lesson:hover { color: var(--link); }
+#tour-play:hover .step-no, #mission-play:hover .step-no, #mode-lesson:hover .step-no { border-color: var(--blue); }
+.lesson-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.lesson-top b { font: 650 15px/1.2 var(--font); font-stretch: 112%; }
+#lesson-leave { padding: 5px 12px; border-radius: 2px; border: 1px solid var(--rule); background: transparent; font-size: 12px; }
+#lesson-leave:hover { border-color: var(--text); }
 /* the playground: its own section, shown once someone has explored enough (main.js unlockPlay) */
 #play-section { padding: 12px 14px; border: 1px solid var(--tint); background: var(--accent-wash); }
 #play-section b { display: block; font: 650 15px/1.2 var(--font); font-stretch: 112%; color: var(--text); }
@@ -210,7 +213,7 @@ details.controls > summary::after { content: ''; display: inline-block; width: 5
 details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .qb-hint { color: var(--muted); font-size: 11px; margin: 4px 0 0; }
 #question-bank .where { color: var(--muted); font-size: 10.5px; }
-#lesson-box { margin-top: 12px; padding: 12px; border: 1px solid var(--line); background: var(--n1); font-size: 13px; line-height: 1.5; }
+#lesson-box { margin-top: 0; padding: 12px; border: 1px solid var(--line); background: var(--n1); font-size: 13px; line-height: 1.5; }
 .lesson-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .lesson-head b { color: var(--muted); }
 .lesson-head button { margin-left: 5px; padding: 4px 12px; border-radius: 2px; border: 1px solid var(--rule); background: transparent; font-size: 12px; }
