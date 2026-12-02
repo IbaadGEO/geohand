@@ -62,6 +62,7 @@ body.feed #eyepiece .outside { fill: rgba(0, 0, 0, 0.18); }
 #eyepiece .ticks line.major { stroke: var(--n8); }
 #eyepiece .ticks text, #eyepiece .scale text { fill: var(--n7); font: 600 9.5px var(--font); font-stretch: 125%; letter-spacing: 0.08em; }
 #eyepiece .scale line { stroke: var(--n9); stroke-width: 1.5; }
+#eyepiece .scale .plate { fill: var(--n0); fill-opacity: 0.82; stroke: var(--n3); stroke-width: 1; }
 #eyepiece .ticks { animation: stage-in 1.4s var(--out) both; }
 @keyframes stage-in { from { opacity: 0; rotate: -40deg; } }
 

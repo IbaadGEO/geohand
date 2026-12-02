@@ -25,6 +25,7 @@ export function mountEyepiece(scene) {
   const h = el('line', {}, reticle), v = el('line', {}, reticle);
   const ticks = el('g', { class: 'ticks' }, svg);
   const scale = el('g', { class: 'scale' }, svg);
+  const plate = el('rect', { class: 'plate' }, scale);
   const bar = el('line', {}, scale), endA = el('line', {}, scale), endB = el('line', {}, scale);
   const label = el('text', { 'text-anchor': 'middle' }, scale);
 
@@ -56,10 +57,12 @@ export function mountEyepiece(scene) {
       ticks.style.transform = `rotate(${(scene.rot.y * 180) / Math.PI}deg)`;
       const km = scaleFor(e.r / EARTH_KM), len = (km * e.r) / EARTH_KM;
       if (km !== last.km || Math.abs(len - last.len) > 0.5 || moved) {
-        // inside the field when it has room beside the Earth, otherwise just below its rim
-        const room = r > e.r * 1.5;
-        const x1 = room ? e.x + r * 0.62 - len / 2 : e.x + r * 0.7 - len, y = room ? e.y + r * 0.78 : e.y + r + 30;
-        for (const [n, a] of [[bar, { x1, x2: x1 + len, y1: y, y2: y }], [endA, { x1, x2: x1, y1: y - 4, y2: y + 4 }], [endB, { x1: x1 + len, x2: x1 + len, y1: y - 4, y2: y + 4 }], [label, { x: x1 + len / 2, y: y - 8 }]])
+        // on a dark plate in the lower right of the field, its far corner just inside the rim and the screen,
+        // so the ring and the dots never run through it
+        const w = len + 24, hgt = 34;
+        const cx = Math.min(e.x + (r - 14) * Math.SQRT1_2, scene.W - 16), cy = Math.min(e.y + (r - 14) * Math.SQRT1_2, scene.H - 16);
+        const x1 = cx - 12 - len, y = cy - 11;
+        for (const [n, a] of [[plate, { x: cx - w, y: cy - hgt, width: w, height: hgt }], [bar, { x1, x2: x1 + len, y1: y, y2: y }], [endA, { x1, x2: x1, y1: y - 4, y2: y + 4 }], [endB, { x1: x1 + len, x2: x1 + len, y1: y - 4, y2: y + 4 }], [label, { x: x1 + len / 2, y: y - 8 }]])
           for (const [k, val] of Object.entries(a)) n.setAttribute(k, val);
         label.textContent = `${km.toLocaleString('en-GB')} KM`;
         Object.assign(last, { km, len });
