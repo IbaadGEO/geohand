@@ -16,7 +16,10 @@ export function run(host, task, ctx = {}) {
       ctx.signal?.removeEventListener('abort', abort);
       resolve({ right: att.missed.length === 0, missed: att.missed });
     };
-    const abort = () => resolve({ right: false, missed: [] });
+    const abort = () => {
+      [...opts.children].forEach((x) => (x.disabled = true)); // a late click must do nothing
+      resolve({ right: false, missed: [] });
+    };
     if (ctx.signal?.aborted) return abort();
     ctx.signal?.addEventListener('abort', abort, { once: true });
 
@@ -50,7 +53,8 @@ export function run(host, task, ctx = {}) {
       }
       if (r === 'hint') {
         fb.replaceChildren(richEl('b', 'no', 'Not quite. '), richEl('span', '', task.hint ?? ''));
-        return draw(); // reshuffle for the second try
+        draw(); // reshuffle for the second try
+        return fb.focus(); // the old buttons are gone, so the hint is read and the options follow
       }
       [...opts.children].forEach((x) => x.classList.toggle('right', Number(x.dataset.k) === task.answer));
       fb.replaceChildren(richEl('b', 'no', 'Not quite. '), richEl('span', '', `The answer is ${task.options[task.answer]}.`));
