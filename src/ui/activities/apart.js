@@ -52,9 +52,9 @@ export function put(scene, i, xf, reduced) {
   if (reduced) scene.snapPartXf(i);
 }
 
-/** A ring point as it should look on screen right now: undo the model's turn so the ring faces the viewer. */
+/** A ring point as it should look on screen once the model's turn settles: undo that turn so the ring faces the viewer. */
 export function facing(scene, { x, y, z, s }) {
-  const q = scene.group.quaternion.clone().invert();
+  const q = scene.restQuaternion.invert();
   const v = scene.group.position.clone().set(x, y, z).applyQuaternion(q);
   return { x: v.x, y: v.y, z: v.z, s };
 }

@@ -236,6 +236,7 @@ function startTasks(restart = false) {
   if (guide.active) guide.end();
   views.select(0);
   scene.resetView(); // the ring stages from the starting view: cut faces showing, Earth at its usual size
+  scene.setTaskLook(true);
   scene.autoSpin = false;
   $('b-spin').classList.remove('on');
   viewTarget = null;
@@ -262,6 +263,7 @@ function endTasks() {
   taskRun.cancel();
   taskRun = null;
   mouseDrag = null;
+  scene.setTaskLook(false);
   scene.clearPartXf();
   // a cut-short task leaves its ring's zoom and phone lift behind; the next mode sets its own after this
   scene.scaleTarget = 1;
@@ -1589,6 +1591,7 @@ function frame(now) {
   control(t, dt, freshFrame);
   updateLegend();
   if (viewTarget && !scene.holdVel) {
+    scene.turnTo = null; // the view of a lesson step wins over the turn back from the task look
     // ease toward the lesson step's view; a hand or mouse steering the model takes over
     const k = Math.min(1, dt * 3);
     for (const a of ['x', 'y', 'z']) scene.rot[a] += (viewTarget[a] - scene.rot[a]) * k;
