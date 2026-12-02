@@ -12,7 +12,7 @@ const SETTLE_MS = 1200;
 
 export async function run(host, task, ctx) {
   const { scene, reduced } = ctx;
-  const restore = stage(scene);
+  const restore = stage(scene, ctx.reduced, ctx.signal);
   const canvas = scene.renderer.domElement;
   const index = (id) => scene.parts.findIndex((p) => p.id === id);
   const info = (id) => ctx.parts?.find((p) => p.id === id) ?? scene.parts[index(id)];
@@ -22,7 +22,8 @@ export async function run(host, task, ctx) {
   // a review fills one slot: the layers inside it start built, the rest wait on the ring
   const built = order.filter((id, k) => k < order.indexOf(slots[0]) && !slots.includes(id));
   const loose = order.filter((id) => !built.includes(id));
-  const outline = document.body.appendChild(richEl('button', 'build-slot'));
+  const outline = document.body.appendChild(richEl('div', 'build-slot')); // drawn only: main.js tests the circle, keyboard users place from the panel
+  outline.setAttribute('aria-hidden', 'true');
   let raf = 0;
   try {
     return await new Promise((resolve) => {
@@ -39,10 +40,6 @@ export async function run(host, task, ctx) {
       const unlisten = onAbort(ctx.signal, host, resolve);
       const say = (...nodes) => fb.replaceChildren(...nodes);
 
-      outline.type = 'button';
-      outline.tabIndex = -1; // keyboard users place from the panel
-      outline.setAttribute('aria-label', 'Centre');
-      outline.onclick = () => pick(SLOT);
       raf = requestAnimationFrame(function tick() {
         const c = scene.centerScreen(), r = k < slots.length ? (scene.earthOnScreen().r * outer(slots[k])) / outer('crust') : 0;
         Object.assign(outline.style, { left: `${c.x - r}px`, top: `${c.y - r}px`, width: `${2 * r}px`, height: `${2 * r}px` });

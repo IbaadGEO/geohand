@@ -7,7 +7,7 @@ import { stage, spread, pins, onAbort, titleOf, shortOf } from './apart.js';
 
 export async function run(host, task, ctx) {
   const { scene } = ctx;
-  const restore = stage(scene);
+  const restore = stage(scene, ctx.reduced, ctx.signal);
   const info = (i) => ctx.parts?.find((p) => p.id === scene.parts[i].id) ?? scene.parts[i];
   const index = (id) => scene.parts.findIndex((p) => p.id === id);
   const items = task.items.map(index).filter((i) => i >= 0);
@@ -82,8 +82,7 @@ export async function run(host, task, ctx) {
         const t = tbtn.get(i);
         t.textContent = `${t.textContent} ${titleOf(info(i))}`;
         t.classList.add(how);
-        t.disabled = true;
-        scene.setSel(i);
+        t.disabled = true; // no setSel: it would dim every part still to match
       };
 
       const drop = (i) => {

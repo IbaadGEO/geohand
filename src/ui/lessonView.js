@@ -12,7 +12,7 @@ const MODULES = { guess: choice, why: choice, match, build, memory, crust };
 let last = Promise.resolve(); // a new run waits for the old one's clean-up, so its restore never undoes the new staging
 
 /** tasks: the level's task list. el: { count, dots, host, recap, finish, restart }. load() / save(obj): this level's saved lesson.
- * ctx: what the modules read (scene, parts, level, hands, reduced, show). restart: from the first task, no review.
+ * ctx: what the modules read (scene, parts, level, reduced, show). restart: from the first task, no review.
  * Returns { cancel(), pick(i), picking }: model picks go to pick() while a task takes them. */
 export function runLesson({ tasks, el, load, save, ctx, restart = false, onEnd }) {
   const ac = new AbortController();

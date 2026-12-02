@@ -6,7 +6,7 @@ import { stage, pins, onAbort, titleOf } from './apart.js';
 
 export async function run(host, task, ctx) {
   const { scene } = ctx;
-  const restore = stage(scene);
+  const restore = stage(scene, ctx.reduced, ctx.signal);
   const info = (i) => ctx.parts?.find((p) => p.id === scene.parts[i].id) ?? scene.parts[i];
   const items = task.items.map((id) => scene.parts.findIndex((p) => p.id === id)).filter((i) => i >= 0);
   let marks;

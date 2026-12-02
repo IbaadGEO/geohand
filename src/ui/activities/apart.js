@@ -22,22 +22,27 @@ export const isWide = () => innerWidth > 600; // the panel becomes a bottom shee
 export const titleOf = (p) => p.title ?? p.name;
 export const shortOf = (p) => p.short ?? p.desc;
 
-/** Takes over the scene for a task: Earth closed (so no titles draw), no auto spin, and on phones lifted above the bottom sheet. Returns the undo. */
-export function stage(scene) {
+/** Takes over the scene for a task: Earth closed (so no titles draw), no auto spin, and on phones lifted above the bottom sheet.
+ *  Returns the undo. After an abort the mode that ended the task owns spin, explode, zoom and pull, so the undo only puts the parts back. */
+export function stage(scene, reduced, signal) {
   const keep = { spin: scene.autoSpin, explode: scene.explodeTarget, zoom: scene.scaleTarget, pull: scene.pullTarget.clone() };
   scene.autoSpin = false;
   scene.explodeTarget = 0;
   if (!isWide()) scene.pullTarget.set(0, 0.4);
   scene.setSel(-1);
   scene.setHover(-1);
+  if (reduced) scene.snapView();
   return () => {
     scene.clearPartXf();
+    if (reduced) scene.snapPartXf();
+    if (signal?.aborted) return;
     scene.setSel(-1);
     scene.setHover(-1);
     scene.autoSpin = keep.spin;
     scene.explodeTarget = keep.explode;
     scene.scaleTarget = keep.zoom;
     scene.pullTarget.copy(keep.pull);
+    if (reduced) scene.snapView();
   };
 }
 
@@ -60,6 +65,7 @@ export function spread(scene, idx, reduced) {
   if (!isWide()) { // zoom out until the arc (2.0 + a part's SIZE) fits the phone's width
     const pxPerUnit = scene.earthOnScreen().r / (KM(0) * scene.scale);
     scene.scaleTarget = Math.min(scene.scaleTarget, (innerWidth / 2 - 8) / ((2 + SIZE + 0.05) * pxPerUnit));
+    if (reduced) scene.snapView();
   }
   scene.parts.forEach((_, i) => { if (!idx.includes(i)) put(scene, i, { s: 0 }, reduced); });
   idx.forEach((i, k) => put(scene, i, ring[k], reduced));
