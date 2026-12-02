@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { clamp, damp } from './utils.js';
+import { applyXf, easeXf } from './partXf.js';
 
 const MAXP = 24; // maximum parts in the scene
 export const CAM_Z = 9.5;
@@ -26,6 +27,7 @@ uniform float uSel;
 uniform float uFlash;
 uniform float uIsolate;
 uniform vec2 uPull;
+uniform vec4 uXf[${MAXP}]; // per part: xyz offset (model units), w scale
 uniform float uFlowT; uniform float uConvectT; uniform vec4 uFlow; uniform vec4 uHeatParts; uniform float uHeat; uniform float uThickPart; uniform float uThick; // Earth playground (main.js)
 varying vec3 vColor;
 varying float vA;
@@ -62,6 +64,8 @@ void main() {
     q *= rr / max(r, 1e-4);
   }
   vec3 p = q + aDir * uExplode;
+  vec4 xf = uXf[int(aPart + 0.5)];
+  p = p * xf.w + xf.xyz;
   // only parts with no state of their own shimmer; every other motion means something
   if (m < 0.5) p += 0.006 * vec3(sin(uTime * 1.3 + aSeed * 40.0), cos(uTime * 1.1 + aSeed * 31.0), sin(uTime * 0.9 + aSeed * 23.0));
   p += aRand * uScatter * 4.0;
@@ -94,7 +98,7 @@ void main() {
 // Solid cross-section faces: coloured by layer (uProp 0) or by view n (attribute cn, from faceColors)
 const FACE_VERT = /* glsl */ `
 attribute vec3 c0; attribute vec3 c1; attribute vec3 c2; attribute vec3 c3; attribute vec3 c4;
-uniform float uExplode; uniform float uProp; uniform vec3 uDir; uniform vec2 uPull;
+uniform float uExplode; uniform float uProp; uniform vec3 uDir; uniform vec2 uPull; uniform vec4 uXf[${MAXP}]; uniform float uPart;
 varying vec3 vC;
 varying float vTop;
 varying vec2 vXZ;
@@ -102,7 +106,8 @@ void main() {
   vTop = uDir.y > 0.0 ? 1.0 : 0.0;
   vXZ = position.xz;
   vC = uProp < 0.5 ? c0 : uProp < 1.5 ? c1 : uProp < 2.5 ? c2 : uProp < 3.5 ? c3 : uProp < 4.5 ? c4 : c0 * 0.25; // 5: earthquake view, layers dimmed under the rays
-  vec4 mv = modelViewMatrix * vec4(position + uDir * uExplode, 1.0);
+  vec4 xf = uXf[int(uPart + 0.5)];
+  vec4 mv = modelViewMatrix * vec4((position + uDir * uExplode) * xf.w + xf.xyz, 1.0);
   gl_Position = projectionMatrix * mv;
   gl_Position.xy += uPull * gl_Position.w;
 }`;
@@ -221,6 +226,7 @@ export class HoloScene {
       uFlash: { value: 0 }, // 0..1, pulses when a part is picked
       uIsolate: { value: -1 },
       uPull: { value: new THREE.Vector2() },
+      uXf: { value: Array.from({ length: MAXP }, () => new THREE.Vector4(0, 0, 0, 1)) }, // eased copy of this.xf
       // reduced-motion settings switch the state animation off
       uMotion: { value: matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 1 },
       uFlow: { value: new THREE.Vector4() }, // set by the model (main.js)
@@ -259,6 +265,8 @@ export class HoloScene {
     this.sel = -1;
     this.shift = 0;
     this.pullTarget = new THREE.Vector2();
+    this.xf = Array.from({ length: MAXP }, () => ({ x: 0, y: 0, z: 0, s: 1 })); // eased, per part
+    this.xfTarget = this.xf.map((v) => ({ ...v }));
     this.cache = new Map();
     this.onModel = null;
 
@@ -406,7 +414,7 @@ export class HoloScene {
     const mat = new THREE.ShaderMaterial({
       vertexShader: FACE_VERT,
       fragmentShader: FACE_FRAG,
-      uniforms: { uExplode: u.uExplode, uProp: u.uProp, uPull: u.uPull, uScatter: u.uScatter, uIsolate: u.uIsolate, uSel: u.uSel, uFlash: u.uFlash, uDir: { value: new THREE.Vector3(...inst.dir) }, uPart: { value: pi }, uPropOnly: { value: propOnly ? 1 : 0 }, uTime: u.uTime, uMotion: u.uMotion, uFlow: u.uFlow, uConvectT: u.uConvectT, uHeatParts: u.uHeatParts, uHeat: u.uHeat, uConvect: { value: this.motionOf(p) === 3 ? 1 : 0 } },
+      uniforms: { uExplode: u.uExplode, uProp: u.uProp, uPull: u.uPull, uXf: u.uXf, uScatter: u.uScatter, uIsolate: u.uIsolate, uSel: u.uSel, uFlash: u.uFlash, uDir: { value: new THREE.Vector3(...inst.dir) }, uPart: { value: pi }, uPropOnly: { value: propOnly ? 1 : 0 }, uTime: u.uTime, uMotion: u.uMotion, uFlow: u.uFlow, uConvectT: u.uConvectT, uHeatParts: u.uHeatParts, uHeat: u.uHeat, uConvect: { value: this.motionOf(p) === 3 ? 1 : 0 } },
       transparent: true,
       side: THREE.DoubleSide,
       depthWrite: true,
@@ -448,6 +456,7 @@ export class HoloScene {
   }
 
   setModel(i) {
+    this.clearPartXf();
     const n = this.models.length;
     i = ((i % n) + n) % n;
     if (i === this.index && this.pending < 0) return;
@@ -509,6 +518,17 @@ export class HoloScene {
     this.scaleTarget = 1;
     this.isolate();
     this.setSel(-1);
+    this.clearPartXf();
+  }
+  /** Move and scale part i in model space ({ x, y, z } offset, s scale about the origin); eased in update(). */
+  setPartXf(i, { x = 0, y = 0, z = 0, s = 1 }) {
+    this.xfTarget[i] = { x, y, z, s };
+  }
+  clearPartXf() {
+    this.xfTarget.forEach((_, i) => this.setPartXf(i, {}));
+  }
+  get partXfActive() {
+    return this.xfTarget.some((t) => t.x || t.y || t.z || t.s !== 1);
   }
   /** Screen-space movement remains stable while turning or zooming the isolated part. */
   dragPart(dx, dy) {
@@ -545,7 +565,7 @@ export class HoloScene {
       if (isolated >= 0 && i !== isolated) return;
       const s = p.samples;
       for (let k = 0; k < s.length; k += 6) {
-        const sp = this._toScreen([s[k] + s[k + 3] * e, s[k + 1] + s[k + 4] * e, s[k + 2] + s[k + 5] * e], v);
+        const sp = this._toScreen(applyXf([s[k] + s[k + 3] * e, s[k + 1] + s[k + 4] * e, s[k + 2] + s[k + 5] * e], this.xf[i]), v);
         dists[i] = Math.min(dists[i], Math.hypot(sp.x - px, sp.y - py));
       }
     });
@@ -561,12 +581,12 @@ export class HoloScene {
     const centre = this._toScreen([0, 0, 0], v).x;
     return this.parts.map((p, i) => {
       const { a, d } = p.anchors[0];
-      let s = this._toScreen([a[0] + d[0] * e, a[1] + d[1] * e, a[2] + d[2] * e], v);
+      let s = this._toScreen(applyXf([a[0] + d[0] * e, a[1] + d[1] * e, a[2] + d[2] * e], this.xf[i]), v);
       if (p.ring) {
         // seen edge-on, a fixed point on the ring can land near the middle of the Earth; use the ring's outermost edge instead
         const { o, r } = p.ring;
         for (let k = 0; k < 24; k++) {
-          const t = (k / 24) * Math.PI * 2, q = this._toScreen([o[0] + r * Math.cos(t), o[1], o[2] + r * Math.sin(t)], v);
+          const t = (k / 24) * Math.PI * 2, q = this._toScreen(applyXf([o[0] + r * Math.cos(t), o[1], o[2] + r * Math.sin(t)], this.xf[i]), v);
           if (Math.abs(q.x - centre) > Math.abs(s.x - centre)) s = q;
         }
       }
@@ -614,6 +634,10 @@ export class HoloScene {
     this.uniforms.uPull.value.lerp(this.pullTarget, 1 - Math.exp(-12 * dt));
 
     this.uniforms.uExplode.value = this.explode * this.intensity;
+    this.xf.forEach((c, i) => {
+      const x = (this.xf[i] = easeXf(c, this.xfTarget[i], dt));
+      this.uniforms.uXf.value[i].set(x.x, x.y, x.z, x.s);
+    });
     this.uniforms.uTime.value = t;
     const u = this.uniforms, play = this.play;
     u.uFlowT.value += dt * play.flowRate;
