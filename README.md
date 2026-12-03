@@ -51,9 +51,7 @@ The camera is optional. Every lesson and activity works with a mouse, keyboard o
 
 ## Learning with your hands
 
-<img src="docs/media/hands.webp" width="820" alt="Hand tracking in use: two open hands pull the Earth apart, pointing picks the Moho and the core–mantle boundary, two fists zoom in, and pointing at Put Earth back together closes it, with the hand skeletons drawn over the model">
-
-<sub>Recorded with a webcam in Chrome, with the camera background turned off so only the tracked hand points show.</sub>
+<!-- A new hand-tracking clip, filmed with a webcam, goes here as docs/media/hands.webp -->
 
 ### The hand practice
 
@@ -94,7 +92,9 @@ Once you have finished or skipped the practice, the start screen shows a **Skip 
 
 ## Levels
 
-<img src="docs/media/levels.webp" width="820" alt="Switching from Normal to Intermediate to Advanced: the opened Earth gains layers and boundaries and the view bar gains views">
+<img src="docs/media/levels.webp" width="820" alt="The opened Earth at Normal with the outer core picked, then switched to Intermediate, where the mantle transition zone is picked, then to Advanced, where post-perovskite is picked. Each switch shows a short card of what changed.">
+
+<sub>Normal, then Intermediate, then Advanced. Each level adds layers, boundaries and views, and a short card lists what changed.</sub>
 
 Four levels, each adding detail instead of starting everyone at the most technical material. You can switch at any time, and a short card then lists what changed.
 
@@ -109,7 +109,7 @@ Beginner and Normal keep the screen simple: one view, no citations, and terms su
 
 <table>
 <tr>
-<td width="330"><img src="docs/media/finder.webp" width="320" alt="The level finder asking three questions and suggesting a level"></td>
+<td width="330"><img src="docs/media/finder.webp" width="320" alt="On a phone, the three-question level finder: the liquid layer, the depth of the core and inner-core rotation, each answered with its explanation and source, ending with Suggested: Advanced"></td>
 <td>
 
 **Not sure which level?** Three short questions about the outer core, the depth of the core and inner-core rotation suggest a level: Beginner for no correct answers, then Normal, Intermediate and Advanced for one, two or three. Each answer comes with an explanation and a source. Answers are not stored or sent.
@@ -122,7 +122,7 @@ Beginner and Normal keep the screen simple: one view, no citations, and terms su
 
 ### Take the Earth apart
 
-<img src="docs/media/explore.webp" width="820" alt="The Earth pulled apart and turned, then layers and boundaries picked in turn, each with its description">
+<img src="docs/media/explore.webp" width="820" alt="At Normal, the Earth pulled apart and turned, then the asthenosphere, outer core and inner core picked in turn, each with its card and description">
 
 Pull the Earth apart to see each layer and boundary. Pick one to read its depth, composition, behaviour and evidence, then study it with a short set of questions, or start the lesson from there.
 
@@ -140,9 +140,18 @@ At Intermediate and Advanced, the cut-away can be coloured by **composition**, *
 
 <img src="docs/media/quake.webp" width="700" alt="The Earthquake view: P waves bend through the liquid outer core, S waves stop at its top, and shadow zones appear">
 
+<sub>The Earthquake view. Every path is calculated in the browser from PREM wave speeds.</sub>
+
 ### Lessons and activities
 
-<img src="docs/media/mission.webp" width="820" alt="The Earthquake waves activity: predicting where S waves stop, opening the Earth, finding the core–mantle boundary and explaining the result">
+<img src="docs/media/mission.webp" width="820" alt="The Earthquake waves activity at Intermediate: predicting the outer core, opening the Earth, finding the core–mantle boundary, watching the waves and answering that the outer core is liquid">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/lesson.webp" alt="The Beginner lesson: answering that the mantle is the thickest layer, then the match task with the parts set out on a ring and a card picked"><br><b>Beginner lesson.</b> Short tasks on the model, such as finding the thickest layer and matching each description to its part.</td>
+<td width="50%"><img src="docs/media/drillin.webp" alt="Study this part for the outer core: a first guess, where it sits, the Earthquake view showing how it works, finding it on the model and the evidence"><br><b>Study a part.</b> A first guess, where it sits, how it works, a task on the model, then the evidence.</td>
+</tr>
+</table>
 
 - **Lesson.** At Beginner and Normal, a set of short tasks on the model itself: guess which layer is thickest, match names to layers, rebuild the Earth from the centre out, follow earthquake waves to find the liquid outer core, and recall the layers at the end. At Intermediate and Advanced, a guided walk from the surface to the centre with questions at each stop.
 - **Earthquake waves.** Predict where S waves stop, find the core–mantle boundary and use the wave paths to explain how we know the outer core is liquid.
@@ -151,6 +160,17 @@ At Intermediate and Advanced, the cut-away can be coloured by **composition**, *
 - **Earth playground.** Change the Earth and see what could happen: set an earthquake's size and depth, freeze the outer core, heat the mantle, change the length of the day or thicken the crust. Every outcome is marked hypothetical and tied to a real example or a sourced relationship. It unlocks once you have finished a tour, lesson or activity, or looked at four parts.
 - **Ask a question.** Type a question for a written answer. Related answers already in the app show as you type.
 - **Stuck?** Go back a step, jump to any step, replay the walkthrough or the intro, or report a problem.
+
+<table>
+<tr>
+<td width="330"><img src="docs/media/report.webp" width="320" alt="On a phone, opening Stuck?, choosing Report a problem, typing a description and sending it, with the thank-you message"></td>
+<td>
+
+**Questions and reports.** **Ask a question** in the side panel and **Report a problem** in the Stuck? menu go to a private inbox. Questions that get a cited answer can be added to the app and listed under [Live updates](#live-updates). A report never includes camera images or screenshots.
+
+</td>
+</tr>
+</table>
 
 ## Scientific basis and limitations
 
