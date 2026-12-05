@@ -119,10 +119,10 @@ body.feed #eyepiece .outside { fill: rgba(0, 0, 0, 0.18); }
 .order-hint { margin: -2px 0 -6px; color: var(--muted); font-size: 12px; }
 /* the 1-2-3 route: the order matters, so the numerals stay, set like stage positions */
 .step-no { float: left; width: 24px; height: 24px; margin: -2px 9px 0 0; display: grid; place-items: center; border: 1px solid var(--rule); font: normal 700 11.5px/1 var(--font); color: var(--text); }
-#tour-play, #mission-play, #mode-lesson { display: block; width: 100%; padding: 2px 0 0; border: 0; background: none; text-align: left; font: 650 15px/1.2 var(--font); font-stretch: 112%; color: var(--text); }
-#tour-play span, #mission-play span, #mode-lesson span, .step-head span { display: block; margin-left: 33px; margin-top: 3px; font: 400 12px/1.4 var(--font); font-stretch: 100%; letter-spacing: 0; color: var(--muted); }
-#tour-play:hover, #mission-play:hover, #mode-lesson:hover { color: var(--link); }
-#tour-play:hover .step-no, #mission-play:hover .step-no, #mode-lesson:hover .step-no { border-color: var(--blue); }
+#tour-play, #mode-lesson { display: block; width: 100%; padding: 2px 0 0; border: 0; background: none; text-align: left; font: 650 15px/1.2 var(--font); font-stretch: 112%; color: var(--text); }
+#tour-play span, #mode-lesson span, .step-head span { display: block; margin-left: 33px; margin-top: 3px; font: 400 12px/1.4 var(--font); font-stretch: 100%; letter-spacing: 0; color: var(--muted); }
+#tour-play:hover, #mode-lesson:hover { color: var(--link); }
+#tour-play:hover .step-no, #mode-lesson:hover .step-no { border-color: var(--blue); }
 .lesson-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .lesson-top b { font: 650 15px/1.2 var(--font); font-stretch: 112%; }
 #lesson-leave { padding: 5px 12px; border-radius: 2px; border: 1px solid var(--rule); background: transparent; font-size: 12px; }
@@ -162,6 +162,9 @@ body.playing :is(#panel, #part-card, #viewbar, #stuck, #stuck-menu, #reset-earth
 .pg-card .where { margin: 6px 0 0; }
 .step-head { font-size: 15px; line-height: 1.2; margin: 0 0 10px; color: var(--text); }
 .mode { padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+/* stage micrometer graduations: short ticks hang from each end of the panel's main rules */
+.mode, details.controls, .learn { --tick: linear-gradient(var(--n6), var(--n6)); background: var(--tick) left top / 1px 6px no-repeat, var(--tick) right top / 1px 6px no-repeat; }
+.mode { background: var(--tick) left top / 1px 6px no-repeat, var(--tick) right top / 1px 6px no-repeat, var(--tick) left bottom / 1px 6px no-repeat, var(--tick) right bottom / 1px 6px no-repeat; }
 
 .model h2 { font-size: 19px; line-height: 1.15; }
 .model p { color: var(--muted); font-size: 12.5px; margin-top: 4px; line-height: 1.4; }
@@ -171,6 +174,9 @@ body.playing :is(#panel, #part-card, #viewbar, #stuck, #stuck-menu, #reset-earth
 .stat > div { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .stat b { font-weight: 600; }
 .stat b.ok { color: var(--right); }
+/* a live tracker shows a blinking block cursor, as a terminal waiting for input; steady under reduced motion */
+.stat b.ok::after { content: ""; display: inline-block; width: 6px; height: 10px; margin-left: 5px; background: currentColor; animation: cursor 1.1s steps(1) infinite; }
+@keyframes cursor { 50% { opacity: 0; } }
 .stat b.warn { color: var(--hold); }
 .sliders { display: flex; flex-direction: column; gap: 10px; }
 .slider label { display: flex; justify-content: space-between; margin-bottom: 7px; }
@@ -222,12 +228,6 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .lesson-head button:disabled { opacity: 0.35; cursor: default; }
 #lesson-activity, #lesson-finish, #lesson-restart { margin-top: 8px; }
 #lesson-restart { display: block; border-style: dashed; color: var(--muted); }
-#lesson-q { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
-#lesson-q .learn-q { margin: 0; }
-#lesson-q .learn-feedback { margin: 0; font-size: 12.5px; }
-#lesson-see { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 8px 10px; border-radius: 2px; border: 1px solid var(--tint); background: var(--accent-wash); color: var(--text); font-size: 13px; font-weight: 650; }
-#lesson-see small { display: block; color: var(--soft); font-weight: 400; font-size: 11.5px; }
-#lesson-src { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); }
 
 /* crust comparison activity */
 .crust-comparison { margin-bottom: 7px; }
@@ -239,19 +239,15 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .learn-activity .boundary-choice[aria-pressed="true"], .learn-activity .boundary-choice:disabled { background: var(--n1); border-color: var(--blue); color: var(--text); }
 .activity-choices { display: flex; flex-wrap: wrap; gap: 5px; }
 .activity-feedback:not(:empty) { margin-top: 6px; }
-.order-choices button.right { border-color: var(--right); }
-.order-choices button i { font-style: normal; font-weight: 700; color: var(--right); margin-right: 6px; }
 #lesson-dots { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 6px -5px; }
 .lesson-dot { width: 22px; height: 22px; padding: 7px; border-radius: 0; border: 0; background: var(--n5); background-clip: content-box; cursor: pointer; transition: padding 0.2s var(--out); }
 .lesson-dot:hover { background-color: var(--n8); }
 .lesson-dot.right { background-color: var(--right); }
 .lesson-dot.wrong { background-color: var(--wrong); }
 .lesson-dot[aria-current="step"] { padding: 5px; background-color: var(--n10); }
-#lesson-task { margin: 8px 0 0; font-size: 12.5px; color: var(--hold); }
 #lesson-recap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
 #lesson-recap p { margin: 0; }
 /* Beginner and Normal: the lesson is tasks, each with its own Next (ui/lessonView.js) */
-#lesson-box.tasks :is(.lesson-head span, #lesson-text, #lesson-task, #lesson-q, #lesson-see, #lesson-src) { display: none; }
 #lesson-box.tasks .lesson-dot { pointer-events: none; } /* progress only: tasks are not jumped between */
 #lesson-count:focus { outline: none; }
 
@@ -295,8 +291,8 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .learn-options, .tour-check { display: flex; flex-direction: column; gap: 5px; }
 .learn-option, .tour-check button, #legend .qa .opt { text-align: left; padding: 8px 10px; border-radius: 2px; border: 1px solid var(--line); background: var(--n1); font-size: 12.5px; transition: border-color 0.15s; }
 .learn-option:not(:disabled):hover, .tour-check button:not(:disabled):hover, #legend .qa .opt:not(:disabled):hover { border-color: var(--blue); }
-.learn-option.right, .tour-check button.right, #legend .qa .opt.right, #start .place-opts button.right { border-color: var(--right); background: rgba(79, 176, 122, 0.16); }
-.learn-option.wrong, .tour-check button.wrong, #legend .qa .opt.wrong, #start .place-opts button.wrong { border-color: var(--wrong); background: rgba(226, 86, 60, 0.16); }
+.learn-option.right, .tour-check button.right, #lesson-activity .tour-check button.right, #legend .qa .opt.right, #start .place-opts button.right { border-color: var(--right); background: rgba(79, 176, 122, 0.16); }
+.learn-option.wrong, .tour-check button.wrong, #lesson-activity .tour-check button.wrong, #legend .qa .opt.wrong, #start .place-opts button.wrong { border-color: var(--wrong); background: rgba(226, 86, 60, 0.16); }
 .learn-option:disabled, .tour-check button:disabled { cursor: default; color: inherit; }
 .learn-feedback .ok { color: var(--right); font-weight: 700; }
 .learn-feedback .no { color: var(--wrong); font-weight: 700; }
@@ -436,7 +432,7 @@ details.controls[open] > * + * { margin-top: 14px; }
 #intro.ok #intro-title { color: var(--right); }
 /* the tour plays alone: Stop tour brings everything back */
 body.touring :is(#panel, #toolbar, #stuck, #stuck-menu, #viewbar, #part-card, #reset-earth) { display: none !important; }
-body:has(#lesson-box.tasks:not([hidden])) #viewbar { display: none; } /* tasks set their own view */
+body:has(#lesson-box.tasks:not([hidden])) #views, body:has(#lesson-box.tasks:not([hidden])):not(.task-data) #legend { display: none; } /* tasks set their own view; an evidence task keeps its legend */
 body:has(#tour:not([hidden])) #toast { bottom: 190px; }
 body:has(#intro:not([hidden])) #toast, body:has(#mission:not([hidden])) #toast { bottom: 200px; }
 /* below ~1100px the bottom card reaches the right corner: Stuck? and its menu move above it */
@@ -619,3 +615,5 @@ body.touch .keys-help { display: none; }
 #pc-ask .search-out p { margin: 4px 0 0; color: var(--soft); font-size: 12.5px; }
 #pc-ask .search-out .where { color: var(--muted); font-size: 11px; }
 #pc-ask .ask-host:not(:empty) { margin-bottom: 8px; }
+#lesson-activity .claim-head { display: block; margin: 10px 0 4px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+#lesson-activity .claim-list button[aria-pressed="true"] { border-color: var(--blue); background: var(--accent-wash); }

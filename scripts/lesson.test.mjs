@@ -1,41 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Lesson } from '../src/lesson.js';
 import { LESSONS } from '../src/content/earth/lessons.js';
 import { EARTH } from '../src/content/earth/index.js';
 import { REFS } from '../src/content/references.js';
 import { checkContent } from '../src/content/check.js';
 
-test('next and back stop at the ends', () => {
-  const L = new Lesson([{ focus: 'crust' }, { focus: 'mantle' }, { focus: 'cmb' }]);
-  assert.equal(L.back(), false);
-  assert.equal(L.i, 0);
-  assert.equal(L.next(), true);
-  assert.equal(L.step.focus, 'mantle');
-  L.next();
-  assert.equal(L.next(), false);
-  assert.equal(L.i, 2);
-});
-test('jumpToPart goes to the first matching step, else the start', () => {
-  const L = new Lesson([{ focus: 'crust' }, { focus: 'mantle' }, { focus: 'cmb' }]);
-  L.jumpToPart('mantle');
-  assert.equal(L.i, 1);
-  L.jumpToPart('nope');
-  assert.equal(L.i, 0);
-});
-test('empty lesson has no step', () => assert.equal(new Lesson([]).step, null));
-test('every lesson step focuses on a part at its level', () => assert.deepEqual(checkContent(EARTH, REFS, {}, LESSONS).errors, []));
-test('lesson check catches a missing part', () =>
-  assert.match(checkContent(EARTH, REFS, {}, { alevel: [{ focus: 'd410', refs: [] }] }).errors[0], /focus "d410"/));
-test('every put-in-order list runs from the surface down, with no ties', async () => {
-  const { GEOMETRY } = await import('../src/models/earth.js');
-  for (const [level, steps] of Object.entries(LESSONS)) for (const s of [steps].flat().filter((x) => x.order)) {
-    const tops = s.order.map((id) => GEOMETRY[id][0]);
-    assert.ok(tops.every((t, k) => k === 0 || t > tops[k - 1]), `${level}: ${s.order.join(', ')}`);
-  }
-});
-test('lesson check catches an order part that is not at the level', () =>
-  assert.match(checkContent(EARTH, REFS, {}, { starter: [{ focus: 'crust', refs: [], order: ['d410'] }] }).errors[0], /order "d410"/));
+test('every lesson task uses parts and references at its level', () => assert.deepEqual(checkContent(EARTH, REFS, {}, LESSONS).errors, []));
 
 // Beginner and Normal lessons are tasks.
 const TASKED = ['starter', 'alevel'];
@@ -44,7 +14,8 @@ const allTasks = () => TASKED.flatMap(tasksOf);
 test('Beginner and Normal lessons are task lists with the planned shape', () => {
   assert.deepEqual(tasksOf('starter').map((t) => t.type), ['guess', 'match', 'build', 'quake', 'why', 'memory']);
   assert.deepEqual(tasksOf('alevel').map((t) => t.type), ['guess', 'match', 'build', 'quake', 'why', 'crust', 'memory']);
-  assert.ok(Array.isArray(LESSONS.undergrad) && Array.isArray(LESSONS.postgrad));
+  assert.deepEqual(LESSONS.undergrad.tasks.map((t) => t.type), ['guess', 'evidence', 'build', 'quake', 'why', 'memory']);
+  assert.deepEqual(LESSONS.postgrad.tasks.map((t) => t.type), ['claim', 'evidence', 'quake', 'why', 'memory']);
 });
 test('every task id is unique, prefixed by its level, and has an explanation', () => {
   const ids = allTasks().map((t) => t.id);
@@ -80,6 +51,8 @@ test('each build lists the layers centre out, as the settle order does', async (
   const { buildOrder } = await import('../src/settle.js');
   for (const level of TASKED) for (const t of tasksOf(level).filter((x) => x.type === 'build'))
     assert.deepEqual(t.items, buildOrder(level, EARTH[level].parts));
+  const u = LESSONS.undergrad.tasks.find((t) => t.type === 'build'); // Intermediate leaves out the side-by-side oceanic crust
+  assert.deepEqual(u.items, buildOrder('undergrad', EARTH.undergrad.parts).filter((id) => u.layers.includes(id)));
 });
 test('a match card never names its own part', () => {
   for (const level of TASKED) for (const t of tasksOf(level).filter((x) => x.type === 'match')) {
@@ -99,4 +72,22 @@ test('lesson check catches bad tasks', () => {
   const errors = checkContent(EARTH, REFS, {}, bad).errors.join('\n');
   for (const re of [/item "d410"/, /duplicate task id "b-x"/, /answer 2 is out of range/, /option "a: b"/, /citation/, /card for "crust" names it/])
     assert.match(errors, re);
+});
+
+test('Intermediate and Advanced: every task cites, memory names boundaries, evidence answers are boundaries', () => {
+  for (const level of ['undergrad', 'postgrad']) for (const t of LESSONS[level].tasks) {
+    assert.ok(t.where && t.refs.length, t.id);
+    const kinds = (ids) => new Set(ids.map((id) => EARTH[level].parts.find((p) => p.id === id).kind));
+    if (t.type === 'memory') assert.deepEqual([...kinds(t.items)], ['boundary'], t.id);
+    if (t.type === 'evidence') assert.deepEqual([...kinds(t.items.map((k) => t.asks[k].answer))], ['boundary'], t.id);
+  }
+});
+test('lesson check catches bad upper-level tasks', () => {
+  const bad = { undergrad: { tasks: [
+    { id: 'u-x', type: 'why', q: 'q', options: ['a'], answer: 0, explain: 'x' },
+    { id: 'u-e', type: 'evidence', items: ['k'], choices: ['cmb'], asks: { k: { q: 'q', answer: 'icb' } }, explain: 'x', where: 'w', refs: ['nope'] },
+    { id: 'u-c', type: 'claim', items: ['p'], pairs: { p: { focus: 'llsvp' } }, explain: 'x', where: 'w', refs: ['prem1981'] },
+  ] } };
+  const errors = checkContent(EARTH, REFS, {}, bad).errors.join('\n');
+  for (const re of [/u-x: no citation/, /answer "icb" is not a choice/, /unknown reference "nope"/, /pair "p" has no part/]) assert.match(errors, re);
 });

@@ -11,9 +11,11 @@ export const outer = (id) => KM(GEOMETRY[id]?.[0] ?? 0);
  *  radii[k] is part k's outer radius; its scale makes it show at SIZE, so the inner core grows and the crust shrinks. */
 export function ringLayout(n, wide, radii = Array(n).fill(KM(0))) {
   const r = wide ? 2.2 : 2.0;
-  const at = (a, k) => ({ x: r * Math.cos(a), y: r * Math.sin(a), z: 0, s: SIZE / radii[k] });
-  if (wide) return Array.from({ length: n }, (_, k) => at(Math.PI / 2 - (2 * Math.PI * k) / n, k)); // first part at the top, then clockwise
   const a0 = Math.asin(0.4 / r) + 1e-3; // keeps every point at y >= 0.4, above the bottom sheet
+  // more than six on the phone arc: shrink them so neighbours (a chord apart) still do not touch
+  const size = wide || n < 2 ? SIZE : Math.min(SIZE, 0.47 * 2 * r * Math.sin((Math.PI - 2 * a0) / (n - 1) / 2));
+  const at = (a, k) => ({ x: r * Math.cos(a), y: r * Math.sin(a), z: 0, s: size / radii[k] });
+  if (wide) return Array.from({ length: n }, (_, k) => at(Math.PI / 2 - (2 * Math.PI * k) / n, k)); // first part at the top, then clockwise
   if (n === 1) return [at(Math.PI / 2, 0)];
   return Array.from({ length: n }, (_, k) => at(Math.PI - a0 - ((Math.PI - 2 * a0) * k) / (n - 1), k)); // left to right
 }
@@ -72,7 +74,8 @@ export function spread(scene, idx, reduced) {
   return new Map(idx.map((i, k) => [i, ring[k]]));
 }
 
-/** Numbered pins that follow parts `idx` on screen. pin(i) is the element for part i; armed(true) brightens them while a card is picked. */
+/** Numbered pins that follow parts `idx` on screen. pin(i) is the element for part i; armed(true) brightens them while a card is picked.
+ *  Boundaries sit at their own angle round their ring, since several lie only a few pixels apart. */
 export function pins(scene, idx) {
   const box = document.body.appendChild(document.createElement('div'));
   box.className = 'learn-pins';
@@ -85,7 +88,7 @@ export function pins(scene, idx) {
   let raf = requestAnimationFrame(function tick() {
     const at = new Map(scene.labelPoints().map((p) => [p.i, p]));
     for (const [i, el] of els) {
-      const p = at.get(i);
+      const p = scene.ringPoint?.(i, -Math.PI / 2 + (2 * Math.PI * idx.indexOf(i)) / idx.length) ?? at.get(i);
       if (p) el.style.transform = `translate(${p.x}px, ${p.y}px)`;
     }
     raf = requestAnimationFrame(tick);

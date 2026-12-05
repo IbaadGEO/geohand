@@ -1,4 +1,4 @@
-// The lesson at Beginner and Normal: last visit's misses first (at most two), the tasks from where it was left,
+// The lesson at every level: last visit's misses first (at most two), the tasks from where it was left,
 // one more try at this visit's misses, then the recap. Each task is an activity module that renders its own explain and Next.
 import { LessonRun, parseSaved, reviewItems, retryItems, itemTask } from '../lessonRun.js';
 import { richEl } from './richText.js';
@@ -8,8 +8,10 @@ import * as build from './activities/build.js';
 import * as memory from './activities/memory.js';
 import * as crust from './activities/crust.js';
 import * as quake from './activities/quake.js';
+import * as evidence from './activities/evidence.js';
+import * as claim from './activities/claim.js';
 
-const MODULES = { guess: choice, why: choice, match, build, memory, crust, quake };
+const MODULES = { guess: choice, why: choice, match, build, memory, crust, quake, evidence, claim };
 let last = Promise.resolve(); // a new run waits for the old one's clean-up, so its restore never undoes the new staging
 
 /** tasks: the level's task list. el: { count, dots, host, recap, finish, restart }. load() / save(obj): this level's saved lesson.
@@ -40,7 +42,8 @@ export function runLesson({ tasks, el, load, save, ctx, restart = false, onEnd }
       el.count.focus(); // the old Next is gone; a module may move focus on from here
       c.scene.setSel(-1);
       c.scene.explodeTarget = 0; // a guess's answer may have opened the Earth
-      const r = await MODULES[task.type].run(el.host, task, c);
+      const cited = task.where ? { ...task, explain: `${task.explain} Source: ${task.where}.` } : task; // Intermediate and Advanced cite under the explanation
+      const r = await MODULES[task.type].run(el.host, cited, c);
       if (ac.signal.aborted) return null;
       run.record(task.id, { ...r, answered });
       return r;

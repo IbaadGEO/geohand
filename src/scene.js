@@ -711,6 +711,14 @@ export class HoloScene {
       return { i, x: s.x, y: s.y, name: p.name, color: p.color };
     }).filter((p) => isolated < 0 || p.i === isolated);
   }
+  /** Screen point at angle t on boundary i's ring, or null for a layer. Boundaries a few km apart need pins at different angles. */
+  ringPoint(i, t) {
+    const ring = this.parts[i]?.ring;
+    if (!ring) return null;
+    this.group.updateMatrixWorld(true);
+    const { o, r } = ring;
+    return this._toScreen(applyXf([o[0] + r * Math.cos(t), o[1], o[2] + r * Math.sin(t)], this.xf[i]), new THREE.Vector3());
+  }
   centerScreen() {
     const v = new THREE.Vector3();
     this.group.updateMatrixWorld(true);

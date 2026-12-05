@@ -6,7 +6,7 @@
 
 Developed by **[Ibaad Sidik](https://github.com/IbaadGEO)**. Hand tracking is based on **[HoloHand](https://github.com/tubakhxn/HoloHand-Gesture-Agent-3D)** by Tuba Khan.
 
-[![Live demo](https://img.shields.io/badge/live_demo-geohand--theta.vercel.app-1971c2?style=flat-square)](https://geohand-theta.vercel.app) [![Privacy: camera stays on your device](https://img.shields.io/badge/privacy-camera_stays_on_device-2f9e44?style=flat-square)](#camera-privacy-and-security) ![Tests: 297 passing](https://img.shields.io/badge/tests-297_passing-2f9e44?style=flat-square) [![Sources: 34, Harvard](https://img.shields.io/badge/sources-34,_Harvard-2f9e44?style=flat-square)](#references) ![Three.js 0.170](https://img.shields.io/badge/Three.js-0.170-049ef4?style=flat-square) ![MediaPipe 0.10.14](https://img.shields.io/badge/MediaPipe-0.10.14-0097a7?style=flat-square) ![Vite 8](https://img.shields.io/badge/Vite-8-646cff?style=flat-square) [![Licence: all rights reserved](https://img.shields.io/badge/licence-all_rights_reserved-868e96?style=flat-square)](LICENSE)
+[![Live demo](https://img.shields.io/badge/live_demo-geohand--theta.vercel.app-1971c2?style=flat-square)](https://geohand-theta.vercel.app) [![Privacy: camera stays on your device](https://img.shields.io/badge/privacy-camera_stays_on_device-2f9e44?style=flat-square)](#camera-privacy-and-security) ![Tests: 299 passing](https://img.shields.io/badge/tests-299_passing-2f9e44?style=flat-square) [![Sources: 34, Harvard](https://img.shields.io/badge/sources-34,_Harvard-2f9e44?style=flat-square)](#references) ![Three.js 0.170](https://img.shields.io/badge/Three.js-0.170-049ef4?style=flat-square) ![MediaPipe 0.10.14](https://img.shields.io/badge/MediaPipe-0.10.14-0097a7?style=flat-square) ![Vite 8](https://img.shields.io/badge/Vite-8-646cff?style=flat-square) [![Licence: all rights reserved](https://img.shields.io/badge/licence-all_rights_reserved-868e96?style=flat-square)](LICENSE)
 
 <a href="https://geohand-theta.vercel.app"><img src="docs/media/hero.webp" width="820" alt="The Earth opened into separate layers, with the core–mantle boundary selected and the Earthquake view showing P- and S-wave paths"></a>
 
@@ -88,7 +88,7 @@ Once you have finished or skipped the practice, the start screen shows a **Skip 
 | Close it and reset | Press R, or double-click | The reset button, top right | Point at **Put Earth back together** |
 | Pick a layer or press a button | Click | Tap | Point and hold until the ring fills |
 | Zoom | Scroll | Not yet on touch | Move two fists apart or together |
-| Next layer, or next lesson step | Arrow keys | **Next** in the lesson | Hold a peace sign still |
+| Next layer | Arrow keys | **Next** in a lesson task | Hold a peace sign still |
 
 ## Levels
 
@@ -102,8 +102,8 @@ Four levels, each adding detail instead of starting everyone at the most technic
 |---|---|---:|---:|---|
 | **Beginner** | Someone new to the topic | 5 | 9 | Hands-on tasks: guess, match, build the Earth, earthquake waves, explain, remember |
 | **Normal** | The main layers in plain language | 8 | 53 | The same tasks with more layers, plus finding where crust meets mantle |
-| **Intermediate** | More structures, measurements and sources | 16 | 98 | 8 stops from the surface down, plus the Earthquake waves activity |
-| **Advanced** | Detailed seismic models and open questions | 21 | 125 | 11 stops from the surface down, plus the Earthquake waves activity |
+| **Intermediate** | More structures, measurements and sources | 16 | 98 | Hands-on tasks: ocean crust, find boundaries in the density and S-wave data, build 8 layers, earthquake waves, explain, name the boundaries |
+| **Advanced** | Detailed seismic models and open questions | 21 | 125 | Hands-on tasks: match observations to claims, find boundaries in the data, earthquake waves, explain, name 7 boundaries |
 
 Beginner and Normal keep the screen simple: one view, no citations, and terms such as PREM, pyrolite and S waves explained in everyday words. Intermediate and Advanced show the sources behind each claim.
 
@@ -153,8 +153,8 @@ At Intermediate and Advanced, the cut-away can be coloured by **composition**, *
 </tr>
 </table>
 
-- **Lesson.** At Beginner and Normal, a set of short tasks on the model itself: guess which layer is thickest, match names to layers, rebuild the Earth from the centre out, follow earthquake waves to find the liquid outer core, and recall the layers at the end. At Intermediate and Advanced, a guided walk from the surface to the centre with questions at each stop.
-- **Earthquake waves.** Predict where S waves stop, find the core–mantle boundary and use the wave paths to explain how we know the outer core is liquid.
+- **Lesson.** At Beginner and Normal, a set of short tasks on the model itself: guess which layer is thickest, match names to layers, rebuild the Earth from the centre out, follow earthquake waves to find the liquid outer core, and recall the layers at the end. At Intermediate and Advanced the tasks use evidence: pick boundaries where density or S-wave speed jumps, pair published observations with the claims they support, and name the boundaries from memory, with a source under every answer.
+- **Earthquake waves.** Part of every lesson, and also in the Stuck? menu. Predict where S waves stop, find the core–mantle boundary and use the wave paths to explain how we know the outer core is liquid.
 - **Study a part.** A check question, where the part sits, how it works, a task on the model, the evidence and a short test.
 - **Tour.** A hands-free guided tour of every layer. It plays on its own screen with nothing else to do.
 - **Earth playground.** Change the Earth and see what could happen: set an earthquake's size and depth, freeze the outer core, heat the mantle, change the length of the day or thicken the crust. Every outcome is marked hypothetical and tied to a real example or a sourced relationship. It unlocks once you have finished a tour, lesson or activity, or looked at four parts.
@@ -201,7 +201,7 @@ The app is plain JavaScript built with Vite, with no front-end framework.
 
 | Area | What was checked |
 |---|---|
-| **297 automated checks** | 278 unit tests across 38 files (content, seismic ray paths, gestures, pointing, lessons and tasks, the hand practice, search, the question endpoint) and 19 gesture self-tests on recorded hand data |
+| **299 automated checks** | 280 unit tests across 39 files (content, seismic ray paths, gestures, pointing, lessons and tasks, the hand practice, search, the question endpoint) and 19 gesture self-tests on recorded hand data |
 | **Sources** | Content checks reject missing or unknown references and draft text. For release they also reject sources not yet checked against the original paper. Values and pages are recorded in [`docs/values-to-check.md`](docs/values-to-check.md) |
 | **Webcam sessions** | Recorded runs used to tune gesture accuracy, hand identity, pointing and accidental actions |
 | **Reviews** | Independent checks of figures and wording against the source papers, and first-time-user reviews with mouse, touch and camera |

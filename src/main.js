@@ -7,8 +7,7 @@ import { HandTracker } from './handTracking.js';
 import { GestureEngine, HAND_CONNECTIONS } from './gestureEngine.js';
 import { Hold, HOLD_S } from './hold.js';
 import { buildTour } from './tour.js';
-import { showOrderActivity } from './ui/orderActivity.js';
-import { loopFor, LOOPS } from './content/earth/learn.js';
+import { loopFor } from './content/earth/learn.js';
 import { runLoop, loadProgress } from './ui/learnLoop.js';
 import { motionOf } from './content/earth/states.js';
 import { faceColors, mountViewSwitch, VIEWS } from './ui/propertyView.js';
@@ -29,7 +28,7 @@ import { LEVELS } from './content/levels.js';
 import { loadLevel, saveLevel, mapPart, levelChanges, PLAIN } from './levels.js';
 import { EARTH } from './content/earth/index.js';
 import { REFS } from './content/references.js';
-import { mountPanel, mountSearch, shortRef } from './ui/panel.js';
+import { mountPanel, mountSearch } from './ui/panel.js';
 import { searchBank } from './ui/search.js';
 import { openAsk, browserName, getAnswer } from './ui/ask.js';
 import { mountPlacement } from './ui/placement.js';
@@ -38,13 +37,11 @@ import { MISSION, MISSION_STEPS, predictionNote } from './content/earth/mission.
 import { createIntro, labelsOpen } from './ui/intro.js';
 import { createPractice, seenText, PRACTICE } from './ui/handPractice.js';
 import { mountGuide, CARD_TIP } from './ui/guide.js';
-import { Lesson } from './lesson.js';
 import { parseSaved } from './lessonRun.js';
 import { runLesson } from './ui/lessonView.js';
 import { SLOT } from './ui/activities/build.js';
 import { facing } from './ui/activities/apart.js';
 import { LESSONS } from './content/earth/lessons.js';
-import { showCrustActivity } from './ui/crustActivity.js';
 import { mountPointer, UI } from './ui/pointer.js';
 import { mountStuck } from './ui/stuck.js';
 
@@ -157,7 +154,6 @@ scene.onModel = (i, def, g) => {
   pendingSel = null;
   scene.setSel(keep);
   showPart(keep);
-  if (mode === 'lesson' && !taskRun) enterStep();
   toast(def.name);
 };
 // initial UI for model 0 (constructor loaded it before the callback existed)
@@ -180,8 +176,6 @@ const markLevel = () => {
   setPlain(PLAIN.includes(level));
   levelButtons.forEach((b) => b.classList.toggle('on', b.dataset.level === level));
   $('level-who').textContent = `${LEVELS.find((l) => l.id === level).who} ${EARTH[level].parts.length} parts.`;
-  $('mission-play').hidden = taskLevel(); // Beginner and Normal run Earthquake waves inside the lesson
-  document.querySelector('.order-hint').textContent = `New here? Do ${taskLevel() ? '1 and 2' : '1, 2 and 3'} in order.`;
 };
 markLevel();
 $('btn-place').onclick = () => {
@@ -191,41 +185,20 @@ $('btn-place').onclick = () => {
 };
 
 // ------------------------------------------------------------------ lessons
-const lessonSteps = (id) => (Array.isArray(LESSONS[id]) ? LESSONS[id] : []); // Beginner and Normal are task lists, run by ui/lessonView.js
-function taskLevel(id = level) { // hoisted: showPart runs for the first model before this section
-  return Boolean(LESSONS[id]?.tasks);
-}
-let lesson = new Lesson(lessonSteps(level));
 let taskRun = null; // the running task lesson ({ cancel, pick, picking }), or null
-// + level: steps { i: step to carry on from, answers: { step: answered right } }, tasks { v: 2, i, missed }
+// + level: { v: 2, i: task to carry on from, missed }
 const LESSON_KEY = 'geohand.lesson.';
 const rawLesson = (id = level) => { try { return localStorage.getItem(LESSON_KEY + id); } catch { return null; } };
-let lessonAnswers = {};
-let viewTarget = null; // eased camera angle for the current lesson step
-
-function loadLesson() {
-  try {
-    const v = JSON.parse(localStorage.getItem(LESSON_KEY + level));
-    return typeof v === 'number' ? { i: v } : v || {};
-  } catch {
-    return {};
-  }
-}
-function saveLesson() {
-  try { localStorage.setItem(LESSON_KEY + level, JSON.stringify({ i: lesson.i, answers: lessonAnswers })); } catch { /* not remembered */ }
-}
-
+let viewTarget = null; // eased camera angle the model glides to (a data view, the earthquake view)
 function setMode(m, keepIsolation = false) {
   if (m === 'lesson') endPlayground();
   if (m === 'lesson') endMission();
   if (m === 'lesson' && (intro || practice)) endIntro(); // its card would sit over the lesson and ask for moves the tasks lock
-  if (m === 'lesson' && mode !== 'lesson') lessonAnswers = loadLesson().answers || {};
   mode = m;
   $('mode-lesson').hidden = m === 'lesson';
   $('lesson-box').hidden = m !== 'lesson';
-  $('lesson-box').classList.toggle('tasks', taskLevel());
   if (m !== 'lesson') lessonSub();
-  if (m === 'lesson') taskLevel() ? taskRun || startTasks() : enterStep();
+  if (m === 'lesson') taskRun || startTasks();
   else {
     endTasks();
     viewTarget = null;
@@ -233,7 +206,7 @@ function setMode(m, keepIsolation = false) {
     $('info').hidden = false;
   }
 }
-/** Beginner and Normal: the lesson is tasks. restart: from the first task, without last visit's review. */
+/** The lesson's tasks. restart: from the first task, without last visit's review. */
 function startTasks(restart = false) {
   endTasks();
   const id = level, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -261,6 +234,13 @@ function startTasks(restart = false) {
         if (!on || reduced) viewTarget = null; // off: the task look's turn takes over again
       },
       show: ({ focus, explode }) => { scene.setSel(partIndex(focus)); if (explode != null) scene.explodeTarget = explode; },
+      dataView: (id) => { // an evidence task colours the cut by a property; null puts the task look back
+        scene.setTaskLook(!id);
+        document.body.classList.toggle('task-data', Boolean(id));
+        missionSelect(id ? VIEWS.findIndex((v) => v.id === id) : 0);
+        if (id && reduced && viewTarget) Object.assign(scene.rot, viewTarget); // no glide into the data view
+        if (!id || reduced) viewTarget = null;
+      },
     },
     restart,
     onEnd: () => { scene.setTaskLook(false); unlockPlay(); },
@@ -272,7 +252,8 @@ function endTasks() {
   taskRun.cancel();
   taskRun = null;
   mouseDrag = null;
-  if (VIEWS[viewNow].id === 'quake') missionSelect(0); // left during the quake task's wave view
+  if (viewNow) missionSelect(0); // left during the quake task's wave view or an evidence task's data view
+  document.body.classList.remove('task-data');
   viewTarget = null;
   scene.setTaskLook(false);
   scene.clearPartXf();
@@ -284,152 +265,21 @@ function endTasks() {
   scene.pullTarget.set(0, 0);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scene.snapPartXf(); scene.snapView(); }
 }
-function enterStep() {
-  const s = lesson.step;
-  if (!s) return;
-  if (viewNow) views.select(0); // each stop starts on Layers and offers its own view
-  scene.explodeTarget = s.explode;
-  scene.autoSpin = false;
-  $('b-spin').classList.remove('on');
-  viewTarget = s.view;
-  const i = scene.parts.findIndex((p) => p.id === s.focus);
-  scene.setSel(i);
-  scene.isolate(s.activity === 'compare' ? i : -1);
-  scene.setHover(-1);
-  showPart(i);
-  $('info').hidden = Boolean(s.activity);
-  const partTitle = (id) => EARTH[level].parts.find((p) => p.id === id)?.title || id;
-  if (s.activity === 'order') {
-    showOrderActivity($('lesson-activity'), s.order.map((id) => ({ id, title: partTitle(id) })), {
-      onRight: (id) => scene.setSel(scene.parts.findIndex((p) => p.id === id)),
-    });
-  } else showCrustActivity($('lesson-activity'), s.activity);
-  $('lesson-count').textContent = `Step ${lesson.i + 1} of ${lesson.steps.length}`;
-  renderRich($('lesson-text'), s.text);
-  // your turn: find the next stop on the model to move on
-  const nx = lesson.steps[lesson.i + 1];
-  const task = $('lesson-task');
-  task.hidden = !!s.activity || !nx || nx.focus === s.focus;
-  const nxTitle = nx && lowerTitle(partTitle(nx.focus));
-  task.textContent = task.hidden ? '' : camOn ? `Your turn. Point at the ${nxTitle} and hold to go on.` : byTouch(`Your turn. Click the ${nxTitle} on the model to go on.`);
-  const sources = s.where || s.refs?.map((id) => shortRef(REFS[id])).join('; ');
-  $('lesson-src').textContent = sources && !plainOn() ? `Sources: ${sources}` : '';
-  fillSee($('lesson-see'), s.focus);
-  if (s.activity) $('lesson-see').hidden = true;
-  showLessonCheck(!s.activity && lessonCheck(s.focus));
-  saveLesson();
-  renderLessonProgress();
-  $('lesson-restart').hidden = lesson.i === 0;
-  $('lesson-back').disabled = lesson.i === 0;
-  $('lesson-next').disabled = lesson.i === lesson.steps.length - 1;
-  $('lesson-finish').hidden = lesson.i !== lesson.steps.length - 1;
-}
-const lowerTitle = (t) => (/^.[a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t); // keeps LAB, PREM
-
-/** The step dots (coloured by quick check answers) and, on the last step, the recap. */
-function renderLessonProgress() {
-  if (lesson.i === lesson.steps.length - 1) unlockPlay(); // reached the lesson's recap
-  const dots = $('lesson-dots');
-  dots.replaceChildren(...lesson.steps.map((st, k) => {
-    const d = document.createElement('button');
-    d.type = 'button';
-    d.className = `lesson-dot${k in lessonAnswers ? (lessonAnswers[k] ? ' right' : ' wrong') : ''}`;
-    const name = EARTH[level].parts.find((p) => p.id === st.focus)?.title || st.focus;
-    d.title = `Step ${k + 1}, ${name}`;
-    d.setAttribute('aria-label', d.title);
-    if (k === lesson.i) d.setAttribute('aria-current', 'step');
-    d.onclick = () => {
-      lesson.i = k;
-      enterStep();
-    };
-    return d;
-  }));
-  const recap = $('lesson-recap');
-  const last = lesson.i === lesson.steps.length - 1;
-  const answered = Object.keys(lessonAnswers);
-  recap.hidden = !last || !answered.length;
-  if (recap.hidden) return;
-  const right = answered.filter((k) => lessonAnswers[k]).length;
-  recap.replaceChildren(richEl('b', 'lesson-q-head', 'How you did'), richEl('p', 'learn-q', `You got ${right} of ${answered.length} quick checks right.`));
-  const missed = [...new Set(answered.filter((k) => !lessonAnswers[k]).map((k) => lesson.steps[k]?.focus).filter(Boolean))];
-  for (const id of missed) {
-    const b = recap.appendChild(richEl('button', '', `Look closer at the ${lowerTitle(EARTH[level].parts.find((p) => p.id === id)?.title || id)}`));
-    b.type = 'button';
-    b.onclick = () => {
-      setMode('explore');
-      const i = scene.parts.findIndex((p) => p.id === id);
-      scene.setSel(i);
-      showPart(i);
-      $('part-learn').click();
-    };
-  }
-}
-// the first multiple choice drill-in question that is not the tour's (the tour asks the last one)
-const lessonCheck = (id) => {
-  const l = LOOPS[level]?.[id];
-  return l && [...l.tests.slice(0, -1), l.check, l.tests.at(-1)].find((t) => t?.options);
-};
-/** A quick question under the step's text: pick an answer, see why. */
-function showLessonCheck(it) {
-  const box = $('lesson-q');
-  box.hidden = !it;
-  box.replaceChildren();
-  if (!it) return;
-  const opts = richEl('div', 'tour-check');
-  const fb = richEl('p', 'learn-feedback');
-  fb.setAttribute('aria-live', 'polite');
-  it.options.forEach((o, k) => {
-    const b = opts.appendChild(richEl('button', '', o));
-    b.type = 'button';
-    b.onclick = () => {
-      [...opts.children].forEach((x, i) => {
-        x.disabled = true;
-        x.classList.toggle('right', i === it.answer);
-        x.classList.toggle('wrong', i === k && k !== it.answer);
-      });
-      lessonAnswers[lesson.i] = k === it.answer;
-      saveLesson();
-      renderLessonProgress();
-      fb.replaceChildren(richEl('b', k === it.answer ? 'ok' : 'no', k === it.answer ? 'Correct. ' : 'Not quite. '), richEl('span', '', it.explain));
-    };
-  });
-  box.append(richEl('b', 'lesson-q-head', 'Quick check'), richEl('p', 'learn-q', it.q), opts, fb);
-}
-const lessonMove = (forward) => !taskRun && (forward ? lesson.next() : lesson.back()) && enterStep(); // tasks move on with their own Next
 /** Step 2's second line: where a lesson left part way carries on, or what the lesson is. */
 function lessonSub() {
-  if (taskLevel()) {
-    const i = parseSaved(rawLesson())?.i || 0;
-    $('lesson-sub').textContent = i > 0 && i < LESSONS[level].tasks.length ? `Carry on from task ${i + 1}` : 'Guess, match and build the layers';
-    return;
-  }
-  const i = Number(loadLesson().i) || 0;
-  $('lesson-sub').textContent = i > 0 && i < lesson.steps.length ? `Carry on from step ${i + 1}` : 'Every layer in order, with questions';
+  const i = parseSaved(rawLesson())?.i || 0;
+  $('lesson-sub').textContent = i > 0 && i < LESSONS[level].tasks.length ? `Carry on from task ${i + 1}`
+    : PLAIN.includes(level) ? 'Guess, match and build the layers' : 'Find the boundaries in the data';
 }
 lessonSub();
 $('lesson-leave').onclick = () => {
   setMode('explore');
   $('mode-lesson').focus();
 };
-$('mode-lesson').onclick = () => {
-  if (mode !== 'lesson' && !taskLevel()) lesson.i = Math.min(Number(loadLesson().i) || 0, lesson.steps.length - 1); // carry on where this level's lesson was left
-  setMode('lesson');
-};
-$('lesson-restart').onclick = () => {
-  if (taskLevel()) return startTasks(true);
-  lesson.i = 0;
-  lessonAnswers = {};
-  enterStep();
-};
-$('lesson-back').onclick = () => lessonMove(false);
-$('lesson-next').onclick = () => lessonMove(true);
-$('lesson-finish').onclick = () => {
+$('mode-lesson').onclick = () => setMode('lesson');
+$('lesson-restart').onclick = () => startTasks(true);
+$('lesson-finish').onclick = () => { // the lesson keeps its misses for the next visit's review
   setMode('explore');
-  if (!taskLevel()) { // a task lesson keeps its misses for the next visit's review
-    lesson.jumpToPart('crust');
-    lessonAnswers = {};
-    try { localStorage.removeItem(LESSON_KEY + level); } catch { /* nothing kept */ }
-  }
   lessonSub();
   $('mode-lesson').focus();
 };
@@ -454,8 +304,6 @@ function setLevel(id) {
   level = id;
   if (mode === 'lesson') setMode('explore'); // the old level's lesson no longer applies
   saveLevel(id);
-  lesson = new Lesson(lessonSteps(id));
-  lesson.jumpToPart(pendingSel);
   lessonSub();
   scene.reload(scene.index, id);
   partTargets = []; // pointing targets are per part index; the new level has other parts
@@ -589,22 +437,11 @@ $('part-learn').onclick = () => {
   learnHost.scrollIntoView({ block: 'start', behavior: 'smooth' });
 };
 
-/** The lesson's your-turn task: picking the next stop moves on. True when the pick was used. */
-function lessonFind(i) {
-  if ($('lesson-task').hidden || i < 0) return false;
-  if (scene.parts[i].id === lesson.steps[lesson.i + 1]?.focus) {
-    toast('Found it');
-    lessonMove(true);
-  } else toast(`That is the ${lowerTitle(scene.parts[i].name)}. Try again.`);
-  return true;
-}
-
 /** Pick part i (or -1) with the mouse or by pointing: select it and show its card. */
 function pickPart(i) {
   picks++; // the hand practice counts picks
   if (drillPick) return void (i >= 0 && drillPick(i)); // the drill-in's find-the-part task takes the pick
   if (taskRun) return void taskRun.pick(i); // a lesson task takes every pick: no card, no tips
-  if (mode === 'lesson' && lessonFind(i)) return;
   scene.setSel(i);
   cardClosed = -1;
   showPart(i);
@@ -614,8 +451,6 @@ function pickPart(i) {
 // ------------------------------------------------------------------ part card: learn this part, or start the lesson here
 const card = $('part-card');
 let cardKey = '', cardClosed = -1;
-/** The lesson step a part starts from: its own, or (Normal has fewer steps) the layer it belongs to. */
-const stepFocus = (id) => (lesson.steps.some((s) => s.focus === id) ? id : { asthenosphere: 'mantle', cmb: 'outer-core' }[id] || id);
 function fillCard(i) {
   cardKey = `${level}:${i}`;
   const p = EARTH[level].parts.find((c) => c.id === scene.parts[i]?.id);
@@ -629,10 +464,8 @@ function fillCard(i) {
   $('pc-learn').hidden = !loop;
   const done = loadProgress()[level]?.[p.id];
   if (loop) $('pc-learn').lastChild.textContent = `${loop.tests.length + 1} questions, about 2 minutes${done ? ` · last time ${done.score} of ${done.total}` : ''}`;
-  const k = lesson.steps.findIndex((s) => s.focus === stepFocus(p.id));
-  const n = taskLevel() ? LESSONS[level].tasks.length : lesson.steps.length - Math.max(0, k);
-  $('pc-walk').firstChild.textContent = taskLevel() ? 'Take the lesson' : k < 0 ? 'Start the lesson' : 'Start the lesson here';
-  $('pc-walk').lastChild.textContent = `${n} ${taskLevel() ? 'task' : 'step'}${n === 1 ? '' : 's'}`;
+  const n = LESSONS[level].tasks.length;
+  $('pc-walk').lastChild.textContent = `${n} task${n === 1 ? '' : 's'}`;
 }
 function updateCard() {
   const i = scene.sel;
@@ -665,11 +498,6 @@ cardAsk.input.addEventListener('focus', () => guide.active && guide.end()); // t
 $('pc-learn').onclick = () => $('part-learn').click();
 $('pc-walk').onclick = () => $('part-study').click();
 $('pc-view').onclick = (e) => views.select(+e.currentTarget.dataset.view);
-$('lesson-see').onclick = (e) => {
-  views.select(+e.currentTarget.dataset.view);
-  scene.setSel(scene.parts.findIndex((p) => p.id === lesson.step.focus)); // keep the stop's part picked in the new view
-  e.currentTarget.hidden = true;
-};
 
 function showPart(i) {
   const p = i >= 0 ? scene.parts[i] : null;
@@ -679,7 +507,6 @@ function showPart(i) {
   button.hidden = mode === 'lesson' || (!p && scene.isolatedPart < 0);
   button.textContent = scene.isolatedPart >= 0 ? 'Put all parts back' : 'Move this part aside';
   $('part-study').hidden = mode !== 'explore' || !p;
-  $('part-study').textContent = taskLevel() ? 'Take the lesson' : 'Start the lesson here'; // a task lesson has no per-part start
   const learn = $('part-learn');
   learn.hidden = mode !== 'explore' || !p || !loopFor(level, p.id) || !$('learn').hidden;
   const done = p && loadProgress()[level]?.[p.id];
@@ -687,7 +514,6 @@ function showPart(i) {
 }
 
 $('part-study').onclick = () => {
-  if (!taskLevel()) lesson.jumpToPart(stepFocus(layerPicker.value));
   setMode('lesson');
   openPanel();
   $('panel').scrollTop = 0;
@@ -1154,7 +980,7 @@ function control(t, dt, freshFrame) {
   if (fired) {
     fireLog.push({ g: fired, t });
     if (tour) tourMove(1);
-    else mode === 'lesson' ? lessonMove(true) : browseParts(1);
+    else if (mode !== 'lesson') browseParts(1); // lesson tasks move on with their own Next
   }
 
   const palmPx = { x: h.palm.x * W, y: h.palm.y * H };
@@ -1172,16 +998,9 @@ function control(t, dt, freshFrame) {
 }
 
 // ------------------------------------------------------------------ Stuck? menu: back, replay, jump to a step, ask
-const titleOf = (id) => EARTH[level].parts.find((p) => p.id === id)?.title || id;
 mountStuck($('stuck'), $('stuck-menu'), {
   current() {
     if (drill) return { names: drill.names, at: drill.current(), back: drill.back, replay: drill.replay, jump: drill.jump };
-    if (mode === 'lesson' && !taskRun) {
-      return {
-        names: lesson.steps.map((s, k) => `${k + 1}. ${titleOf(s.focus)}`), at: lesson.i,
-        back: () => lessonMove(false), replay: enterStep, jump: (k) => { lesson.i = k; enterStep(); },
-      };
-    }
     if (tour) return { names: tour.steps.map((s) => s.title), at: tour.i, back: () => tourMove(-1), replay: showTourStep, jump: (k) => { tour.i = k; showTourStep(); } };
     return null;
   },
@@ -1248,7 +1067,6 @@ addEventListener('pointerup', (e) => {
     const idx = scene.pick(e.clientX, e.clientY, 80);
     if (taskRun) pickPart(taskPickAt(e.clientX, e.clientY, idx));
     else if (mode === 'explore') pickPart(idx === scene.sel ? -1 : idx);
-    else if (mode === 'lesson') lessonFind(idx);
   }
 });
 /** True when part i sits on a task's ring (not in place, not shrunk away). */
@@ -1315,8 +1133,7 @@ addEventListener('keydown', (e) => {
     else restoreParts();
   } else if (tour && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) tourMove(e.key === 'ArrowRight' ? 1 : -1);
   else if (tour && e.key === 'Escape') stopTour();
-  else if (e.key === 'ArrowRight') mode === 'lesson' ? lessonMove(true) : browseParts(1);
-  else if (e.key === 'ArrowLeft') mode === 'lesson' ? lessonMove(false) : browseParts(-1);
+  else if (mode !== 'lesson' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) browseParts(e.key === 'ArrowRight' ? 1 : -1);
   else if (e.key.toLowerCase() === 'r') $('b-reset').click();
   else if (!taskRun && e.key >= '1' && e.key <= String(MODELS.length)) scene.setModel(+e.key - 1);
 });
@@ -1592,7 +1409,7 @@ function practiceTick(t, dt) {
 $('intro-explore').onclick = endIntro;
 $('intro-learn').onclick = () => {
   endIntro();
-  taskLevel() ? setMode('lesson') : startMission();
+  setMode('lesson');
 };
 $('intro-skip').onclick = endIntro;
 document.body.classList.toggle('touch', isTouch());
@@ -1622,7 +1439,7 @@ function introTick(t) {
   intro.tick({ dRot, explode: scene.shownExplode, sel: scene.sel, t });
   if (intro.step === 'done') {
     endIntro();
-    return taskLevel() ? setMode('lesson') : startMission(); // the motions learnt, the lesson (or the first mission) gives them a purpose
+    return setMode('lesson'); // the motions learnt, the lesson (or the first mission) gives them a purpose
   }
   $('intro-progress').hidden = intro.step !== 'turn';
   $('intro-bar').style.width = `${intro.turned * 100}%`;
@@ -1830,7 +1647,6 @@ $('mission-close').onclick = () => {
   endMission();
   resetAll();
 };
-$('mission-play').onclick = () => startMission();
 
 // ------------------------------------------------------------------ Earth playground: change the Earth and see what could happen
 // The sliders and cards live in ui/playground.js; here they move the model. Leaving puts today's Earth back exactly.

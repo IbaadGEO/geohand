@@ -11,28 +11,22 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Layers · Waves · Evidence
 - Menu
 - Level
-- New here? Do 1, 2 and 3 in order.
+- New here? Do 1 and 2 in order.
 - Watch the tour
 - A short guided tour of the Earth
 - Take the lesson
-- Every layer in order, with questions
+- Guess, match and build the layers
 - The lesson
 - Leave the lesson
-- Back
-- Next
 - Lesson steps
-- See it
 - Finish and start exploring
 - Start the lesson again
-- Earthquake waves
-- How we know the outer core is liquid
 - Earth playground
 - You’ve explored enough to play. Change the Earth and see what could happen.
 - Open the playground
 - Choose a layer or boundary
 - Move this part aside
 - Study this part
-- Start the lesson here
 - Ask a question
 - Controls
 - Hand controls
@@ -75,17 +69,21 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Help when you’re stuck
 - Show the cross-section by
 - Tour
+- Back
 - Pause
+- Next
 - Stop tour
 - Getting started
 - Pull it apart
 - Start learning
 - Explore freely
 - Skip the intro
+- Earthquake waves
 - Close
 - What changed
 - Got it
 - This part
+- See it
 - Put Earth back together
 - Explore inside the Earth with your hands or a mouse. The camera feed stays on your device and is never uploaded.
 - Select your level
@@ -276,20 +274,12 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 - WebGL is unavailable. Try an up-to-date version of Chrome, Edge or Firefox with hardware acceleration enabled.
 - Select a layer or boundary
 - (prefers-reduced-motion: reduce)
-- Step ${lesson.i + 1} of ${lesson.steps.length}
-- Your turn. Point at the ${nxTitle} and hold to go on.
-- Your turn. Click the ${nxTitle} on the model to go on.
-- Sources: ${sources}
-- Step ${k + 1}, ${name}
-- You got ${right} of ${answered.length} quick checks right.
+- s wave view or an evidence task
 - Carry on from task ${i + 1}
 - Guess, match and build the layers
-- Carry on from step ${i + 1}
-- Every layer in order, with questions
+- Find the boundaries in the data
 - learn about this part
-- Take the lesson
-- Start the lesson
-- Start the lesson here
+- ${n} task${n === 1 ? '' : 's'}
 - Or ask your own question
 - Ask your own question
 - Put all parts back
@@ -1316,22 +1306,45 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 ### Guided lesson (Intermediate)
 
-1. **[oceanic-crust]** New ocean crust is made at mid-ocean ridges: rising mantle partly melts as the pressure drops. Normal crust is 7.1 ± 0.8 km thick; over plume-heated mantle it reaches 10.3 ± 1.7 km.
+1. **guess** *(u-guess)* New ocean crust is made at mid-ocean ridges. How thick is normal ocean crust?
+   - About 1 km
+   - ✔ About 7 km
+   - About 35 km
+   - About 100 km
+   - Hint: It is much thinner than continental crust, which averages about 38 km.
+   - Explanation: Rising mantle partly melts as the pressure drops. Normal ocean crust is 7.1 ± 0.8 km thick, and over plume-heated mantle it reaches 10.3 ± 1.7 km.
    - Sources: White et al. (1992), pp. 19,683–19,684
-2. **[lab]** At 80 km PREM’s shear quality factor Q~μ~ drops from 600 to 80; the lower it is, the more shear waves are damped. This model uses that lid base as a proxy for the base of the plates.
-   - Sources: PREM, Table I and footnote, pp. 300, 308
-3. **[lab-measured]** Where it has been measured, the base of the plate is not at one depth. Under the oceans it deepens as plates age and cool, from about 55 km at 25 million years to 82 km at 129 million years; under old continents it reaches roughly 200 km.
-   - Sources: Fischer et al. (2010), pp. 553, 565
-4. **[transition-zone]** Between 410 and 660 km, olivine gives way to its high-pressure forms wadsleyite and ringwoodite, which can hold up to about 2.5% water by weight.
-   - Sources: Pearson et al. (2014), p. 221
-5. **[d660]** Sinking plates often stall here. Around the Pacific, most imaged slabs were stagnant above 660 km or trapped at 660–1,000 km.
-   - Sources: Fukao & Obayashi (2013), p. 5920
-6. **[cmb]** At 2,891 km density jumps from 5.57 to 9.90 g/cm^3^ and shear waves stop. An estimated 5–13 TW of heat crosses from the core into the mantle.
-   - Sources: PREM, Table I, p. 308; Davies & Davies (2010), §4.8, p. 22
-7. **[icb]** Shear waves return at 3.50 km/s: the inner core is solid, and it grows as the liquid outer core freezes onto it.
+2. **evidence** *(u-evidence)*
+   - This is S-wave speed. Pick the boundary where S waves stop. ✔ cmb
+     - Hint: A speed of 0 means liquid. Find where the colour turns dark.
+     - Then: At 2,891 km the S-wave speed falls to 0. The outer core is liquid.
+   - Now pick the boundary where S waves come back. ✔ icb
+     - Hint: Look deeper, nearer the centre.
+     - Then: S waves return at 3.50 km/s, so the inner core is solid. It grows as the liquid outer core freezes onto it.
+   - This is density. Pick the boundary with the biggest jump. ✔ cmb
+     - Hint: Find where the colour brightens most suddenly.
+     - Then: Density jumps from 5.57 to 9.90 g/cm^3^ at 2,891 km, where rock meets liquid iron.
+   - Explanation: Boundaries are found where wave speed or density changes suddenly.
    - Sources: PREM, Table I, p. 308; Song & Richards (1996), p. 221
-8. **[icb]** Now put the layers in order, from the surface to the centre.
-   - Sources: ak135, Table 3; PREM, Table I, p. 308 · activity: order (continental-crust, asthenosphere, transition-zone, lower-mantle, outer-core, inner-core)
+3. **build** *(u-build)*
+   - Parts: inner-core, outer-core, lower-mantle, transition-zone, upper-mantle, asthenosphere, lithospheric-mantle, continental-crust
+   - Explanation: Deeper layers are denser, except the plate and the soft layer beneath it, which weigh about the same. Between 410 and 660 km, olivine gives way to its high-pressure forms wadsleyite and ringwoodite.
+   - Sources: ak135, Table 3; PREM, Table I, p. 308; Pearson et al. (2014), p. 221
+4. **quake** *(u-quake)*
+   - Parts: explain
+   - Explanation: It is liquid. S waves cannot cross a liquid, and none get through the outer core. P waves can. The density does jump here, from 5.57 to 9.90 g/cm^3^, but that is not what stops S waves.
+   - Sources: PREM, Table I, p. 308
+5. **why** *(u-why)* Under the oceans, the base of the plate is deeper under older sea floor. Why?
+   - ✔ The plate cools as it ages, so it thickens
+   - Old sea floor carries more water on top
+   - Earthquakes push old plates down
+   - Hint: Think about what happens to hot rock as it cools over millions of years.
+   - Explanation: Where it has been measured, the base of the plate deepens as plates age and cool, from about 55 km at 25 million years to 82 km at 129 million years. Under old continents it reaches roughly 200 km.
+   - Sources: Fischer et al. (2010), pp. 553, 565
+6. **memory** *(u-memory)* Name each numbered boundary
+   - Parts: moho, lab, d410, d660, cmb, icb
+   - Explanation: From the surface down, the Moho, the base of the plates (80 km in this model), the 410 and 660 km discontinuities, the core–mantle boundary at 2,891 km and the inner core boundary.
+   - Sources: ak135, Table 3; PREM, Table I and footnote, pp. 300, 308
 
 ### Tour (Intermediate)
 
@@ -2310,28 +2323,40 @@ Messages, buttons and prompts written directly in the code (one line each, as in
 
 ### Guided lesson (Advanced)
 
-1. **[transition-zone]** How do we know the transition zone holds water? A ringwoodite inclusion in a Brazilian diamond carries at least 1.4–1.5 wt% H~2~O, implying about 1 wt% where it came from.
-   - Sources: Pearson et al. (2014), pp. 221–223
-2. **[d520]** Inside the transition zone, wadsleyite turns into ringwoodite at about 17.5 GPa, roughly 520 km deep. Most reference models leave this boundary out: it is a gradient about 25 km wide and is not seen everywhere.
-   - Sources: Frost (2008), pp. 172, 174–175
-3. **[d660]** More than 10 million P-wave travel times show slabs at four stages: stalled above 660 km, penetrating, trapped at 660–1,000 km, or sinking deeper.
-   - Sources: Fukao & Obayashi (2013), p. 5920
-4. **[lower-mantle]** Broad conduits of slow shear waves rise from near the core. A thin plume would need an implausible 1,500–2,000 °C excess to match them.
-   - Sources: French & Romanowicz (2015), pp. 95–97
-5. **[d-double-prime]** The lowermost ~200 km is complex: intermittent 1.5–3% speed jumps, laterally varying anisotropy and patches where speeds fall by more than 10%.
-   - Sources: Lay et al. (1998), pp. 461–462
-6. **[post-perovskite]** Above 125 GPa and 2,500 K, about 2,700 km deep, perovskite turns into a 1.0–1.2% denser post-perovskite phase. It occurs at the depth of the D″ discontinuity and may explain it.
+1. **claim** *(a-claim)*
+   - A ringwoodite inclusion in a Brazilian diamond carries at least 1.4–1.5 wt% H~2~O ✔ The transition zone holds water
+   - More than 10 million P-wave travel times image slabs above 660 km or trapped at 660–1,000 km ✔ Sinking plates often stall at the base of the transition zone
+   - Broad conduits of slow shear waves rise from near the core ✔ Plumes from the deep mantle are wide, not thin
+   - Two provinces of slow shear waves cover about 30% of the core–mantle boundary ✔ Dense thermochemical piles may sit at the base of the mantle
+   - Explanation: Each claim rests on one kind of evidence. A diamond inclusion samples the rock directly, while travel times and wave speeds are read from earthquakes. A thin plume would need an implausible 1,500–2,000 °C excess to match the slow conduits.
+   - Sources: Pearson et al. (2014), pp. 221–223; Fukao & Obayashi (2013), p. 5920; French & Romanowicz (2015), pp. 95–97; Garnero et al. (2016), pp. 481, 485
+2. **evidence** *(a-evidence)*
+   - This is density. Pick the step at the top of the transition zone. ✔ d410
+     - Hint: The transition zone starts where olivine changes into its high-pressure forms.
+     - Then: At 410 km olivine changes into its high-pressure forms, and density jumps from 3.54 to 3.72 g/cm^3^.
+   - Now pick the step at its base. ✔ d660
+     - Hint: Sinking slabs often stall at this boundary.
+     - Then: At 660 km ringwoodite breaks down into perovskite-structured (Mg,Fe)SiO~3~ and ferropericlase, and density jumps from 3.99 to 4.38 g/cm^3^.
+   - This is S-wave speed. Pick the boundary where S waves stop. ✔ cmb
+     - Hint: A speed of 0 means liquid.
+     - Then: At the core–mantle boundary P-wave speed drops from 13.717 to 8.065 km/s and S waves stop. The outer core is liquid.
+   - Explanation: Seismic discontinuities mark where minerals change phase or where rock meets liquid metal.
+   - Sources: PREM, Table I, p. 308; Pearson et al. (2014), p. 221; Frost (2008), p. 172
+3. **quake** *(a-quake)*
+   - Parts: explain
+   - Explanation: It is liquid. S waves cannot cross a liquid, and none get through the outer core. P waves can. The density does jump here, from 5.57 to 9.90 g/cm^3^, but that is not what stops S waves.
+   - Sources: PREM, Table I, p. 308
+4. **why** *(a-why)* Why might post-perovskite explain the D″ discontinuity?
+   - ✔ It forms at the pressure and temperature found at that depth
+   - It is a liquid that pools on the core
+   - It is iron that has risen from the core
+   - Hint: It was made in the lab. Under what conditions, and how deep are those found?
+   - Explanation: Above 125 GPa and 2,500 K, about 2,700 km deep, perovskite turns into a 1.0–1.2% denser post-perovskite phase. It occurs at the depth of the D″ discontinuity and may explain it.
    - Sources: Murakami et al. (2004), Abstract, p. 855; p. 857
-7. **[llsvp]** Two provinces of slow shear waves cover about 30% of the core–mantle boundary. One interpretation is dense thermochemical piles.
-   - Sources: Garnero et al. (2016), pp. 481, 485
-8. **[cmb]** P-wave speed drops from 13.717 to 8.065 km/s into the liquid core. The thermal boundary layer above has an estimated contrast of 1,000 ± 500 K.
-   - Sources: PREM, Table I, p. 308; Lay et al. (1998), p. 461
-9. **[inner-core]** Does the inner core spin faster than the mantle? Estimates have fallen from about 1° per year to near zero, and Yang & Song propose a seven-decade oscillation.
-   - Sources: Song & Richards (1996), pp. 222–223; Deuss (2014), p. 115; Yang & Song (2023), pp. 182, 184–185
-10. **[innermost-inner-core]** A central region about 300 km in radius with different anisotropy has been proposed. Deuss finds the evidence not compelling.
-   - Sources: Ishii & Dziewoński (2002), p. 14026; Deuss (2014), p. 111
-11. **[cmb]** Now put these boundaries in order of depth, shallowest first.
-   - Sources: ak135, Table 3; PREM, Table I, p. 308; Frost (2008), p. 172 · activity: order (moho, lab, d410, d520, d660, cmb, icb)
+5. **memory** *(a-memory)* Name each numbered boundary
+   - Parts: moho, lab, d410, d520, d660, cmb, icb
+   - Explanation: Inside the transition zone, wadsleyite turns into ringwoodite at about 520 km. Most reference models leave this boundary out, because it is a gradient about 25 km wide and is not seen everywhere.
+   - Sources: Frost (2008), pp. 172, 174–175; ak135, Table 3; PREM, Table I, p. 308
 
 ### Tour (Advanced)
 

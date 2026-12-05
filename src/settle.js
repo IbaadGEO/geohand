@@ -2,7 +2,7 @@ import { premAt } from './content/earth/prem.js';
 import { GEOMETRY } from './models/earth.js';
 
 const SINK_RATIO = 1.1;
-const PLATE = new Set(['asthenosphere', 'lithosphere']);
+const PLATE = new Set(['asthenosphere', 'lithosphere', 'lithospheric-mantle']);
 
 /** PREM density in g/cm³ at a layer's mid-depth. */
 export function layerDensity(id) {

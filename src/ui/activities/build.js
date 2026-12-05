@@ -18,7 +18,7 @@ export async function run(host, task, ctx) {
   const index = (id) => scene.parts.findIndex((p) => p.id === id);
   const info = (id) => ctx.parts?.find((p) => p.id === id) ?? scene.parts[index(id)];
   const name = (id) => titleOf(info(id)).toLowerCase();
-  const order = buildOrder(ctx.level, scene.parts);
+  const order = buildOrder(ctx.level, scene.parts).filter((id) => !task.layers || task.layers.includes(id)); // layers: leaves out side-by-side sectors
   const slots = (task.items ?? order).filter((id) => index(id) >= 0);
   // a review fills one slot: the layers inside it start built, the rest wait on the ring
   const built = order.filter((id, k) => k < order.indexOf(slots[0]) && !slots.includes(id));

@@ -43,7 +43,9 @@ export async function run(host, task, ctx) {
         names.querySelector('button')?.focus();
       };
 
+      const kinds = new Set(items.map((i) => scene.parts[i].kind)); // boundaries are named from boundaries, layers from layers
       scene.parts.forEach((p, j) => {
+        if (!kinds.has(p.kind)) return;
         const b = names.appendChild(richEl('button', '', titleOf(info(j))));
         b.type = 'button';
         b.onclick = () => {

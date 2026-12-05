@@ -1,5 +1,6 @@
 // Checks a model's content (every level) against the reference list. Pure: no DOM, no imports.
 const ORDER = ['starter', 'alevel', 'undergrad', 'postgrad'];
+const PLAIN_LEVELS = ['starter', 'alevel']; // no citations in their lessons
 const MAX_PARTS = 24; // scene part limit (MAXP)
 
 export function checkContent(model, refs, { release = false } = {}, lessons) {
@@ -46,10 +47,18 @@ export function checkContent(model, refs, { release = false } = {}, lessons) {
         if (taskIds.has(t.id)) errors.push(`${at}: duplicate task id "${t.id}"`);
         taskIds.add(t.id);
         if (!t.explain?.trim()) errors.push(`${at}: missing explain text`);
-        for (const id of t.type === 'quake' ? [] : t.items || []) if (!ids.has(id)) errors.push(`${at}: item "${id}" is not a part at this level`);
+        const own = ['quake', 'evidence', 'claim'].includes(t.type); // their items name asks or pairs, not parts
+        for (const id of [...(own ? [] : t.items || []), ...(t.layers || []), ...(t.choices || [])]) if (!ids.has(id)) errors.push(`${at}: item "${id}" is not a part at this level`);
+        for (const id of t.type === 'evidence' ? t.items : []) {
+          if (!t.asks?.[id]?.q) errors.push(`${at}: no ask for "${id}"`);
+          else if (!t.choices.includes(t.asks[id].answer)) errors.push(`${at}: answer "${t.asks[id].answer}" is not a choice`);
+        }
+        for (const id of t.type === 'claim' ? t.items : []) if (!ids.has(t.pairs?.[id]?.focus)) errors.push(`${at}: pair "${id}" has no part to focus`);
         if (t.options && !(Number.isInteger(t.answer) && t.answer >= 0 && t.answer < t.options.length)) errors.push(`${at}: answer ${t.answer} is out of range`);
         for (const o of t.options || []) if (/[:;]/.test(o)) errors.push(`${at}: option "${o}" has a colon or semicolon`);
-        if (/\(\w+ et al\.|\(\d{4}\)/.test(JSON.stringify(t))) errors.push(`${at}: has a citation, none at this level`);
+        if (PLAIN_LEVELS.includes(level) && /\(\w+ et al\.|\(\d{4}\)|"where"/.test(JSON.stringify(t))) errors.push(`${at}: has a citation, none at this level`);
+        if (!PLAIN_LEVELS.includes(level) && !(t.where && t.refs?.length)) errors.push(`${at}: no citation (where and refs)`);
+        useRefs(at, t.refs);
         for (const [id, text] of Object.entries(t.cards || {})) {
           const title = parts.find((p) => p.id === id)?.title.toLowerCase().split(/\W+/).filter(Boolean) || [];
           if (title.some((w) => new RegExp(`\\b${w}`, 'i').test(text))) errors.push(`${at}: card for "${id}" names it`);

@@ -35,3 +35,13 @@ test('every part shows at the same size and neighbours never overlap', () => {
       if (wide) assert.ok(Math.hypot(pts[0].x - pts[n - 1].x, pts[0].y - pts[n - 1].y) >= 2 * SIZE + 0.05); // the ring closes
     }
 });
+
+test('eight parts on the phone arc shrink so neighbours never touch; six keep the full size', async () => {
+  const { ringLayout, SIZE } = await import('../src/ui/activities/apart.js');
+  for (const n of [6, 8]) {
+    const pts = ringLayout(n, false);
+    const size = pts[0].s * 1.6; // s is size over the radius (KM(0) = 1.6 here)
+    for (let k = 1; k < n; k++) assert.ok(Math.hypot(pts[k].x - pts[k - 1].x, pts[k].y - pts[k - 1].y) > 2 * size, `${n}: ${k}`);
+    if (n === 6) assert.equal(+size.toFixed(6), SIZE);
+  }
+});

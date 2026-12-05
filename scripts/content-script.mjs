@@ -86,9 +86,11 @@ for (const [lvl, model] of Object.entries(EARTH)) {
   (LESSONS[lvl]?.tasks || []).forEach((t, i) => w(`${i + 1}. **${t.type}** *(${t.id})*${t.q ? ` ${t.q}` : ''}`,
     ...(t.options || []).map((o, k) => `   - ${k === t.answer ? '✔ ' : ''}${o}`),
     ...(t.hint ? [`   - Hint: ${t.hint}`] : []),
-    ...(t.cards ? t.items.map((id) => `   - Card for ${id}: ${t.cards[id]}`) : t.items ? [`   - Parts: ${t.items.join(', ')}`] : []),
-    `   - Explanation: ${t.explain}`));
-  (Array.isArray(LESSONS[lvl]) ? LESSONS[lvl] : []).forEach((s, i) => w(`${i + 1}. **[${s.focus}]** ${s.text}`, `   - Sources: ${s.where || s.refs.join(', ')}${s.activity ? ` · activity: ${s.activity}${s.order ? ` (${s.order.join(', ')})` : ''}` : ''}`));
+    ...(t.cards ? t.items.map((id) => `   - Card for ${id}: ${t.cards[id]}`)
+      : t.asks ? t.items.flatMap((id) => [`   - ${t.asks[id].q} ✔ ${t.asks[id].answer}`, `     - Hint: ${t.asks[id].hint}`, `     - Then: ${t.asks[id].explain}`])
+      : t.pairs ? t.items.map((id) => `   - ${t.pairs[id].observation} ✔ ${t.pairs[id].claim}`)
+      : t.items ? [`   - Parts: ${t.items.join(', ')}`] : []),
+    `   - Explanation: ${t.explain}`, ...(t.where ? [`   - Sources: ${t.where}`] : [])));
   w('');
   w(`### Tour (${levelLabel(lvl)})`, '', `- Opening: ${levelLabel(lvl)} tour: ${model.parts.length} parts, from the surface down to the centre.`, '- Each part: its Summary (below), plus the last question of its drill-in when that drill-in is multiple choice.', '- Closing: Back to the whole Earth. Pick a layer to look closer, or play the tour again.', '');
   for (const p of model.parts) {

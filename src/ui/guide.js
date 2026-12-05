@@ -6,8 +6,7 @@ import { byTouch } from '../touch.js';
 export const GUIDE_STEPS = [
   { target: '#levels', panel: true, title: 'Pick your level', text: 'Change how deep the explanations go. You can switch at any time.' },
   { target: '#tour-play', panel: true, title: 'Watch the tour', text: 'A short guided tour of the Earth. It plays by itself.' },
-  { target: '#mode-lesson', panel: true, title: 'Take a lesson', text: 'Go through the layers one by one, at your own pace.' },
-  { target: '#mission-play', panel: true, title: 'Earthquake waves', text: 'Follow the waves to find out how we know the outer core is liquid.' },
+  { target: '#mode-lesson', panel: true, title: 'Take a lesson', text: 'Hands-on tasks with the layers, including the earthquake waves.' },
   { target: '#layer-picker', panel: true, title: 'Jump to a layer', text: 'Choose any layer or boundary to read about it.' },
   { target: 'details.controls > summary', panel: true, title: 'All the controls',
     text: ['Every mouse and keyboard shortcut is listed here.', 'Every hand shape and what it does. Keep your hand still until the ring fills.'] },

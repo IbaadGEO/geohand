@@ -29,27 +29,21 @@
     </div>
 
     <section class="levels" id="levels" aria-label="Level"></section>
-    <p class="order-hint">New here? Do 1, 2 and 3 in order.</p>
+    <p class="order-hint">New here? Do 1 and 2 in order.</p>
     <button type="button" id="tour-play"><i class="step-no">1</i>Watch the tour <span>A short guided tour of the Earth</span></button>
 
     <section class="mode">
-      <button type="button" id="mode-lesson"><i class="step-no">2</i>Take the lesson <span id="lesson-sub">Every layer in order, with questions</span></button>
-      <div id="lesson-box" hidden>
+      <button type="button" id="mode-lesson"><i class="step-no">2</i>Take the lesson <span id="lesson-sub">Guess, match and build the layers</span></button>
+      <div id="lesson-box" class="tasks" hidden>
         <div class="lesson-top"><b>The lesson</b><button type="button" id="lesson-leave">Leave the lesson</button></div>
-        <div class="lesson-head"><b id="lesson-count" tabindex="-1"></b><span><button type="button" id="lesson-back">Back</button><button type="button" id="lesson-next">Next</button></span></div>
+        <div class="lesson-head"><b id="lesson-count" tabindex="-1"></b></div>
         <div id="lesson-dots" role="group" aria-label="Lesson steps"></div>
-        <p id="lesson-text"></p>
-        <p id="lesson-task" hidden></p>
-        <div id="lesson-q" hidden></div>
         <div id="lesson-activity" hidden></div>
-        <button type="button" id="lesson-see" hidden>See it<small></small></button>
-        <p id="lesson-src"></p>
         <div id="lesson-recap" hidden></div>
         <button type="button" id="lesson-finish" hidden>Finish and start exploring</button>
         <button type="button" id="lesson-restart" hidden>Start the lesson again</button>
       </div>
     </section>
-    <button type="button" id="mission-play"><i class="step-no">3</i>Earthquake waves <span>How we know the outer core is liquid</span></button>
     <section id="play-section" aria-label="Earth playground" hidden>
       <b>Earth playground</b>
       <p>You’ve explored enough to play. Change the Earth and see what could happen.</p>
@@ -62,7 +56,7 @@
       <select id="layer-picker"></select>
       <button type="button" id="part-pull" hidden>Move this part aside</button>
       <button type="button" id="part-learn" class="learn-start" hidden>Study this part</button>
-      <button type="button" id="part-study" hidden>Start the lesson here</button>
+      <button type="button" id="part-study" hidden>Take the lesson</button>
       <div class="question-bank">
         <b class="qb-head">Ask a question</b>
         <div id="question-bank"></div>
@@ -176,7 +170,7 @@
     <p id="pc-hook"></p>
     <div id="pc-ask"></div>
     <button type="button" id="pc-learn" class="pc-main">Study this part<small></small></button>
-    <button type="button" id="pc-walk">Start the lesson here<small></small></button>
+    <button type="button" id="pc-walk">Take the lesson<small></small></button>
     <button type="button" id="pc-view" hidden>See it<small></small></button>
   </section>
   <button type="button" id="reset-earth" class="only-hands" hidden>Put Earth back together</button>
