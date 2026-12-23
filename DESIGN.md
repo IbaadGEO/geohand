@@ -50,10 +50,10 @@ typography:
     letterSpacing: "0em"
   label:
     fontFamily: "Archivo Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "10.5px"
+    fontSize: "12.5px"
     fontWeight: 650
     lineHeight: 1.2
-    letterSpacing: "0.1em"
+    letterSpacing: "0em"
 rounded:
   none: "0px"
   grain: "2px"
@@ -158,18 +158,18 @@ A monochrome instrument with five signal hues, each earning its place by a singl
 **Display, headline and body font:** Archivo Variable (with ui-sans-serif, system-ui, Segoe UI, Roboto, Arial)
 **Label font:** the same family at expanded width (font-stretch 125%)
 
-**Character:** One family doing two voices. Normal width and weight 400 for reading, expanded caps for engraved instrument labels. The width axis does the work that a second typeface would do elsewhere.
+**Character:** One family doing two voices. Normal width and weight 400 for reading, a wider and heavier cut for titles. The width axis does the work that a second typeface would do elsewhere.
 
 ### Hierarchy
 - **Display** (720, 46px, 0.95, width 125%): the GeoHand title on the start slide only. 40px on phones.
 - **Headline** (650, 19px, 1.15, width 112%): model name, playground head. The brand wordmark is 21px at width 118%.
 - **Title** (650, 15 to 18px, 1.2 to 1.3, width 112%): card titles, tour and lesson heads, questions, step heads.
 - **Body** (400, 13.5px, 1.5): reading text in sheets, 12 to 12.5px for supporting copy, 14.5px on phones. Keep paragraphs under about 65ch.
-- **Label** (650, 10.5px, 0.1em, uppercase, width 125%, muted): engraved labels such as slider names, stat names, section summaries, legend heads. Tags and the brand tagline use 9.5px at 0.08 to 0.12em.
+- **Label** (650, 12.5px, sentence case, muted): slider names, stat names, section summaries, legend heads. Tags use 11.5px.
 - **Figures** (600, 11px, tabular): counts, values, tick text on the eyepiece.
 
 ### Named Rules
-**The Engraved Label Rule.** Expanded caps are for instrument labels that name a control or a quantity. Reading text is never set in caps.
+**The Plain Label Rule.** Labels are sentence case and at least 11.5px. Only the eyepiece figures (degrees and the km scale) stay small and wide.
 
 **The One Family Rule.** The `--serif` and `--mono` tokens alias to Archivo. Do not introduce a second family.
 
@@ -217,7 +217,7 @@ Options are stage-1 cells with a rule-line border. Hover and selection take the 
 Extinction-black fill, 1px rule-line border, 2px radius, magenta caret, muted placeholder. Focus is the global 2px blue outline with 2px offset.
 
 ### Tags
-Expanded caps at 9.5px, 1px magenta border, no fill, tint-text colour.
+Sentence case at 11.5px, 1px magenta border, no fill, tint-text colour.
 
 ### Eyepiece (signature)
 An SVG overlay fixed to the viewport: a circular stop in n4, a faint reticle cross, a degree ring of ticks and a km scale bar in soft grey. The ticks rotate with the Earth and arrive with a 1.4s turn from -40 degrees. Tick text is 9.5px in expanded caps.
@@ -245,6 +245,6 @@ A pale field (Earth desaturated and inverted behind it) with a #e9ebe8 card at t
 - **Don't** use colons or semicolons inside labels.
 - **Don't** add glow, blur, drop shadows or gradients to surfaces. The interference strip under the brand block is the only drawn gradient.
 - **Don't** round sheets or controls beyond 2px.
-- **Don't** introduce a second typeface or set reading text in expanded caps.
+- **Don't** introduce a second typeface or set labels or reading text in capitals.
 - **Don't** show citations at Beginner and Normal levels.
 - **Don't** put the glowing-planet-in-space look or frosted side panels back. That is the retired basalt and mantle-orange world, kept on the legacy-v1 branch.

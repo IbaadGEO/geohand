@@ -1414,6 +1414,17 @@ $('intro-learn').onclick = () => {
 $('intro-skip').onclick = endIntro;
 document.body.classList.toggle('touch', isTouch());
 touchify($('start'), document.querySelector('.mouse-help'));
+// the start slide is colourless; a round lens shows the Earth in colour: it rests on the Earth, then follows the pointer
+let lensHeld = false;
+function setLens(x, y) {
+  $('start').style.setProperty('--lens-x', `${x}px`);
+  $('start').style.setProperty('--lens-y', `${y}px`);
+}
+for (const type of ['pointermove', 'pointerdown']) $('start').addEventListener(type, (e) => {
+  if (e.target !== $('start')) return; // over the card the lens waits where it was
+  lensHeld = true;
+  setLens(e.clientX, e.clientY);
+});
 // after picking mouse or hands: arrows to each control first, then the hands-on intro
 const guide = mountGuide({
   hands: () => camOn && trackingState !== 'Mouse only',
@@ -1520,6 +1531,10 @@ function frame(now) {
   shock.tick(dt, scene.uniforms.uMotion.value === 0, scene.group.rotation);
   scene.update(dt, t);
   eyepiece?.tick();
+  if (scene && !lensHeld && !$('start').inert) {
+    const e = scene.earthOnScreen();
+    setLens(e.x + e.r * 0.3, e.y - e.r * 0.55);
+  }
   drawOverlay();
   requestAnimationFrame(frame);
 }

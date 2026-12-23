@@ -28,8 +28,6 @@
   --core: var(--hold);
   --signal: var(--right);
   --link: #8fb4f2;
-  /* first and second order of the interference chart, for the one place it is drawn */
-  --chart: linear-gradient(90deg, #111 0%, #6d6d6d 6%, #dcdcd4 13%, #f0d65e 19%, #e7923b 24%, #c23b4a 28%, #6c3fa0 32%, #3d7be0 38%, #3fa7b5 43%, #4fb07a 49%, #e9c64a 57%, #e7923b 62%, #c2378a 68%, #7b4fb0 74%, #4a86e8 80%, #4fb07a 88%, #d6c96a 100%);
 
   --font: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --serif: var(--font);
@@ -80,9 +78,9 @@ body.feed #eyepiece .outside { fill: rgba(0, 0, 0, 0.18); }
 .serif, .brand b, #start h1, .tour-head b, .learn-head b, #part-card b, .info .pc-name b, .model h2, .step-head, .info-prompt, .learn-q, .place-q, .place-result {
   font-family: var(--font); font-weight: 650; font-stretch: 112%; letter-spacing: -0.012em;
 }
-/* engraved instrument labels: expanded caps */
+/* instrument labels: small, quiet, sentence case */
 .label, .gest h4, .learning-tools label, .info h4, details.controls > summary, .stat label, .slider label, #stuck-menu .stuck-head, .comparison-caption, #start #place .place-count, .qb-head, .lesson-q-head {
-  font-size: 10.5px; font-weight: 650; font-stretch: 125%; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  font-size: 12.5px; font-weight: 650; color: var(--muted);
 }
 .tour-head span, .learn-head span, #legend .ends, .stat b, .slider label b, #lesson-count, .info .nums td + td { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
@@ -109,10 +107,7 @@ body.feed #eyepiece .outside { fill: rgba(0, 0, 0, 0.18); }
 }
 #panel::-webkit-scrollbar { display: none; }
 .brand { display: flex; align-items: center; gap: 11px; padding-bottom: 14px; border-bottom: 1px solid var(--line); position: relative; }
-/* the one drawn strip of the interference chart */
-.brand::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--chart); }
 .brand b { display: block; font-size: 21px; line-height: 1; font-stretch: 118%; }
-.brand span { display: block; margin-top: 5px; color: var(--muted); font-size: 9.5px; font-weight: 650; font-stretch: 125%; letter-spacing: 0.12em; text-transform: uppercase; }
 .logo { width: 34px; height: 34px; flex: none; display: block; }
 .logo.big { width: 56px; height: 56px; margin: 0 0 18px; }
 
@@ -168,7 +163,7 @@ body.playing :is(#panel, #part-card, #viewbar, #stuck, #stuck-menu, #reset-earth
 
 .model h2 { font-size: 19px; line-height: 1.15; }
 .model p { color: var(--muted); font-size: 12.5px; margin-top: 4px; line-height: 1.4; }
-.tag { font-size: 9.5px; font-weight: 700; font-stretch: 125%; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--tint); color: var(--tint-text); background: none; }
+.tag { font-size: 11.5px; font-weight: 650; padding: 2px 6px; border: 1px solid var(--tint); color: var(--tint-text); background: none; }
 
 .stat { display: grid; gap: 8px; }
 .stat > div { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); }
@@ -219,7 +214,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 18px; border-radius
 details.controls > summary::after { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 0 2px 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; transition: rotate 0.25s var(--out); }
 details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .qb-hint { color: var(--muted); font-size: 11px; margin: 4px 0 0; }
-#question-bank .where { color: var(--muted); font-size: 10.5px; }
+#question-bank .where { color: var(--muted); font-size: 12px; }
 #lesson-box { margin-top: 0; padding: 12px; border: 1px solid var(--line); background: var(--n1); font-size: 13px; line-height: 1.5; }
 .lesson-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .lesson-head b { color: var(--muted); }
@@ -234,7 +229,7 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .crust-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 5px; }
 .crust-column { min-width: 0; text-align: center; }
 .crust-profile { position: relative; height: 118px; margin-top: 4px; background: linear-gradient(to bottom, #ba936b var(--contact), #413827 var(--contact)); border: 1px solid var(--line); }
-#lesson-activity .boundary-choice, .learn-activity .boundary-choice { position: absolute; left: 0; width: 100%; min-height: 23px; transform: translateY(-50%); font-size: 10.5px; line-height: 1; padding: 3px; text-align: center; background: var(--n1); border-color: var(--n8); }
+#lesson-activity .boundary-choice, .learn-activity .boundary-choice { position: absolute; left: 0; width: 100%; min-height: 23px; transform: translateY(-50%); font-size: 12px; line-height: 1; padding: 3px; text-align: center; background: var(--n1); border-color: var(--n8); }
 #lesson-activity .boundary-choice[aria-pressed="true"], #lesson-activity .boundary-choice:disabled,
 .learn-activity .boundary-choice[aria-pressed="true"], .learn-activity .boundary-choice:disabled { background: var(--n1); border-color: var(--blue); color: var(--text); }
 .activity-choices { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -266,7 +261,7 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .info .nums td { padding: 4px 0; border-top: 1px solid var(--line); vertical-align: top; }
 .info .nums td + td { text-align: right; color: var(--text); }
 .info .simp { color: var(--muted); }
-.info .where { font-size: 10.5px; color: var(--muted); }
+.info .where { font-size: 12px; color: var(--muted); }
 .info h4 { margin-top: 6px; }
 .info .refs { padding-left: 16px; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
 .info .refs a, a { color: var(--link); text-underline-offset: 3px; }
@@ -296,7 +291,7 @@ details.controls[open] > summary::after { rotate: 225deg; margin-bottom: -1px; }
 .learn-option:disabled, .tour-check button:disabled { cursor: default; color: inherit; }
 .learn-feedback .ok { color: var(--right); font-weight: 700; }
 .learn-feedback .no { color: var(--wrong); font-weight: 700; }
-.learn-feedback .where { color: var(--muted); font-size: 10.5px; }
+.learn-feedback .where { color: var(--muted); font-size: 12px; }
 .learn-row { display: flex; gap: 6px; margin-top: 4px; }
 .learn-next { display: block; margin-top: 8px; min-height: 36px; padding: 8px 18px; border: 0; border-radius: 0; clip-path: var(--cut); background: var(--tint); color: #fff; font: 700 13px var(--font); }
 .learn-next:not(:disabled):hover { background: var(--tint-hi); }
@@ -387,7 +382,7 @@ details.controls[open] > * + * { margin-top: 14px; }
 #legend .swatch { display: flex; align-items: center; gap: 8px; }
 #legend .swatch::before { content: ''; width: 10px; height: 10px; background: var(--c); }
 #legend .swatch span { flex: 1; }
-#legend small { color: var(--muted); font-size: 10.5px; line-height: 1.4; }
+#legend small { color: var(--muted); font-size: 12px; line-height: 1.4; }
 #legend .caption { color: var(--soft); line-height: 1.45; margin: 2px 0; font-size: 13px; }
 #legend .row { display: flex; }
 #legend .compare { padding: 5px 12px; border-radius: 2px; border: 1px solid var(--tint); background: var(--accent-wash); color: var(--text); font-size: 12px; font-weight: 650; }
@@ -475,14 +470,26 @@ body:has(#start:not(.gone)) #stuck { display: none; }
 /* ------------------------------------------------ start screen: the slide in plane-polarised light */
 /* the Earth shows through colourless and pale, as a thin section does before the analyser goes in */
 #start {
+  --lens-r: clamp(70px, 11vw, 150px); --lens-x: -50vw; --lens-y: 0px;
   --text: var(--n0); --soft: var(--n4); --muted: var(--n5); --line: #b9bdbd; --rule: #8d9294; --link: #2b5fc0;
   position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; color: var(--text);
+  transition: opacity 0.5s 0.8s;
+}
+/* the pale slide, with a round hole that follows the pointer: inside it the Earth keeps its colours (main.js) */
+#start::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background: rgba(236, 238, 235, 0.1);
   -webkit-backdrop-filter: grayscale(1) invert(1) contrast(0.6) brightness(1.1); backdrop-filter: grayscale(1) invert(1) contrast(0.6) brightness(1.1);
-  transition: background 0.9s var(--out), backdrop-filter 1.2s var(--out), -webkit-backdrop-filter 1.2s var(--out), opacity 0.5s 0.8s;
+  -webkit-mask: radial-gradient(circle var(--lens-r) at var(--lens-x) var(--lens-y), transparent 98%, #000); mask: radial-gradient(circle var(--lens-r) at var(--lens-x) var(--lens-y), transparent 98%, #000);
+  transition: background 0.9s var(--out), backdrop-filter 1.2s var(--out), -webkit-backdrop-filter 1.2s var(--out);
+}
+#start::after {
+  content: ""; box-sizing: border-box; position: absolute; left: 0; top: 0; z-index: -1; width: calc(2 * var(--lens-r)); height: calc(2 * var(--lens-r)); border: 2px solid var(--n0); border-radius: 50%;
+  transform: translate(calc(var(--lens-x) - var(--lens-r)), calc(var(--lens-y) - var(--lens-r)));
 }
 /* inserting the analyser: the pale field turns through grey to extinction black and the colours arrive */
-#start.gone { opacity: 0; pointer-events: none; background: rgba(8, 9, 11, 0); -webkit-backdrop-filter: grayscale(0) invert(0) contrast(1) brightness(1); backdrop-filter: grayscale(0) invert(0) contrast(1) brightness(1); }
+#start.gone { opacity: 0; pointer-events: none; }
+#start.gone::before { background: rgba(8, 9, 11, 0); -webkit-backdrop-filter: grayscale(0) invert(0) contrast(1) brightness(1); backdrop-filter: grayscale(0) invert(0) contrast(1) brightness(1); }
 /* the working instrument waits until the analyser is in */
 #panel, #toolbar, #viewbar { transition: opacity 0.6s 0.7s; }
 body:has(#start:not(.gone)) :is(#panel, #toolbar, #viewbar, #toast) { opacity: 0; transition: none; }
@@ -603,7 +610,6 @@ body.touch .keys-help { display: none; }
   #start h1 + p { margin: 10px 0 16px; }
   #start h1 { font-size: 40px; }
   #eyepiece .ticks text { display: none; }
-  .brand span { font-stretch: 100%; letter-spacing: 0.08em; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
@@ -615,5 +621,5 @@ body.touch .keys-help { display: none; }
 #pc-ask .search-out p { margin: 4px 0 0; color: var(--soft); font-size: 12.5px; }
 #pc-ask .search-out .where { color: var(--muted); font-size: 11px; }
 #pc-ask .ask-host:not(:empty) { margin-bottom: 8px; }
-#lesson-activity .claim-head { display: block; margin: 10px 0 4px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+#lesson-activity .claim-head { display: block; margin: 10px 0 4px; font-size: 12.5px; color: var(--muted); }
 #lesson-activity .claim-list button[aria-pressed="true"] { border-color: var(--blue); background: var(--accent-wash); }

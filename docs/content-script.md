@@ -8,7 +8,6 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 
 - GeoHand | Explore Earth’s interior using your hands
 - GeoHand
-- Layers · Waves · Evidence
 - Menu
 - Level
 - New here? Do 1 and 2 in order.
