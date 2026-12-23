@@ -21,7 +21,7 @@ Formatting kept from the source: `~2~` = subscript, `^3^` = superscript, `**bold
 - Finish and start exploring
 - Start the lesson again
 - Earth playground
-- You’ve explored enough to play. Change the Earth and see what could happen.
+- Hypothetical changes to the Earth, each tied to a real example or a cited relationship.
 - Open the playground
 - Choose a layer or boundary
 - Move this part aside
